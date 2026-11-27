@@ -11194,6 +11194,964 @@
       };
     })();
   </script>
+    <!-- ===== A-TO-Z HYBRID SMART AI PHARMACIST (LOCAL FIRST + GROQ FALLBACK + SALT SUBSTITUTE ENGINE) ===== -->
+  <!-- PASTE THIS ENTIRE BLOCK JUST ABOVE </body> -->
+  <script>
+    (function() {
+      /* Optional: Paste your Appwrite Function URL here later for 100% server-side key hiding */
+      var RNS_GROQ_PROXY_URL = "";
+      var GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+      var PRIMARY_VISION_MODEL = "qwen/qwen3.8-27b";
+
+      var chatHistory = [];
+      var chatPhotoDataUrl = "";
+      var chatPhotoName = "";
+      var pendingUpiDrafts = {};
+      var liveModelsCache = null;
+
+      var tktFlow = { active: false, step: "", customerType: "", orderId: "", name: "", phone: "" };
+      function resetTktFlow() {
+        tktFlow = { active: false, step: "", customerType: "", orderId: "", name: "", phone: "" };
+      }
+
+      /* 1. Direct Prefilled Custom Medicine Add Button Helper (Manual -> AI One-Tap Bridge) */
+      window.openCustomAddPrefilled = function(medName) {
+        if (typeof window.toggleAiChat === "function") window.toggleAiChat(false);
+        if (typeof window.openModal === "function") window.openModal("directCustomModal");
+        var nInp = document.getElementById("frontCustomName");
+        var mInp = document.getElementById("frontCustomMrp");
+        if (nInp && medName) nInp.value = String(medName).trim();
+        setTimeout(function() {
+          if (medName && mInp) mInp.focus();
+          else if (nInp) nInp.focus();
+        }, 120);
+      };
+
+      /* 2. Expanded Local Indian Brand -> Generic Salt & Uses Knowledge Base (Zero API Cost) */
+      var LOCAL_BRAND_DB = [
+        { kw: /corex[\s\-]?dx|grilinctus[\s\-]?dx|tusq[\s\-]?dx|ascoril[\s\-]?d/i, brand: "Corex DX / DX Dry Cough Syrup", salts: ["dextromethorphan", "chlorpheniramine"], comp: "Chlorpheniramine Maleate + Dextromethorphan Hydrobromide", uses: "Dry cough (सूखी खांसी), throat irritation & allergic sneezing.", note: "May cause mild drowsiness; confirm exact dose with a licensed pharmacist or doctor." },
+        { kw: /ascoril[\s\-]?ls|ascodex[\s\-]?ls|asthakind[\s\-]?ls|ambrolite[\s\-]?ls/i, brand: "Ascoril LS / Wet Cough Syrup", salts: ["ambroxol", "levosalbutamol", "guaiphenesin"], comp: "Ambroxol + Levosalbutamol + Guaiphenesin", uses: "Wet/productive cough (बलगम वाली खांसी) & chest congestion.", note: "Wet cough and dry cough require different syrups; confirm with a doctor or pharmacist." },
+        { kw: /dolo[\s\-]?650|calpol|crocin|p[\s\-]?650|paracetamol/i, brand: "Paracetamol (Dolo 650 / Calpol / Crocin)", salts: ["paracetamol"], comp: "Paracetamol IP 500mg / 650mg", uses: "Fever (बुखार), headache, body ache & mild pain.", note: "Do not exceed doctor-recommended daily limit." },
+        { kw: /pan[\s\-]?d|pantocid[\s\-]?d|pan[\s\-]?40|pantop/i, brand: "Pan-D / Pantoprazole", salts: ["pantoprazole", "domperidone"], comp: "Pantoprazole 40mg (+ Domperidone 30mg in Pan-D)", uses: "Acidity, gas, heartburn, GERD & nausea.", note: "Usually taken empty stomach before breakfast as advised by a doctor." },
+        { kw: /razo[\s\-]?d|rabekind[\s\-]?dsr|cyra[\s\-]?d|rabeprazole/i, brand: "Rabeprazole + Domperidone (Razo-D / DSR)", salts: ["rabeprazole", "domperidone"], comp: "Rabeprazole 20mg + Domperidone 30mg SR", uses: "Acidity, reflux, gas & gastric discomfort.", note: "Take before meals as advised by a doctor." },
+        { kw: /omez|omeprazole/i, brand: "Omez / Omeprazole", salts: ["omeprazole"], comp: "Omeprazole 20mg", uses: "Acidity, heartburn & stomach ulcers.", note: "Take before meals as directed." },
+        { kw: /augmentin|moxikind[\s\-]?cv|clavam|amoxyclav|amoxycillin/i, brand: "Amoxyclav / Augmentin / Moxikind-CV", salts: ["amoxycillin", "amoxicillin", "clavulanic", "clavulanate"], comp: "Amoxycillin 500mg + Clavulanic Acid 125mg", uses: "Prescription bacterial infections (throat, chest, ear, dental, urinary).", note: "Schedule H antibiotic — strictly take on doctor's prescription & complete the full course." },
+        { kw: /azee|azithral|azithro/i, brand: "Azithromycin (Azee / Azithral)", salts: ["azithromycin"], comp: "Azithromycin IP 250mg / 500mg", uses: "Prescription bacterial respiratory, throat & skin infections.", note: "Schedule H prescription antibiotic." },
+        { kw: /zifi|taxim[\s\-]?o|mahacef|cefixime/i, brand: "Cefixime (Zifi / Taxim-O)", salts: ["cefixime"], comp: "Cefixime IP 200mg", uses: "Prescription bacterial infections (typhoid, throat, urinary, respiratory).", note: "Schedule H prescription antibiotic." },
+        { kw: /gudcef|cepodem|monocef[\s\-]?o|cefpodoxime/i, brand: "Cefpodoxime (Gudcef / Cepodem)", salts: ["cefpodoxime"], comp: "Cefpodoxime Proxetil 200mg", uses: "Prescription bacterial infections.", note: "Schedule H prescription antibiotic." },
+        { kw: /o2|ornof|ofloxacin|ornidazole/i, brand: "O2 / Ofloxacin + Ornidazole", salts: ["ofloxacin", "ornidazole"], comp: "Ofloxacin 200mg + Ornidazole 500mg", uses: "Prescription bacterial & protozoal diarrhoea / stomach infections.", note: "Schedule H prescription medicine; stay hydrated with ORS." },
+        { kw: /zerodol[\s\-]?sp|hifenac[\s\-]?sp|aceclo[\s\-]?sp/i, brand: "Zerodol-SP", salts: ["aceclofenac", "paracetamol", "serratiopeptidase"], comp: "Aceclofenac 100mg + Paracetamol 325mg + Serratiopeptidase 15mg", uses: "Pain, swelling, joint/muscle ache & post-injury inflammation.", note: "Take after food; consult a doctor if you have acidity or kidney issues." },
+        { kw: /zerodol[\s\-]?p|aceclofenac/i, brand: "Zerodol-P (Aceclofenac + Paracetamol)", salts: ["aceclofenac", "paracetamol"], comp: "Aceclofenac 100mg + Paracetamol 325mg", uses: "Body pain, joint pain, backache & fever.", note: "Take after meals as advised." },
+        { kw: /combiflam|ibuprofen/i, brand: "Combiflam (Ibuprofen + Paracetamol)", salts: ["ibuprofen", "paracetamol"], comp: "Ibuprofen 400mg + Paracetamol 325mg", uses: "Fever, headache, muscle & tooth pain.", note: "Take after food; avoid on empty stomach." },
+        { kw: /meftal[\s\-]?spas|cyclopam|drotin/i, brand: "Meftal-Spas / Antispasmodic", salts: ["mefenamic", "dicyclomine", "drotaverine"], comp: "Mefenamic Acid + Dicyclomine (or Drotaverine)", uses: "Abdominal cramps, stomach pain & period cramps.", note: "Confirm exact salt with doctor/pharmacist." },
+        { kw: /montair[\s\-]?lc|montek[\s\-]?lc|montelukast|levocetirizine/i, brand: "Montair LC / Montelukast + Levocetirizine", salts: ["montelukast", "levocetirizine"], comp: "Montelukast 10mg + Levocetirizine 5mg", uses: "Allergic rhinitis, sneezing, runny nose & seasonal allergy.", note: "Usually taken in the evening; may cause mild drowsiness." },
+        { kw: /sinarest|cheston[\s\-]?cold|wikoryl|okacet[\s\-]?cold/i, brand: "Sinarest / Cheston Cold", salts: ["paracetamol", "phenylephrine", "chlorpheniramine", "cetirizine"], comp: "Paracetamol + Phenylephrine + Chlorpheniramine / Cetirizine", uses: "Common cold, blocked nose, sneezing, headache & mild fever.", note: "Avoid taking extra paracetamol simultaneously." },
+        { kw: /allegra|fexofenadine/i, brand: "Allegra (Fexofenadine)", salts: ["fexofenadine"], comp: "Fexofenadine 120mg / 180mg", uses: "Non-drowsy allergy relief (sneezing, itching, hives).", note: "Avoid taking with fruit juices." },
+        { kw: /cetirizine|okacet|cetzine/i, brand: "Cetirizine (Okacet / Cetzine)", salts: ["cetirizine"], comp: "Cetirizine IP 10mg", uses: "Allergy, sneezing, watery eyes & itching.", note: "May cause drowsiness." },
+        { kw: /telma|telmisartan/i, brand: "Telma / Telmisartan", salts: ["telmisartan"], comp: "Telmisartan 40mg", uses: "High blood pressure (BP) management.", note: "Chronic prescription medicine — never skip or alter dose without doctor advice." },
+        { kw: /amlong|amlodipine/i, brand: "Amlong / Amlodipine", salts: ["amlodipine"], comp: "Amlodipine 5mg", uses: "High blood pressure (BP) & chest pain management.", note: "Prescription BP medicine." },
+        { kw: /glycomet|metformin/i, brand: "Glycomet / Metformin", salts: ["metformin"], comp: "Metformin 500mg SR", uses: "Type-2 Diabetes blood sugar control.", note: "Prescription diabetes medicine — take with meals as prescribed." },
+        { kw: /shelcal|cipcal|calcium/i, brand: "Shelcal / Calcium + Vitamin D3", salts: ["calcium", "vitamin d3", "cholecalciferol"], comp: "Elemental Calcium 500mg + Vitamin D3", uses: "Bone strength, calcium deficiency & joint support.", note: "Best absorbed after meals." },
+        { kw: /zincovit|becosules|neurobion|supradyn|revital/i, brand: "Multivitamin (Zincovit / Becosules / Neurobion)", salts: ["multivitamin", "vitamin", "zinc", "b-complex"], comp: "Multivitamins + Multiminerals / B-Complex", uses: "Weakness, fatigue, immunity & nutritional support.", note: "Daily supplement as advised." },
+        { kw: /electral|ors|enerzal/i, brand: "Electral / WHO ORS", salts: ["ors", "oral rehydration", "electrolyte", "dextrose"], comp: "Sodium Chloride + Potassium Chloride + Sodium Citrate + Dextrose", uses: "Dehydration, loose motion, vomiting & heat exhaustion.", note: "Dissolve complete sachet in clean water and use within 24 hours." },
+        { kw: /emeset|ondem|ondansetron/i, brand: "Emeset / Ondansetron", salts: ["ondansetron"], comp: "Ondansetron 4mg", uses: "Nausea & vomiting relief.", note: "Consult doctor if vomiting persists." }
+      ];
+
+      /* 3. Smart Full-Stock Same-Salt Substitute Finder (Scans ENTIRE stockList — Not Just 15 Items) */
+      var SALT_STOPWORDS = {
+        "ip":1, "bp":1, "usp":1, "mg":1, "ml":1, "mcg":1, "gm":1, "iu":1, "sr":1, "er":1, "xr":1, "cr":1, "dt":1, "md":1,
+        "plus":1, "with":1, "and":1, "for":1, "tablet":1, "tablets":1, "tab":1, "capsule":1, "capsules":1, "cap":1,
+        "syrup":1, "syp":1, "suspension":1, "drops":1, "drop":1, "gel":1, "cream":1, "ointment":1, "powder":1, "bottle":1,
+        "hcl":1, "hbr":1, "hydrochloride":1, "hydrobromide":1, "maleate":1, "sodium":1, "potassium":1, "acid":1, "calcium":1,
+        "phosphate":1, "sulphate":1, "sulfate":1, "trihydrate":1, "proxetil":1, "equivalent":1, "base":1, "oral":1
+      };
+
+      function extractCoreSaltKeywords(saltInput) {
+        var raw = Array.isArray(saltInput) ? saltInput.join(" ") : String(saltInput || "");
+        var words = raw.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/);
+        var seen = {};
+        var out = [];
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i];
+          if (w.length < 4 || /^\d+$/.test(w) || SALT_STOPWORDS[w]) continue;
+          if (!seen[w]) { seen[w] = true; out.push(w); }
+        }
+        return out;
+      }
+
+      function findSameSaltSubstitutesInFullStock(saltKeywords, excludeNameLower) {
+        var coreKeys = extractCoreSaltKeywords(saltKeywords);
+        if (coreKeys.length === 0 || !Array.isArray(window.stockList)) return [];
+
+        var scored = [];
+        for (var i = 0; i < window.stockList.length; i++) {
+          var m = window.stockList[i];
+          if (!m || !m.name) continue;
+          if (typeof window.getExpiryStatus === "function" && window.getExpiryStatus(m.exp).state === "EXPIRED") continue;
+          var stk = parseInt(m.stock, 10);
+          if (!isNaN(stk) && stk <= 0) continue;
+
+          var mGeneric = String(m.generic || "").toLowerCase();
+          var mName = String(m.name || "").toLowerCase();
+          if (excludeNameLower && mName === excludeNameLower) continue;
+
+          var hay = mGeneric + " " + mName;
+          var hits = 0;
+          for (var j = 0; j < coreKeys.length; j++) {
+            var kw = coreKeys[j];
+            /* Allow slight Indian spelling variations like amoxycillin / amoxicillin */
+            var alt = kw.replace(/oxy/g, "oxi");
+            var alt2 = kw.replace(/oxi/g, "oxy");
+            if (hay.indexOf(kw) !== -1 || hay.indexOf(alt) !== -1 || hay.indexOf(alt2) !== -1) {
+              hits += 1;
+            }
+          }
+          if (hits > 0) {
+            /* Prefer exact multi-salt matches first */
+            scored.push({ med: m, hits: hits, ratio: hits / coreKeys.length });
+          }
+        }
+
+        scored.sort(function(a, b) {
+          if (b.hits !== a.hits) return b.hits - a.hits;
+          return b.ratio - a.ratio;
+        });
+
+        /* If multiple salts were searched and we have full matches, show top matches */
+        return scored.slice(0, 4).map(function(x) { return x.med; });
+      }
+
+      function buildStockSubstituteCardHtml(meds, headingTitle) {
+        if (!meds || meds.length === 0) return "";
+        var cards = meds.map(function(m) {
+          var mrp = Number(m.mrp) || Number(m.price) || 0;
+          var price = Number(m.price) || mrp;
+          var disc = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0;
+          return (
+            '<div style="background:var(--card); border:1px solid var(--border); border-radius:9px; padding:9px 10px; margin-bottom:7px; font-size:12px;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">' +
+                '<div>' +
+                  '<strong style="font-size:13px; color:#0f766e;">💊 ' + escHtml(m.name) + '</strong>' +
+                  (disc > 0 ? ' <span style="background:#dcfce7; color:#15803d; font-size:10px; font-weight:800; padding:1px 6px; border-radius:4px;">' + disc + '% OFF</span>' : '') + '<br/>' +
+                  '<span style="color:#0369a1; font-weight:600;">Salt: ' + escHtml(m.generic || "-") + '</span><br/>' +
+                  '<span style="color:var(--muted);">' + escHtml(m.company || "") + (m.pack ? (' | ' + escHtml(m.pack)) : '') + '</span>' +
+                '</div>' +
+                '<div style="text-align:right; flex-shrink:0;">' +
+                  '<strong style="font-size:14px; color:#0f766e;">₹' + price + '</strong>' +
+                  (mrp > price ? ('<br/><s style="font-size:11px; color:var(--muted);">₹' + mrp + '</s>') : '') +
+                '</div>' +
+              '</div>' +
+              '<div style="margin-top:7px;">' +
+                '<button type="button" class="btn-primary" style="width:100%; padding:6px 10px; font-size:11.5px;" onclick="addToCart(\'' + escHtml(m.id) + '\')">+ Add ' + escHtml(m.name) + ' to Cart</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        return (
+          '<div style="margin-top:10px; padding:10px; border:1.5px solid #10b981; border-radius:11px; background:var(--primary-bg);">' +
+            '<div style="font-size:12px; font-weight:900; color:#047857; margin-bottom:7px;">' + escHtml(headingTitle || "✅ Same Composition Alternatives Available in Stock:") + '</div>' +
+            cards +
+            '<div style="font-size:11px; color:var(--muted);">🩺 *Note:* Same active salt — कृपया इस्तेमाल से पहले अपने डॉक्टर या लाइसेंस्ड फार्मासिस्ट से कन्फर्म ज़रूर करें।</div>' +
+          '</div>'
+        );
+      }
+
+      function buildUnlistedOrderActionCardHtml(medNameGuess) {
+        var cleanGuess = String(medNameGuess || "").replace(/["'<>]/g, "").trim();
+        var btnLabel = cleanGuess ? ('➕ Add "' + cleanGuess + '" Directly (Name + MRP)') : '➕ Add Unlisted Medicine (Name + MRP)';
+        return (
+          '<div style="margin-top:10px; padding:11px; border:1.5px dashed #0284c7; border-radius:11px; background:var(--primary-bg);">' +
+            '<div style="font-size:12px; font-weight:800; color:#0369a1; margin-bottom:6px;">📦 यह दवा अभी लाइव स्टॉक में नहीं है — लेकिन आप आसानी से ऑर्डर कर सकते हैं!</div>' +
+            '<div style="font-size:11.5px; color:var(--text); margin-bottom:8px;">कृपया नीचे से इस दवा को सीधे जोड़ दें या डॉक्टर की पर्ची अपलोड कर दें—हमारे लाइसेंस्ड फार्मासिस्ट स्टॉक/उपलब्धता जांचकर आपको कॉल और बिल अपडेट करेंगे।</div>' +
+            '<div style="display:flex; flex-wrap:wrap; gap:7px;">' +
+              '<button type="button" class="btn-primary" style="flex:1; min-width:150px; padding:8px 10px; font-size:11.5px;" onclick="openCustomAddPrefilled(\'' + escHtml(cleanGuess) + '\')">' + escHtml(btnLabel) + '</button>' +
+              '<button type="button" class="btn-blue" style="flex:1; min-width:130px; padding:8px 10px; font-size:11.5px;" onclick="toggleAiChat(false); openModal(\'rxModal\')">📄 Upload Prescription</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      /* 4. Reliable Groq API / Proxy Caller (Works for Customer AI & Owner Portal Automatically) */
+      function cleanGroqKeyStr(k) {
+        return String(k || "").replace(/\s+/g, "").replace(/^gsk_/i, "gsk_");
+      }
+
+      async function resolveGroqKeyForChat() {
+        var k = cleanGroqKeyStr(window.cloudGroqKey);
+        if (k.indexOf("gsk_") === 0) return k;
+        var loc = cleanGroqKeyStr(localStorage.getItem(KEYS.GROQ_KEY));
+        if (loc.indexOf("gsk_") === 0) return loc;
+        var oldLoc = cleanGroqKeyStr(localStorage.getItem(KEYS.OLD_AI_KEY));
+        if (oldLoc.indexOf("gsk_") === 0) return oldLoc;
+        /* Fetch saved Groq config from Appwrite so customer browsers also get full AI fallback until proxy URL is set */
+        try {
+          if (typeof window.awGetRow === "function") {
+            var row = await window.awGetRow("cfg_groq");
+            if (row && row.data) {
+              var obj = safeJsonParse(row.data, null);
+              if (obj && obj.k && cleanGroqKeyStr(obj.k).indexOf("gsk_") === 0) {
+                window.cloudGroqKey = cleanGroqKeyStr(obj.k);
+                return window.cloudGroqKey;
+              }
+            }
+          }
+        } catch (e) {}
+        return "";
+      }
+
+      async function callHybridGroq(messages, opts) {
+        opts = opts || {};
+        var requireVision = Boolean(opts.requireVision);
+        var modelList = requireVision
+          ? [PRIMARY_VISION_MODEL, "meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"]
+          : ["llama-3.3-70b-versatile", "qwen/qwen3-32b", "meta-llama/llama-4-scout-17b-16e-instruct", "llama-3.1-8b-instant"];
+
+        /* Mode A: Secure Appwrite Function Proxy (if URL is configured) */
+        if (RNS_GROQ_PROXY_URL && /^https?:\/\//i.test(RNS_GROQ_PROXY_URL)) {
+          for (var p = 0; p < modelList.length; p++) {
+            try {
+              var pRes = await fetchWithTimeout(RNS_GROQ_PROXY_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  model: modelList[p],
+                  messages: messages,
+                  temperature: typeof opts.temperature === "number" ? opts.temperature : 0.25,
+                  max_tokens: opts.maxTokens || 1400
+                })
+              }, 35000);
+              var pJson = await pRes.json().catch(function() { return {}; });
+              if (pRes.ok) {
+                var pTxt = pJson.choices && pJson.choices[0] && pJson.choices[0].message && pJson.choices[0].message.content
+                  ? String(pJson.choices[0].message.content).replace(/<think>[\s\S]*?<\/think>/gi, "").trim()
+                  : "";
+                if (pTxt) return pTxt;
+              }
+            } catch (e) {}
+          }
+          return null;
+        }
+
+        /* Mode B: Direct Groq API using saved key */
+        var apiKey = await resolveGroqKeyForChat();
+        if (!apiKey) return null;
+
+        if (!requireVision && !liveModelsCache) {
+          try {
+            var mRes = await fetchWithTimeout("https://api.groq.com/openai/v1/models", {
+              method: "GET",
+              headers: { "Authorization": "Bearer " + apiKey }
+            }, 10000);
+            if (mRes.ok) {
+              var mJson = await mRes.json();
+              var ids = (mJson && Array.isArray(mJson.data)) ? mJson.data.map(function(x) { return String(x.id || ""); }) : [];
+              var filtered = modelList.filter(function(m) { return ids.indexOf(m) !== -1; });
+              if (filtered.length > 0) liveModelsCache = filtered;
+            }
+          } catch (e) {}
+        }
+        var candidates = (!requireVision && liveModelsCache) ? liveModelsCache : modelList;
+
+        for (var i = 0; i < candidates.length; i++) {
+          try {
+            var res = await fetchWithTimeout(GROQ_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + apiKey },
+              body: JSON.stringify({
+                model: candidates[i],
+                messages: messages,
+                temperature: typeof opts.temperature === "number" ? opts.temperature : 0.25,
+                max_tokens: opts.maxTokens || 1400
+              })
+            }, 35000);
+            var json = await res.json().catch(function() { return {}; });
+            if (res.ok) {
+              var txt = json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content
+                ? String(json.choices[0].message.content).replace(/<think>[\s\S]*?<\/think>/gi, "").trim()
+                : "";
+              if (txt) return txt;
+            } else if (res.status === 401 || res.status === 403) {
+              break;
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      /* 5. Clean Mobile Bubble Formatter */
+      function formatBotHtml(rawText) {
+        var cleaned = String(rawText || "")
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/^\|[\s:-]+\|[\s|:-]*$/gm, "")
+          .replace(/^\|\s*(.*?)\s*\|$/gm, function(_, inner) {
+            return "• " + inner.split("|").map(function(c) { return c.trim(); }).filter(Boolean).join(" — ");
+          });
+
+        var lines = cleaned.split(/\r?\n/);
+        var htmlParts = [];
+        var inList = false;
+        function closeList() { if (inList) { htmlParts.push("</ul>"); inList = false; } }
+        function inlineFmt(str) {
+          var safe = escHtml(str);
+          safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+          safe = safe.replace(/`([^`]+)`/g, '<code style="background:var(--bg); padding:1px 5px; border-radius:4px; font-weight:700;">$1</code>');
+          safe = safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#0284c7; font-weight:700; text-decoration:underline; word-break:break-all;">$1</a>');
+          return safe;
+        }
+        lines.forEach(function(line) {
+          var t = line.trim();
+          if (!t || /^[-─━]{3,}$/.test(t)) { closeList(); return; }
+          if (/^#{1,4}\s+/.test(t)) {
+            closeList();
+            htmlParts.push('<div class="ai-sec-head">' + inlineFmt(t.replace(/^#{1,4}\s+/, "")) + "</div>");
+            return;
+          }
+          if (/^\*\*[^*]+:?\*\*$/.test(t) || /^[1-9️⃣💊📋⚠️🩺📦🚚✅🛒🔍💳🎫↩️➕]+\s+\*\*[^*]+\*\*:?$/.test(t)) {
+            closeList();
+            htmlParts.push('<div class="ai-sec-head">' + inlineFmt(t.replace(/\*\*/g, "")) + "</div>");
+            return;
+          }
+          if (/^[•\-*]\s+/.test(t)) {
+            if (!inList) { htmlParts.push('<ul class="ai-bullet-list">'); inList = true; }
+            htmlParts.push("<li>" + inlineFmt(t.replace(/^[•\-*]\s+/, "")) + "</li>");
+            return;
+          }
+          closeList();
+          htmlParts.push('<div style="margin-bottom:5px;">' + inlineFmt(t) + "</div>");
+        });
+        closeList();
+        return htmlParts.join("");
+      }
+
+      function addBubble(role, text, imgUrl, extraHtml) {
+        var body = document.getElementById("aiChatBody");
+        if (!body) return null;
+        var div = document.createElement("div");
+        div.className = "ai-msg " + role;
+        var content = "";
+        if (imgUrl) content += '<img class="chat-thumb" src="' + imgUrl + '" alt="Photo" onclick="previewChatImage(this.src)" />';
+        content += (role === "bot") ? formatBotHtml(text) : ('<div>' + escHtml(text || "📷 Attached Photo") + '</div>');
+        if (extraHtml) content += extraHtml;
+        div.innerHTML = content;
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+        return div;
+      }
+
+      /* 6. Hook Photo / Reset / Ticket Controls Cleanly */
+      window.handleAiPhotoSelect = async function(ev) {
+        var file = (ev.target.files || [])[0];
+        if (!file) return;
+        try {
+          var prepared = await compressSmart400KBPhoto(file);
+          var dataUrl = await new Promise(function(resolve) {
+            var r = new FileReader();
+            r.onload = function(e) { resolve(e.target.result); };
+            r.readAsDataURL(prepared.blob);
+          });
+          chatPhotoDataUrl = dataUrl;
+          chatPhotoName = (file.name || "Photo") + " (" + Math.round(prepared.sizeBytes / 1024) + " KB)";
+          document.getElementById("aiAttachThumb").src = dataUrl;
+          document.getElementById("aiAttachName").textContent = "📷 " + chatPhotoName;
+          document.getElementById("aiAttachPreview").classList.add("show");
+          document.getElementById("aiChatInput").focus();
+        } catch (e) {
+          alert("⚠️ Photo attach नहीं हो सकी।");
+        } finally {
+          ev.target.value = "";
+        }
+      };
+
+      window.clearAiAttachment = function() {
+        chatPhotoDataUrl = "";
+        chatPhotoName = "";
+        var prev = document.getElementById("aiAttachPreview");
+        if (prev) prev.classList.remove("show");
+      };
+
+      window.resetAiChatHistory = function() {
+        window.clearAiAttachment();
+        var body = document.getElementById("aiChatBody");
+        if (body) body.innerHTML = "";
+        chatHistory = [];
+        pendingUpiDrafts = {};
+        resetTktFlow();
+        addBubble(
+          "bot",
+          "👋 **Welcome to RNS Pharmacy A-to-Z Smart AI Pharmacist!**\n\n" +
+          "मैं आपके फार्मेसी के हर काम में मदद कर सकता हूँ (Local Smart AI First + Groq AI Auto-Upgrade):\n\n" +
+          "• 💊 **किसी भी दवा का नाम लिखें:** लाइव स्टॉक चेक करूँगा, या उस दवा का **Composition (Salt)** ढूंढकर स्टॉक से विकल्प (Substitute) दूँगा।\n" +
+          "• ➕ **जो दवा स्टॉक में नहीं है:** उसे भी सीधे **Add Unlisted Medicine** या **Prescription Upload** से ऑर्डर करवा दूँगा।\n" +
+          "• 🛒 **Direct Order + UPI QR:** यहीं चैट में ऑर्डर, बिल व UPI QR (**" + RNS_TRADE_NAME + "**) तैयार करें।\n" +
+          "• 📦 **Live Tracking & 🎫 Tickets:** Order No. (`131601` / `RX-131601`) ट्रैक करें या सपोर्ट टिकट दर्ज/चेक करें।"
+        );
+      };
+
+      /* Ticket Handlers (No Customer Delete Permission) */
+      window.startCustomerTicketFlow = function() {
+        if (typeof window.toggleAiChat === "function") window.toggleAiChat(true);
+        resetTktFlow();
+        tktFlow.active = true;
+        tktFlow.step = "CHOOSE_TYPE";
+        var btns =
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:9px;">' +
+            '<button type="button" class="btn-primary" style="flex:1; min-width:135px; padding:9px;" onclick="selectTicketCustomerType(\'Existing Customer\')">🧾 Existing Customer</button>' +
+            '<button type="button" class="btn-blue" style="flex:1; min-width:135px; padding:9px;" onclick="selectTicketCustomerType(\'New Customer\')">👤 New Customer</button>' +
+          '</div>';
+        addBubble("bot", "🎫 **Raise a Support Ticket (RNS Pharmacy Support Desk)**\n\nकृपया चुनें:", "", btns);
+      };
+
+      window.selectTicketCustomerType = function(typeLabel) {
+        tktFlow.active = true;
+        tktFlow.customerType = typeLabel;
+        addBubble("user", typeLabel);
+        if (typeLabel === "Existing Customer") {
+          tktFlow.step = "EXISTING_ORDER_ID";
+          addBubble("bot", "🧾 कृपया अपना **Order No.** (जैसे `131601` या `RX-131601`) टाइप करके भेजें:");
+        } else {
+          tktFlow.step = "NEW_NAME_PHONE";
+          addBubble("bot", "👤 कृपया अपना **पूरा नाम (Name)** और **10-अंकों का मोबाइल नंबर** लिखकर भेजें:");
+        }
+        var inp = document.getElementById("aiChatInput");
+        if (inp) inp.focus();
+      };
+
+      window.promptCheckTicketStatus = function() {
+        if (typeof window.toggleAiChat === "function") window.toggleAiChat(true);
+        resetTktFlow();
+        tktFlow.active = true;
+        tktFlow.step = "CHECK_STATUS";
+        addBubble("bot", "🔍 कृपया अपना **Ticket ID** (जैसे `#RNSP-TKT-1234`) या **10-अंकों का मोबाइल नंबर** डालें:");
+        var inp = document.getElementById("aiChatInput");
+        if (inp) inp.focus();
+      };
+
+      async function lookupTickets(qStr) {
+        var q = String(qStr || "").trim().toLowerCase();
+        var qd = cleanPhoneDigits(q);
+        function findLocal() {
+          return (window.ticketsList || []).filter(function(t) {
+            var tid = String(t.id || "").toLowerCase();
+            var tph = cleanPhoneDigits(t.phone);
+            if (tid.indexOf(q) !== -1 || tid.replace(/^#/, "").indexOf(q.replace(/^#/, "")) !== -1) return true;
+            if (qd.length >= 4 && (tph.indexOf(qd) !== -1 || tid.replace(/\D/g, "").indexOf(qd) !== -1)) return true;
+            return false;
+          });
+        }
+        var f = findLocal();
+        if (f.length === 0 && typeof window.syncFromCloud === "function") {
+          await window.syncFromCloud(false, true, false).catch(function() {});
+          f = findLocal();
+        }
+        return f;
+      }
+
+      function formatTktList(list) {
+        if (!list || list.length === 0) return "❌ इस Ticket ID या मोबाइल नंबर से कोई टिकट नहीं मिला।";
+        return "🎫 **Your Live Support Ticket Status:**\n\n" + list.slice(0, 5).map(function(t) {
+          var badge = t.status === "Resolved" ? "🟢 **Resolved**" : "🟡 **Open (Under Review)**";
+          return "• **Ticket ID:** " + t.id + " | **Status:** " + badge + "\n• **Name:** " + t.name + (t.orderId ? (" | **Order No.:** " + t.orderId) : "") + "\n• **Complaint:** " + t.complaint + "\n• **Admin Remark:** " + (t.adminRemark || "Review in progress.") + "\n• **Date:** " + t.date;
+        }).join("\n\n");
+      }
+
+      async function handleTktStep(rawTxt) {
+        var txt = String(rawTxt || "").trim();
+        if (/^(cancel|exit|stop|रद्द|बंद)$/i.test(txt)) {
+          resetTktFlow();
+          return { handled: true, text: "✅ Ticket process cancelled. बताइए मैं आपकी क्या मदद करूँ?", extraHtml: "" };
+        }
+        if (tktFlow.step === "CHOOSE_TYPE") {
+          if (/exist|old|puran|order/i.test(txt)) { tktFlow.customerType = "Existing Customer"; tktFlow.step = "EXISTING_ORDER_ID"; return { handled: true, text: "🧾 कृपया अपना **Order No.** दर्ज करें:", extraHtml: "" }; }
+          if (/new|naya|first/i.test(txt)) { tktFlow.customerType = "New Customer"; tktFlow.step = "NEW_NAME_PHONE"; return { handled: true, text: "👤 कृपया अपना **Name** और **10-Digit Mobile Number** लिखें:", extraHtml: "" }; }
+          return { handled: true, text: "कृपया **Existing Customer** या **New Customer** चुनें (या `cancel` लिखें)।", extraHtml: "" };
+        }
+        if (tktFlow.step === "EXISTING_ORDER_ID") {
+          var cleanOid = txt.toUpperCase();
+          var mo = (window.ordersList || []).find(function(o) { return String(o.id || "").toUpperCase().indexOf(cleanOid) !== -1; });
+          tktFlow.orderId = mo ? mo.id : cleanOid;
+          tktFlow.name = mo ? mo.customer : "Existing Customer";
+          tktFlow.phone = mo ? mo.phone : "";
+          tktFlow.step = "EXISTING_COMPLAINT";
+          return { handled: true, text: "✅ Order No. **" + tktFlow.orderId + "** नोट हो गया। अब अपनी **समस्या / शिकायत (Complaint)** लिखें:", extraHtml: "" };
+        }
+        if (tktFlow.step === "EXISTING_COMPLAINT") {
+          if (txt.length < 3) return { handled: true, text: "कृपया अपनी समस्या थोड़ा विस्तार से लिखें।", extraHtml: "" };
+          var tk1 = await saveTicketToCloud({ id: "#RNSP-TKT-" + Math.floor(1000 + Math.random() * 9000), customerType: "Existing Customer", orderId: tktFlow.orderId, name: tktFlow.name, phone: tktFlow.phone, complaint: txt, status: "Open", adminRemark: "", createdAt: Date.now() });
+          resetTktFlow();
+          return { handled: true, text: "✅ **सपोर्ट टिकट दर्ज हो गया!**\n• **Ticket ID:** **" + tk1.id + "**\n• **Order No.:** " + tk1.orderId + "\n• **Status:** 🟡 Open", extraHtml: "" };
+        }
+        if (tktFlow.step === "NEW_NAME_PHONE") {
+          var pm = txt.match(/(\+?91[\s-]?)?([6-9]\d{9})/);
+          var ph = pm ? pm[2] : "";
+          var nm = txt.replace(/(\+?91[\s-]?)?[6-9]\d{9}/g, "").replace(/[,|:\-]+/g, " ").trim();
+          if (!ph) { tktFlow.name = nm || txt; tktFlow.step = "NEW_PHONE"; return { handled: true, text: "धन्यवाद **" + tktFlow.name + "**! अब अपना सही **10-अंकों का मोबाइल नंबर** लिखें:", extraHtml: "" }; }
+          tktFlow.name = nm || "Customer"; tktFlow.phone = ph; tktFlow.step = "NEW_COMPLAINT";
+          return { handled: true, text: "✅ **" + tktFlow.name + "** (" + tktFlow.phone + ") नोट हो गया। अब अपनी **समस्या / शिकायत (Complaint)** लिखें:", extraHtml: "" };
+        }
+        if (tktFlow.step === "NEW_PHONE") {
+          var pc = validateIndianMobile(txt);
+          if (!pc.valid) return { handled: true, text: "⚠️ कृपया सही 10-अंकों का भारतीय मोबाइल नंबर (6-9 से शुरू) दर्ज करें:", extraHtml: "" };
+          tktFlow.phone = pc.cleaned; tktFlow.step = "NEW_COMPLAINT";
+          return { handled: true, text: "✅ मोबाइल नंबर नोट हो गया। अब अपनी **समस्या / शिकायत** लिखें:", extraHtml: "" };
+        }
+        if (tktFlow.step === "NEW_COMPLAINT") {
+          if (txt.length < 3) return { handled: true, text: "कृपया अपनी समस्या थोड़ा विस्तार से लिखें।", extraHtml: "" };
+          var tk2 = await saveTicketToCloud({ id: "#RNSP-TKT-" + Math.floor(1000 + Math.random() * 9000), customerType: "New Customer", orderId: "", name: tktFlow.name, phone: tktFlow.phone, complaint: txt, status: "Open", adminRemark: "", createdAt: Date.now() });
+          resetTktFlow();
+          return { handled: true, text: "✅ **सपोर्ट टिकट दर्ज हो गया!**\n• **Ticket ID:** **" + tk2.id + "**\n• **Name:** " + tk2.name + " (" + tk2.phone + ")\n• **Status:** 🟡 Open", extraHtml: "" };
+        }
+        if (tktFlow.step === "CHECK_STATUS") {
+          var list = await lookupTickets(txt);
+          resetTktFlow();
+          return { handled: true, text: formatTktList(list), extraHtml: "" };
+        }
+        return { handled: false };
+      }
+
+      /* 7. PRIORITY 1: BUILT-IN LOCAL SMART AI ENGINE (A-TO-Z MANUAL FEATURES + LOCAL SALT SUBSTITUTE) */
+      async function runUpgradedLocalAI(userText, hasPhoto) {
+        var raw = String(userText || "").trim();
+        var ql = raw.toLowerCase();
+
+        if (tktFlow.active && !hasPhoto) return await handleTktStep(raw);
+
+        /* Ticket Delete Block */
+        if (/(delete|erase|remove|cancel|हटा|डिलीट).{0,25}(ticket|टिकट|complaint|शिकायत)|(ticket|टिकट).{0,25}(delete|erase|remove|हटा|डिलीट)/i.test(raw)) {
+          return { handled: true, text: "🔒 **Ticket Deletion Not Permitted**\n\nकस्टमर पोर्टल से टिकट Delete नहीं किया जा सकता। आप नया टिकट बना सकते हैं या स्टेटस चेक कर सकते हैं। सहायता के लिए कॉल करें: **" + RNS_HELPLINE + "**।", extraHtml: "" };
+        }
+
+        /* Ticket Status / Raise */
+        var tidM = raw.match(/#?RNSP-TKT-\d{3,6}/i);
+        if (tidM) return { handled: true, text: formatTktList(await lookupTickets(tidM[0])), extraHtml: "" };
+        if (/(ticket\s*status|check\s*ticket|टिकट\s*(का\s*)?स्टेटस|complaint\s*status)/i.test(raw)) {
+          var phIn = raw.match(/[6-9]\d{9}/);
+          if (phIn) return { handled: true, text: formatTktList(await lookupTickets(phIn[0])), extraHtml: "" };
+          resetTktFlow(); tktFlow.active = true; tktFlow.step = "CHECK_STATUS";
+          return { handled: true, text: "🔍 कृपया अपना **Ticket ID** (`#RNSP-TKT-XXXX`) या **10-अंकों का मोबाइल नंबर** डालें:", extraHtml: "" };
+        }
+        if (/(raise\s*ticket|create\s*ticket|new\s*ticket|support\s*ticket|टिकट\s*बना|शिकायत\s*दर्ज)/i.test(raw)) {
+          resetTktFlow(); tktFlow.active = true; tktFlow.step = "CHOOSE_TYPE";
+          var b = '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:9px;"><button type="button" class="btn-primary" style="flex:1; min-width:135px; padding:9px;" onclick="selectTicketCustomerType(\'Existing Customer\')">🧾 Existing Customer</button><button type="button" class="btn-blue" style="flex:1; min-width:135px; padding:9px;" onclick="selectTicketCustomerType(\'New Customer\')">👤 New Customer</button></div>';
+          return { handled: true, text: "🎫 **Raise a Support Ticket**\n\nकृपया चुनें कि आप **Existing Customer** हैं या **New Customer**:", extraHtml: b };
+        }
+
+        if (hasPhoto) return { handled: false };
+
+        /* A-to-Z Feature: Custom / Unlisted Medicine Adding Question ("क्या मैं अलग से दवा ऐड कर सकता हूँ?") */
+        if (/(alag\s*se|अलग\s*से|unlisted|custom\s*med|not\s*in\s*stock|not\s*listed|स्टॉक\s*में\s*नहीं|लिस्ट\s*में\s*नहीं|bahar\s*se|add\s*on|add\s*other\s*med|नई\s*दवा\s*जोड़|दवा\s*ऐड\s*कर)/i.test(raw)) {
+          var addBtns =
+            '<div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:9px;">' +
+              '<button type="button" class="btn-primary" style="flex:1; min-width:155px; padding:8px 11px; font-size:12px;" onclick="openCustomAddPrefilled(\'\')">➕ Add Unlisted Medicine (Name + MRP)</button>' +
+              '<button type="button" class="btn-blue" style="flex:1; min-width:140px; padding:8px 11px; font-size:12px;" onclick="toggleAiChat(false); openModal(\'rxModal\')">📄 Upload Prescription</button>' +
+            '</div>';
+          return {
+            handled: true,
+            text:
+              "✅ **जी हाँ! आप स्टॉक के बाहर की भी कोई भी दवा अलग से ऐड करके ऑर्डर कर सकते हैं।**\n\n" +
+              "RNS Pharmacy पर आपके पास **3 आसान रास्ते** हैं:\n" +
+              "• **1) Direct Add Medicine:** नीचे **➕ Add Unlisted Medicine** दबाएं, दवा का नाम व अनुमानित MRP डालें और सीधे ऑर्डर कर दें। हमारे लाइसेंस्ड फार्मासिस्ट असली MRP व उपलब्धता जांचकर आपको कॉल/अपडेट करेंगे।\n" +
+              "• **2) Doctor Prescription Upload:** नीचे **📄 Upload Prescription** से पर्ची की फोटो भेजें—फार्मासिस्ट उसी `RX-1316...` Order No. पर पूरा बिल तैयार कर देंगे।\n" +
+              "• **3) यहीं चैट में दवा का नाम लिखें:** मैं उस दवा का **Composition (Salt)** ढूंढकर बताऊँगा कि उसी सॉल्ट का कोई विकल्प हमारे स्टॉक में है या नहीं!",
+            extraHtml: addBtns
+          };
+        }
+
+        /* Prescription Upload / Re-upload Help */
+        if (/(upload\s*prescription|पर्ची\s*(अपलोड|भेज|दोबारा)|re[\s\-]?upload)/i.test(raw)) {
+          var rxBtns =
+            '<div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:9px;">' +
+              '<button type="button" class="btn-primary" style="padding:8px 12px; font-size:12px;" onclick="toggleAiChat(false); openModal(\'rxModal\')">📄 Upload New Prescription</button>' +
+              '<button type="button" class="btn-outline" style="padding:7px 12px; font-size:12px;" onclick="toggleAiChat(false); openTrackFullPage()">📦 Track / Re-upload Rx</button>' +
+            '</div>';
+          return {
+            handled: true,
+            text:
+              "📄 **Prescription Upload & Re-upload Guide**\n\n" +
+              "• नई पर्ची भेजने के लिए नीचे **📄 Upload New Prescription** दबाएं—आपको `RX-1316...` Order No. मिलेगा और हमारे फार्मासिस्ट उसी नंबर पर पूरा बिल बना देंगे।\n" +
+              "• यदि फार्मेसी ने धुंधली/कटी पर्ची की वजह से **Re-upload** माँगा है, तो **Track Order** में जाकर अपना Order No. डालें—वहीं नई साफ पर्ची अपलोड करने का बॉक्स खुल जाएगा।",
+            extraHtml: rxBtns
+          };
+        }
+
+        /* Live Order / Rx / Courier Tracking (1316xx, RX-1316xx, legacy RNS-, Phone, AWB) */
+        var ordToks = raw.match(/\b(?:(?:RNS|RX)-?\d{4,10}|1316\d{2,6})\b/gi) || [];
+        var phToks = raw.match(/\b[6-9]\d{9}\b/g) || [];
+        var awbToks = raw.match(/\b(?:[A-Z]{2}\d{9}IN|[A-Z]\d{8,11}|\d{11,16})\b/gi) || [];
+
+        if (ordToks.length > 0 || (/(track|status|order|courier|parcel|awb|कहाँ|कहां|स्टेटस)/i.test(raw) && (phToks.length > 0 || awbToks.length > 0))) {
+          var qt = ordToks[0] || phToks[0] || awbToks[0];
+          var moList = (window.ordersList || []).filter(function(o) { return matchUniversalRecord(o.phone, o.id, o.trackingId, qt); });
+          if (moList.length === 0 && typeof window.syncFromCloud === "function") {
+            await window.syncFromCloud(false, true, false).catch(function() {});
+            moList = (window.ordersList || []).filter(function(o) { return matchUniversalRecord(o.phone, o.id, o.trackingId, qt); });
+          }
+          if (moList.length > 0) {
+            var top = moList[0];
+            var txtLines = moList.slice(0, 3).map(function(o) {
+              var st = STAGE_MAP[normalizeOrderStatus(o.status)] || STAGE_MAP.PROCESSING;
+              var gr = o.totals && o.totals.grandTotal ? ("₹" + Number(o.totals.grandTotal).toFixed(2)) : "Under Review";
+              var cStr = "";
+              if (isTrackingVisibleStage(st.key) && (o.trackingId || o.courierName || o.deliveryEta)) {
+                var ci = detectCourierTrackingLinks(o.trackingId, o.courierName);
+                cStr = "\n• **Courier:** " + (o.courierName || ci.name) + (o.trackingId ? (" | **Tracking ID:** " + o.trackingId) : "") + (o.deliveryEta ? (" | **Delivery:** " + o.deliveryEta) : "");
+              }
+              var pWarn = o.priceUpdatePending ? "\n• ⚠️ **Action Needed:** Revised MRP/Delivery confirmation waiting on Tracking Portal." : "";
+              var rWarn = o.rxReuploadPending ? "\n• 📄 **Action Needed:** Prescription Re-upload requested (" + (o.rxReuploadReason || "Unclear photo") + ")." : "";
+              return "**Order No. " + o.id + "** — " + st.icon + " **" + st.label + "**\n• **Customer:** " + o.customer + " | **Bill:** " + gr + " (" + o.payMethod + ")" + cStr + pWarn + rWarn;
+            }).join("\n\n");
+            var tBtns = '<div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:9px;"><button type="button" class="btn-primary" style="padding:6px 12px; font-size:12px;" onclick="toggleAiChat(false); openTrackFullPage(\'' + escHtml(top.id) + '\')">📦 Open Live Tracking Page</button>' + (top.items && top.items.length > 0 ? '<button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" onclick="printBill(\'' + escHtml(top.id) + '\')">🖨️ Print Bill</button>' : '') + '</div>';
+            return { handled: true, text: "📦 **Live Order Tracking Update:**\n\n" + txtLines, extraHtml: tBtns };
+          } else if (awbToks.length > 0) {
+            var ext = detectCourierTrackingLinks(awbToks[0], raw);
+            return { handled: true, text: "🚚 **Courier Tracking**\n• **Tracking ID:** " + awbToks[0] + "\n• **Carrier:** " + ext.name + (ext.url ? ("\n• **Link:** " + ext.url) : ""), extraHtml: "" };
+          }
+        }
+
+        if (/^(how\s*can\s*i\s*track|track\s*order|track\s*my\s*order|ऑर्डर\s*ट्रैक)/i.test(ql)) {
+          return { handled: true, text: "📦 यहीं चैट में अपना **Order No.** (`131601` / `RX-131601`) या **10-अंकों का मोबाइल नंबर** लिखें, या नीचे बटन दबाएं:", extraHtml: '<div style="margin-top:8px;"><button type="button" class="btn-primary" style="padding:7px 13px; font-size:12px;" onclick="toggleAiChat(false); openTrackFullPage()">📦 Open Tracking Portal</button></div>' };
+        }
+
+        /* Return Policy, Delivery Policy, Contact & Greetings */
+        if (/(return\s*policy|refund\s*policy|unboxing|वापसी|रिटर्न)/i.test(raw)) {
+          return {
+            handled: true,
+            text: "↩️ **RNS Pharmacy Return & Refund Policy**\n• **केवल 2 वैध कारण (48 घंटे के अंदर):** (1) डैमेज/लीक/खुला/एक्सपायर्ड प्रोडक्ट या (2) गलत दवा डिलीवर होना।\n• **अनिवार्य Uncut Unboxing Video:** सील बंद पार्सल से पूरा पैकेट खोलने तक का बिना कटा वीडियो अनिवार्य है।\n• **No Change of Mind:** सही दवा मिलने के बाद मन बदलने पर कोई Return/Refund नहीं होगा।",
+            extraHtml: '<div style="margin-top:8px;"><button type="button" class="btn-outline" style="padding:6px 11px; font-size:11.5px;" onclick="openLegalPage(\'return\')">📜 Read Full A4 Return Policy</button></div>'
+          };
+        }
+
+        if (/(delivery\s*time|delivery\s*charge|packaging|shipping|kitna\s*charge|डिलीवरी\s*(समय|टाइम|चार्ज))/i.test(raw)) {
+          return {
+            handled: true,
+            text: "🚚 **Delivery & Billing Rules**\n• **Local (~3 km, PIN 274303):** 1 से 3 घंटे (Self Delivery)।\n• **Outstation (>3 km):** 3–4 working days (सामान्य दूरी) या 4–6 working days (दूर के शहर)।\n• **Charges:** ₹500 से कम पर ₹50 डिलीवरी चार्ज (₹500+ पर **FREE**) + ₹6 पैकेजिंग चार्ज।\n• **Payments:** UPI (**" + RNS_TRADE_NAME + "** + 12-Digit UTR) या Cash on Delivery (COD)।",
+            extraHtml: ""
+          };
+        }
+
+        if (/(helpline|contact|phone\s*number|address|location|upi\s*id|website|पता|नंबर|हेल्पलाइन)/i.test(raw) && !/order\s*(karna|book|place)/i.test(raw)) {
+          return { handled: true, text: "🏪 **RNS PHARMACY**\n• **Address:** " + RNS_ADDRESS + "\n• **24×7 Helpline:** " + RNS_HELPLINE + "\n• **Email:** " + RNS_EMAIL + "\n• **UPI Trade Name:** " + RNS_TRADE_NAME + " (" + RNS_UPI_ID + ")\n• **Portal:** " + RNS_WEB_URL, extraHtml: "" };
+        }
+
+        if (/^(hi|hello|hey|namaste|namaskar|hii+|good\s*(morning|afternoon|evening)|नमस्ते|हेलो)[!.\s]*$/i.test(raw)) {
+          return {
+            handled: true,
+            text: "🙏 **नमस्ते! RNS Pharmacy AI Pharmacist में आपका स्वागत है।**\n• 💊 किसी भी **दवा का नाम** लिखें — स्टॉक में रेट बताऊँगा या **Composition** से उसी सॉल्ट का विकल्प दूँगा।\n• ➕ जो दवा स्टॉक में नहीं है, उसे भी सीधे ऐड या पर्ची अपलोड से ऑर्डर कर सकते हैं।\n• 📦 **Order No.** डालकर ट्रैक करें या **🎫 Raise Ticket** से सहायता लें।",
+            extraHtml: ""
+          };
+        }
+
+        /* Instant Local Medicine Search + Local Brand-to-Salt Substitute Engine */
+        var isFullOrderMsg = /(order\s*(karna|book|place|chahiye)|want\s*to\s*(order|buy)|book\s*medicine|mera\s*naam|address\s*:|pin\s*code)/i.test(raw);
+        if (!isFullOrderMsg && raw.length >= 3) {
+          /* Step A: Exact / Direct Match in Live Stock */
+          var tokens = ql.split(/[^a-z0-9]+/).filter(function(w) {
+            return w.length >= 3 && !/^(what|price|rate|cost|info|about|tell|show|dawa|dawai|medicine|tablet|syrup|capsule|ka|ki|ke|hai|mein|kya|kitna|available|stock|uses|use|for|bhai|mujhe|chahiye|milega|milegi|iska|composition|salt|substitute|vikalp)$/.test(w);
+          });
+
+          if (tokens.length > 0) {
+            var exactLive = (window.stockList || []).filter(function(m) {
+              if (getExpiryStatus(m.exp).state === "EXPIRED") return false;
+              var hay = [m.name, m.generic, m.company].join(" ").toLowerCase();
+              return tokens.every(function(tk) { return hay.indexOf(tk) !== -1; });
+            }).slice(0, 4);
+
+            if (exactLive.length > 0) {
+              var inStockOnly = exactLive.filter(function(m) { var s = parseInt(m.stock, 10); return isNaN(s) || s > 0; });
+              var kbHit = LOCAL_BRAND_DB.find(function(k) { return k.kw.test(raw); });
+              var replyTxt = "💊 **यह दवा RNS Pharmacy के लाइव स्टॉक में उपलब्ध है:**" +
+                (kbHit ? ("\n• **Composition:** " + kbHit.comp + "\n• **Uses:** " + kbHit.uses + "\n• **Note:** " + kbHit.note) : "");
+              var extraCards = inStockOnly.length > 0
+                ? buildStockSubstituteCardHtml(inStockOnly, "✅ Available in Live Stock (Tap to Add):")
+                : buildUnlistedOrderActionCardHtml(exactLive[0].name);
+              return { handled: true, text: replyTxt, extraHtml: extraCards };
+            }
+          }
+
+          /* Step B: Not Directly in Stock -> Check Local Indian Brand Knowledge Base -> Match Same-Salt in Full Stock! */
+          var brandMatch = LOCAL_BRAND_DB.find(function(k) { return k.kw.test(raw); });
+          if (brandMatch) {
+            var subs = findSameSaltSubstitutesInFullStock(brandMatch.salts, "");
+            var medTxt =
+              "🧪 **" + brandMatch.brand + " — Composition & Substitute Analysis**\n\n" +
+              "• **Generic Salt / Composition:** **" + brandMatch.comp + "**\n" +
+              "• **Main Uses:** " + brandMatch.uses + "\n" +
+              "• **Precaution:** " + brandMatch.note + "\n" +
+              "• **Store Stock Status:** यह सटीक ब्रांड अभी लाइव स्टॉक में नहीं है।";
+
+            var extraBox = subs.length > 0
+              ? (buildStockSubstituteCardHtml(subs, "💊 Same Composition Alternative(s) Available in Our Stock:") +
+                 '<div style="margin-top:8px; text-align:center;"><button type="button" class="btn-outline" style="width:100%; padding:7px; font-size:11.5px;" onclick="openCustomAddPrefilled(\'' + escHtml(brandMatch.brand.split("/")[0].trim()) + '\')">➕ नहीं, मुझे यही ब्रांड चाहिए (Add Unlisted Medicine)</button></div>')
+              : buildUnlistedOrderActionCardHtml(brandMatch.brand.split("/")[0].trim());
+
+            return { handled: true, text: medTxt, extraHtml: extraBox };
+          }
+        }
+
+        /* Anything unknown (like a rare brand, custom query, or conversational ordering) -> Auto-hand off to Groq AI! */
+        return { handled: false };
+      }
+
+      /* 8. Process AI Tags: [[FIND_SALT:...]], [[UNLISTED_MED:...]], [[UPI_PAYMENT:...]], [[CREATE_ORDER:...]] */
+      async function processHybridAiTags(rawReply, photoUrl, originalUserQuery) {
+        var visibleText = String(rawReply || "");
+        var extraHtml = "";
+
+        /* Tag A: [[FIND_SALT:salt1, salt2 | BrandName]] -> Search ENTIRE live stockList for same composition! */
+        var saltMatch = visibleText.match(/\[\[FIND_SALT:([\s\S]*?)\]\]/i);
+        if (saltMatch) {
+          visibleText = visibleText.replace(saltMatch[0], "").trim();
+          var parts = saltMatch[1].split("|");
+          var saltStr = String(parts[0] || "").trim();
+          var askedBrand = String(parts[1] || "").trim();
+          var subs = findSameSaltSubstitutesInFullStock(saltStr, askedBrand.toLowerCase());
+          if (subs.length > 0) {
+            extraHtml += buildStockSubstituteCardHtml(subs, "💊 Same Composition Substitute(s) in RNS Pharmacy Stock:");
+            extraHtml += '<div style="margin-top:7px;"><button type="button" class="btn-outline" style="width:100%; padding:7px; font-size:11.5px;" onclick="openCustomAddPrefilled(\'' + escHtml(askedBrand) + '\')">➕ Or Request Exact Brand "' + escHtml(askedBrand || "Medicine") + '" (Pharmacist Will Call)</button></div>';
+          } else {
+            extraHtml += buildUnlistedOrderActionCardHtml(askedBrand);
+          }
+        }
+
+        /* Tag B: [[UNLISTED_MED:MedicineName]] -> Direct Add Button + Pharmacist Call Info */
+        var unlMatch = visibleText.match(/\[\[UNLISTED_MED:([\s\S]*?)\]\]/i);
+        if (unlMatch) {
+          visibleText = visibleText.replace(unlMatch[0], "").trim();
+          if (!extraHtml) extraHtml += buildUnlistedOrderActionCardHtml(String(unlMatch[1] || "").trim());
+        }
+
+        /* Tag C: [[UPI_PAYMENT:...]] or [[CREATE_ORDER:...]] -> Full In-Chat Order Booking */
+        var ordMatch = visibleText.match(/\[\[(UPI_PAYMENT|CREATE_ORDER):([\s\S]*?)\]\]/);
+        if (ordMatch) {
+          var tagType = ordMatch[1];
+          visibleText = visibleText.replace(ordMatch[0], "").trim();
+          var data = safeJsonParse(ordMatch[2], null);
+          if (data && data.customerName && data.phone && data.address) {
+            var phCheck = validateIndianMobile(data.phone);
+            if (!phCheck.valid) {
+              visibleText += "\n\n⚠️ कृपया ऑर्डर कन्फर्म करने के लिए सही **10-अंकों का भारतीय मोबाइल नंबर** (6-9 से शुरू) दर्ज करें।";
+            } else {
+              var items = Array.isArray(data.items) ? data.items.map(function(it) {
+                var matched = (window.stockList || []).find(function(m) {
+                  return String(m.name || "").toLowerCase() === String(it.name || "").trim().toLowerCase();
+                });
+                var rate = matched ? (Number(matched.price) || Number(matched.mrp) || 0) : (parseFloat(it.price) || parseFloat(it.mrp) || 0);
+                var mrp  = matched ? (Number(matched.mrp) || rate) : (parseFloat(it.mrp) || rate);
+                return {
+                  id: matched ? matched.id : ("AI_" + Date.now() + "_" + Math.floor(Math.random() * 999)),
+                  name: String(it.name || "Medicine").trim(),
+                  generic: matched ? matched.generic : "Custom / Unlisted Medicine (AI Order)",
+                  company: matched ? matched.company : "",
+                  pack: matched ? matched.pack : "Standard Pack",
+                  batch: matched ? matched.batch : "Verified",
+                  exp: matched ? matched.exp : "Fresh",
+                  mrp: mrp,
+                  price: rate,
+                  qty: Math.max(1, parseInt(it.qty, 10) || 1),
+                  isCustom: !matched
+                };
+              }).filter(function(x) { return !!x.name; }) : [];
+
+              var promoObj = null;
+              if (data.promoCode) {
+                var fp = (window.promosList || []).find(function(p) { return String(p.code || "").toUpperCase() === String(data.promoCode).trim().toUpperCase(); });
+                var sub = items.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+                if (fp && validatePromoEligibility(fp, sub, phCheck.cleaned, false)) promoObj = JSON.parse(JSON.stringify(fp));
+              }
+              var totals = calculateTotalsFromItems(items, promoObj, null);
+              var draft = {
+                customerName: String(data.customerName).trim(),
+                phone: phCheck.cleaned,
+                address: String(data.address).trim(),
+                paymentMethod: String(data.paymentMethod || "COD").toUpperCase() === "UPI" ? "UPI" : "COD",
+                utr: String(data.utr || "").trim(),
+                note: String(data.note || "Placed via RNS AI Pharmacist").trim(),
+                promoUsed: promoObj,
+                items: items,
+                totals: totals,
+                attachedPhotoUrl: photoUrl || ""
+              };
+
+              var wantsUpi = (tagType === "UPI_PAYMENT" || draft.paymentMethod === "UPI");
+              var utrCheck = validateUtr12(draft.utr);
+              if (wantsUpi && !utrCheck.valid && totals.grandTotal > 0) {
+                var cid = "UPI_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+                pendingUpiDrafts[cid] = draft;
+                var qrUrl = getDynamicUpiQrUrl(totals.grandTotal, "RNS AI Order", RNS_UPI_ID, RNS_TRADE_NAME);
+                var upiHref = buildUpiDeepLink(totals.grandTotal, "RNS AI Order", RNS_UPI_ID, RNS_TRADE_NAME);
+                extraHtml +=
+                  '<div style="margin-top:10px; padding:13px; border:2px dashed #0f766e; border-radius:13px; background:var(--primary-bg); text-align:center;">' +
+                    '<div style="font-size:13.5px; font-weight:900; color:#0f766e; margin-bottom:6px;">💳 UPI QR Payment — ' + escHtml(RNS_TRADE_NAME) + ' (₹' + totals.grandTotal.toFixed(2) + ')</div>' +
+                    '<img src="' + qrUrl + '" alt="UPI QR" style="width:170px; height:170px; background:#fff; padding:5px; border-radius:9px; border:1px solid var(--border); margin-bottom:8px;" />' +
+                    '<div style="margin-bottom:9px;"><a href="' + upiHref + '" class="btn-upi-app" style="padding:7px 12px; font-size:12px;">📱 Pay via UPI App</a></div>' +
+                    '<input type="text" id="hybUtrInp_' + cid + '" class="input-field" style="border:2px solid #0f766e; background:#fff; color:#0f172a; font-weight:700; margin-bottom:7px;" placeholder="Enter Valid 12-Digit UTR Number *" />' +
+                    '<button type="button" id="hybUtrBtn_' + cid + '" class="btn-primary" style="width:100%; padding:9px; margin-bottom:6px;" onclick="confirmHybridAiOrder(\'' + cid + '\', \'UPI\')">✅ Submit 12-Digit UTR &amp; Confirm Order</button>' +
+                    '<button type="button" class="btn-outline" style="width:100%; padding:7px; font-size:12px; background:var(--card);" onclick="confirmHybridAiOrder(\'' + cid + '\', \'COD\')">💵 Switch to COD</button>' +
+                  '</div>';
+              } else {
+                var created = await commitHybridOrder(draft, (wantsUpi && utrCheck.valid) ? "UPI" : "COD", utrCheck.valid ? utrCheck.cleaned : "");
+                visibleText += (visibleText ? "\n\n" : "") + buildProfessionalOrderMessage(created);
+                extraHtml += '<div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:9px;">' + (created.items.length > 0 ? '<button type="button" class="btn-outline" style="padding:6px 11px; font-size:12px;" onclick="printBill(\'' + escHtml(created.id) + '\')">🖨️ Official Bill</button>' : '') + '<button type="button" class="btn-primary" style="padding:6px 11px; font-size:12px;" onclick="toggleAiChat(false); openTrackFullPage(\'' + escHtml(created.id) + '\')">📦 Track Order</button></div>';
+              }
+            }
+          }
+        }
+
+        return { text: visibleText, extraHtml: extraHtml };
+      }
+
+      async function commitHybridOrder(draft, payMode, utrStr) {
+        var isRxOnly = Boolean(draft.attachedPhotoUrl && (!draft.items || draft.items.length === 0));
+        var orderNo = await generateNextOrderNo(isRxOnly);
+        var fid = "";
+        if (draft.attachedPhotoUrl) {
+          var up = await uploadCustomerPhotoToBucket(draft.attachedPhotoUrl, orderNo);
+          fid = up.fileId;
+        }
+        await fetchFreshStockFromCloud();
+        var deducted = false;
+        (draft.items || []).forEach(function(it) {
+          if (!it.isCustom) {
+            var m = findInventoryMatchForOrderItem(it);
+            if (m) { m.stock = Math.max(0, Number(m.stock || 0) - Number(it.qty || 1)); deducted = true; }
+          }
+        });
+        var ord = normalizeOrderRecord({
+          id: orderNo, _docId: orderNo, _rowType: isRxOnly ? "rx" : "order", isRx: Boolean(fid || isRxOnly),
+          createdAt: Date.now(), updatedAt: Date.now(), date: new Date().toLocaleString(),
+          customer: draft.customerName, phone: draft.phone, address: draft.address, note: draft.note,
+          payMethod: payMode, utrNumber: payMode === "UPI" ? utrStr : "", utrStatus: payMode === "UPI" ? "Pending Verification" : "N/A",
+          upiPayEnabled: (payMode === "COD"), upiPayHiddenByOwner: false, upiPayAmount: draft.totals ? Number(draft.totals.grandTotal) : 0,
+          stockDeducted: Boolean(draft.items && draft.items.length > 0), stockRestored: false,
+          promoUsed: draft.promoUsed || null, customDeliveryCharge: draft.totals ? draft.totals.deliveryCharge : 0,
+          fileId: fid, image: fid, items: draft.items || [], totals: draft.totals, status: "PROCESSING"
+        }, orderNo, isRxOnly ? "rx" : "order");
+        await saveOrderToCloud(ord);
+        if (deducted) await saveStockToCloud(false);
+        if (typeof window.renderCatalog === "function") window.renderCatalog();
+        if (typeof window.renderAdminTables === "function") window.renderAdminTables();
+        return ord;
+      }
+
+      window.confirmHybridAiOrder = async function(cid, mode) {
+        var draft = pendingUpiDrafts[cid];
+        if (!draft) return;
+        var utrVal = "";
+        if (mode === "UPI") {
+          var inp = document.getElementById("hybUtrInp_" + cid);
+          var uc = validateUtr12(inp ? inp.value : "");
+          if (!uc.valid) { alert("⚠️ कृपया सही 12-अंकों/अक्षरों का UTR नंबर डालें!"); if (inp) inp.focus(); return; }
+          utrVal = uc.cleaned;
+        }
+        var btn = document.getElementById("hybUtrBtn_" + cid);
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Confirming Order..."; }
+        try {
+          var created = await commitHybridOrder(draft, mode, utrVal);
+          delete pendingUpiDrafts[cid];
+          addBubble("bot", "✅ **Order Confirmed (" + mode + ")!**\n\n" + buildProfessionalOrderMessage(created), "", '<div style="display:flex; gap:7px; margin-top:8px;"><button type="button" class="btn-primary" style="padding:6px 11px; font-size:12px;" onclick="toggleAiChat(false); openTrackFullPage(\'' + escHtml(created.id) + '\')">📦 Track Order</button></div>');
+        } catch (err) {
+          if (btn) { btn.disabled = false; btn.textContent = "✅ Submit 12-Digit UTR & Confirm Order"; }
+          alert("❌ Error: " + (err.message || "Try again"));
+        }
+      };
+
+      /* 9. Master Send Message Controller (Priority 1: Local Smart AI -> Priority 2: Automatic Groq AI) */
+      window.sendAiChatMessage = async function() {
+        var inp = document.getElementById("aiChatInput");
+        var sendBtn = document.getElementById("aiSendBtn");
+        var userText = String(inp ? inp.value : "").trim();
+        var photoUrl = chatPhotoDataUrl;
+        if (!userText && !photoUrl) return;
+
+        if (inp) inp.value = "";
+        window.clearAiAttachment();
+        addBubble("user", userText || "📷 कृपया इस दवा/पर्चे की जानकारी बताएं।", photoUrl);
+
+        /* STEP 1: FIRST PRIORITY — BUILT-IN LOCAL SMART AI */
+        try {
+          var localRes = await runUpgradedLocalAI(userText, Boolean(photoUrl));
+          if (localRes && localRes.handled) {
+            addBubble("bot", localRes.text, "", localRes.extraHtml || "");
+            chatHistory.push({ role: "user", content: userText });
+            chatHistory.push({ role: "assistant", content: localRes.text });
+            return;
+          }
+        } catch (e) {}
+
+        /* STEP 2: SECOND PRIORITY — AUTOMATIC GROQ AI (HUMAN PHARMACIST BRAIN + FULL A-TO-Z KNOWLEDGE) */
+        var thinking = addBubble("bot", "⏳ Analyzing medicine composition & live pharmacy stock...");
+        if (sendBtn) sendBtn.disabled = true;
+
+        try {
+          /* Build rich store context (Compact list of top 60 live non-expired medicines so Groq sees broad stock too) */
+          var liveMeds = (window.stockList || []).filter(function(m) {
+            var stk = parseInt(m.stock, 10);
+            return getExpiryStatus(m.exp).state !== "EXPIRED" && (isNaN(stk) || stk > 0);
+          });
+          var catalogSnapshot = liveMeds.slice(0, 60).map(function(m) {
+            return "- " + m.name + " [" + (m.generic || "") + "] | Rs." + (m.price || m.mrp) + " (MRP Rs." + m.mrp + ")";
+          }).join("\n");
+
+          var systemPrompt =
+            "You are the intelligent 24x7 AI Pharmacist for RNS PHARMACY (Kali Mata Road, Sikta, Kushinagar, UP - 274303 | Helpline: " + RNS_HELPLINE + " | UPI Trade Name: " + RNS_TRADE_NAME + ").\n\n" +
+            "COMPLETE A-TO-Z STORE CAPABILITIES (NEVER CONTRADICT THESE):\n" +
+            "1. STOCK ORDERING: Customers can order any medicine from our live catalog.\n" +
+            "2. UNLISTED / CUSTOM MEDICINE ADD-ON (YES — ALWAYS ALLOWED!): Customers CAN easily add & order ANY medicine that is NOT in our stock! They can use '➕ Add Unlisted Medicine (Name + MRP)' button, Cart Custom MRP box, OR upload a doctor's prescription ('↑ Upload Prescription'). Our licensed pharmacist checks availability, updates actual MRP if needed, and calls/notifies the customer.\n" +
+            "3. COMPOSITION & SUBSTITUTE INTELLIGENCE (CRITICAL): Whenever a customer asks about ANY Indian medicine brand (e.g., Corex DX, Augmentin, Zerodol-SP, syrup, tablet, drops) that is NOT directly in the live catalog below:\n" +
+            "   - Clearly state its exact Generic Salt / Active Composition, main uses, and brief safety precautions.\n" +
+            "   - ALWAYS append this exact hidden tag at the end of your reply so our system automatically searches our FULL inventory for same-salt substitutes OR shows the 'Add Unlisted Medicine' button:\n" +
+            "     [[FIND_SALT:ActiveSalt1, ActiveSalt2 | ExactAskedBrandName]]\n" +
+            "   - Tell the customer: if a same-composition medicine is in our stock, they can review it with a doctor/pharmacist; otherwise they can tap 'Add Unlisted Medicine' or 'Upload Prescription' and our pharmacist will call them!\n" +
+            "4. PRESCRIPTION & RE-UPLOAD: Rx uploads get RX-1316... Order No.; if unclear, pharmacist requests Re-upload on Tracking Portal.\n" +
+            "5. PRICING & BILLING: Orders < Rs.500 = Rs.50 delivery (Rs.500+ FREE) + Rs.6 packaging. If admin updates MRP or delivery > Rs.50, customer gets Proceed/Agree or Reject alert on Tracking Portal.\n" +
+            "6. TRACKING & DELIVERY: Order No. starts with 1316 (or RX-1316). Local (~3km, 274303) = 1-3 hrs (Self). Outstation = 3-6 working days courier (tracking visible from Ready to Ship onward).\n" +
+            "7. RETURN POLICY: Strictly ONLY Damaged/Expired OR Wrong Product within 48 hrs with mandatory continuous uncut unboxing video. NO return on change of mind.\n" +
+            "8. IN-CHAT ORDERING: If customer wants to place an order right here (stock OR unlisted medicine), collect: Medicine(s)+Qty+Approx MRP (if unlisted), Full Name, 10-digit Indian Mobile, Full Address with PIN, Optional Promo Code, Payment Mode (UPI/COD). Output [[UPI_PAYMENT:{...}]] for UPI without UTR, or [[CREATE_ORDER:{...}]] for COD/verified UTR.\n" +
+            "9. FORMATTING: Reply in the EXACT language the customer used (Hindi, Hinglish, or English). Use clean bold headings & short bullets. NEVER use Markdown tables or raw <br> tags. Never mention personal/owner names.\n\n" +
+            "LIVE IN-STOCK SNAPSHOT (" + liveMeds.length + " total items in store):\n" + catalogSnapshot;
+
+          var msgs = [{ role: "system", content: systemPrompt }].concat(chatHistory.slice(-8));
+          var aiReply = null;
+
+          if (photoUrl) {
+            var pTxt = userText || "Identify the medicine(s) in this photo, state exact generic composition/salts, uses, precautions, and include [[FIND_SALT:salts | brandName]].";
+            aiReply = await callHybridGroq(msgs.concat([{
+              role: "user",
+              content: [{ type: "text", text: pTxt }, { type: "image_url", image_url: { url: photoUrl } }]
+            }]), { requireVision: true, temperature: 0.25, maxTokens: 1300 });
+          } else {
+            aiReply = await callHybridGroq(msgs.concat([{ role: "user", content: userText }]), {
+              requireVision: false, temperature: 0.25, maxTokens: 1300
+            });
+          }
+
+          /* Graceful Fallback if Groq Key isn't configured or offline -> Still Give Unlisted Medicine + Pharmacist Call Option! */
+          if (!aiReply) {
+            var guessName = userText.replace(/(kya|hai|chahiye|milega|milegi|iska|composition|salt|order|karna|bhai|please|tell|me|about|price|rate)/gi, "").trim();
+            var fallbackMsg =
+              "💊 **RNS Pharmacy Smart Assistant**\n\n" +
+              "यह दवा हमारे लाइव स्टॉक में सीधे नाम से नहीं मिली—लेकिन चिंता न करें! आप नीचे दिए गए बटन से इस दवा को सीधे जोड़ दें या डॉक्टर की पर्ची अपलोड कर दें। हमारे लाइसेंस्ड फार्मासिस्ट उपलब्धता व कंपोजिशन जांचकर आपको कॉल/अपडेट करेंगे।\n\n" +
+              "📞 तत्काल फार्मासिस्ट सहायता: **" + RNS_HELPLINE + "**";
+            if (thinking) thinking.innerHTML = formatBotHtml(fallbackMsg) + buildUnlistedOrderActionCardHtml(guessName.length <= 40 ? guessName : "");
+            return;
+          }
+
+          var processed = await processHybridAiTags(aiReply, photoUrl, userText);
+          chatHistory.push({ role: "user", content: userText || "[Attached Photo]" });
+          chatHistory.push({ role: "assistant", content: processed.text });
+          if (thinking) thinking.innerHTML = formatBotHtml(processed.text) + (processed.extraHtml || "");
+          var body = document.getElementById("aiChatBody");
+          if (body) body.scrollTop = body.scrollHeight;
+        } catch (err) {
+          if (thinking) {
+            thinking.innerHTML = formatBotHtml("💊 कृपया दवा को नीचे से सीधे जोड़ दें या पर्ची अपलोड कर दें—हमारे फार्मासिस्ट आपको कॉल करेंगे। हेल्पलाइन: **" + RNS_HELPLINE + "**") + buildUnlistedOrderActionCardHtml("");
+          }
+        } finally {
+          if (sendBtn) sendBtn.disabled = false;
+        }
+      };
+    })();
+  </script>
 </body>
 </html>
 <!-- ===== PART 6 END ===== -->
