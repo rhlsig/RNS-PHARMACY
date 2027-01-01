@@ -14617,6 +14617,94 @@
     })();
   </script>
 <!-- ===== RNS PHARMACY V10 UI & LAYOUT PATCH END ===== -->
+    <!-- ===== RNS PHARMACY V10.1 STICKY FOOTER + CENTER LOGIN + REVIEW SUBMIT PATCH ===== -->
+  <style id="rnsLayoutV10_1">
+    /* 1. Footer हमेशा सबसे नीचे लॉक रहेगा (Owner और ?pay= मोड को छोड़कर) */
+    body:not(.pay-mode):not(.owner-mode) {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .top-header {
+      width: 100%;
+      flex-shrink: 0;
+    }
+    body:not(.owner-mode):not(.track-mode):not(.pay-mode) main.container.store-only {
+      width: 100%;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0 !important;
+    }
+    body.track-mode #trackFullPageSection {
+      width: 100%;
+      flex: 1 0 auto;
+    }
+    .footer {
+      width: 100%;
+      flex-shrink: 0;
+      margin-top: auto !important;
+    }
+
+    /* 2. Banner और Feedback के बीच के पूरे स्पेस में Login/Register कार्ड सेंटर व थोड़ा बड़ा/चौड़ा */
+    #rnsAuthLaunchWrap {
+      flex: 1 1 auto !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 22px 8px !important;
+    }
+    .rns-auth-launch-btn {
+      max-width: 660px !important;
+      padding: 20px 24px !important;
+      min-height: 92px;
+    }
+    .rns-auth-launch-ico {
+      width: 56px !important;
+      height: 56px !important;
+      font-size: 29px !important;
+    }
+    .rns-auth-launch-title {
+      font-size: 17px !important;
+    }
+
+    /* Auth View खुलने पर कार्ड सेंटर में रहे और Footer नीचे लॉक रहे */
+    body.rns-auth-view #rnsCustAuthCard {
+      width: 100%;
+      margin: auto 0 !important;
+      padding: 12px 0 22px !important;
+    }
+
+    /* 3. Feedback Section ठीक Footer के ऊपर + 4 इनपुट के नीचे Submit बटन सेंटर में */
+    .reviews-section {
+      margin-top: auto !important;
+      margin-bottom: 14px !important;
+    }
+    .review-form {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 10px !important;
+    }
+    .review-form button[type="submit"] {
+      grid-column: 1 / -1 !important;
+      justify-self: center !important;
+      min-width: 240px;
+      padding: 11px 28px !important;
+      margin-top: 2px;
+    }
+    @media (max-width: 768px) {
+      .review-form {
+        grid-template-columns: 1fr !important;
+      }
+      .review-form button[type="submit"] {
+        min-width: 210px;
+      }
+    }
+  </style>
+<!-- ===== RNS PHARMACY V10.1 PATCH END ===== -->
 </body>
 </html>
 <!-- ===== PART 6 END ===== -->
