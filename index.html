@@ -1,6 +1,11 @@
 <!-- ===== PART 1 START ===== -->
 <!DOCTYPE html>
 <html lang="hi">
+    <!-- PWA Setup (पुराना) + Browser Tab & Mobile Icon Logo (नया) -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -12152,6 +12157,1950 @@
       };
     })();
   </script>
+  <!-- ===== RNS PHARMACY V9 COMPLETE UPGRADE ADD-ON (PASTE JUST ABOVE </body>) ===== -->
+  <style id="rnsUpgradeV9Styles">
+    /* 1. HEADER 4-ROW RIGHT LAYOUT + UPLOADED LOGO + PWA INSTALL BUTTON */
+    .store-icon-box { overflow: hidden; }
+    .store-icon-box img.rns-brand-logo-img {
+      width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 12px;
+    }
+    .header-right { gap: 6px !important; }
+    .nav-row-3, .nav-row-4 {
+      display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 6px;
+    }
+    .btn-install-app {
+      background: linear-gradient(135deg, #0284c7, #0f766e);
+      color: #ffffff; border: 1px solid #38bdf8;
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+    }
+    .btn-install-app:hover { filter: brightness(1.08); }
+
+    /* Desktop Mode Fit & Fine Layout (Zero horizontal cut / balanced vertical fit) */
+    @media (min-width: 900px) {
+      .container { margin: 12px auto !important; }
+      .hero-card { padding: 18px 20px !important; margin-bottom: 13px !important; }
+      .hero-title { font-size: 25px !important; margin-bottom: 5px !important; }
+      .hero-sub { margin-bottom: 13px !important; font-size: 13.5px !important; }
+      .rx-banner { padding: 12px 18px !important; margin-bottom: 13px !important; }
+      .reviews-section { padding: 16px !important; margin-bottom: 20px !important; }
+      .footer { margin-top: 22px !important; padding: 22px 16px 16px !important; }
+    }
+    @media (max-width: 768px) {
+      .nav-row-3, .nav-row-4 { flex-wrap: wrap; gap: 4px; }
+      .btn-install-app { font-size: 9.5px; padding: 4.5px 9px; }
+      body { padding-bottom: 64px; }
+      .ai-fab { bottom: 14px !important; right: 12px !important; padding: 11px 16px !important; font-size: 13.5px !important; }
+    }
+
+    /* 2. LOGGED-IN VIEW: HIDE ONLY FEEDBACK & GUEST AUTH BOX — KEEP FULL FOOTER VISIBLE */
+    body.cust-logged-in .reviews-section { display: none !important; }
+    body.cust-logged-in #rnsCustAuthCard { display: none !important; }
+    body:not(.cust-logged-in) #rnsAccountBar { display: none !important; }
+    body.owner-mode #rnsAccountBar,
+    body.track-mode #rnsAccountBar,
+    body.pay-mode #rnsAccountBar { display: none !important; }
+
+    /* Quick Account Bar */
+    .rns-account-bar {
+      background: linear-gradient(135deg, #0f172a, #0f514c);
+      color: #ffffff; border-radius: 14px; padding: 11px 15px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16); border: 1.5px solid #10b981;
+    }
+    .rns-acct-user { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 800; }
+    .rns-acct-avatar {
+      width: 34px; height: 34px; border-radius: 50%; background: #10b981; color: #022c22;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; flex-shrink: 0;
+    }
+    .rns-acct-btns { display: flex; flex-wrap: wrap; gap: 7px; }
+    .rns-acct-btn {
+      background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .rns-acct-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .rns-acct-btn.logout { background: #dc2626; border-color: #f87171; }
+
+    /* 3. PLATINUM-RX CATEGORY GRID CARDS & BACK BAR */
+    .rns-cat-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px; margin: 6px 0 18px;
+    }
+    .rns-cat-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 13px 12px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      transition: all 0.16s ease; text-align: left; color: var(--text);
+    }
+    .rns-cat-card:hover {
+      border-color: #0f766e; background: var(--primary-bg); transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.12);
+    }
+    .rns-cat-card-icon {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--primary-bg);
+      border: 1px solid #a7f3d0; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .rns-cat-card strong { display: block; font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+    .rns-cat-card span { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .rns-browse-backbar {
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      background: var(--primary-bg); border: 1.5px solid #10b981; border-radius: 12px;
+      padding: 9px 14px; margin-bottom: 12px;
+    }
+    .rns-browse-backbar.show { display: flex; }
+
+    /* 4. INLINE CUSTOMER AUTH CARD */
+    .rns-auth-card {
+      background: var(--card); border: 1.5px solid #a7f3d0; border-radius: 16px;
+      padding: 16px 18px; margin-bottom: 18px; box-shadow: 0 6px 20px rgba(15, 118, 110, 0.08);
+    }
+    .rns-auth-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .rns-auth-tab {
+      flex: 1; min-width: 110px; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .rns-auth-tab.active { background: linear-gradient(135deg, #0f766e, #108565); color: #ffffff; border-color: #0f766e; }
+    .rns-auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; margin-bottom: 10px; }
+    .rns-auth-err {
+      display: none; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;
+      border-radius: 8px; padding: 8px 11px; font-size: 12.5px; font-weight: 800; margin-bottom: 9px;
+    }
+    .rns-auth-ok {
+      display: none; background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+      border-radius: 8px; padding: 8px 11px; font-size: 12.5px; font-weight: 800; margin-bottom: 9px;
+    }
+
+    /* 5. FULL-WIDTH 21:9 WIDESCREEN BANNER SLIDER */
+    .rns-banner-outer {
+      background: var(--card); border: 1.5px solid #a7f3d0; border-radius: 18px;
+      padding: 12px; margin: 0 4px 18px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    .rns-banner-viewport {
+      position: relative; width: 100%; aspect-ratio: 21 / 9; border-radius: 13px;
+      overflow: hidden; background: linear-gradient(135deg, #0f514c, #0369a1);
+    }
+    .rns-banner-slide {
+      position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.45s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .rns-banner-slide.active { opacity: 1; pointer-events: auto; }
+    .rns-banner-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rns-banner-counter {
+      position: absolute; top: 10px; right: 12px; z-index: 4;
+      background: rgba(15, 23, 42, 0.72); color: #ffffff; font-size: 11.5px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .rns-banner-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: rgba(15, 23, 42, 0.62); color: #ffffff; font-size: 20px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .rns-banner-arrow:hover { background: rgba(15, 23, 42, 0.88); }
+    .rns-banner-arrow.prev { left: 10px; }
+    .rns-banner-arrow.next { right: 10px; }
+    .rns-banner-dots { display: flex; justify-content: center; gap: 6px; margin-top: 9px; }
+    .rns-banner-dot {
+      width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; border: none;
+      cursor: pointer; padding: 0; transition: all 0.2s ease;
+    }
+    .rns-banner-dot.active { width: 22px; background: #0f766e; }
+
+    /* 6. SAVED ADDRESSES & MY ORDERS POPUP CARDS */
+    .rns-addr-card {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; margin-bottom: 9px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .rns-addr-card.is-default { border-color: #10b981; background: var(--primary-bg); }
+    .rns-myord-row {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 9px; cursor: pointer;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .rns-myord-row:hover { border-color: #0f766e; background: var(--primary-bg); }
+
+    /* 7. OWNER PASSWORD RESET & BANNER MANAGER */
+    .rns-reset-req-card {
+      background: var(--card); border: 1.5px solid #f59e0b; border-left: 5px solid #d97706;
+      border-radius: 12px; padding: 13px; margin-bottom: 10px;
+    }
+    .rns-banner-mgr-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .rns-banner-mgr-item { background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 9px; }
+    .rns-banner-mgr-item img {
+      width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 8px;
+      display: block; margin-bottom: 7px; background: #0f172a;
+    }
+  </style>
+
+  <!-- A. Customer Login / Register / Forgot Password Modal -->
+  <div class="modal-overlay" id="rnsCustAuthModal" style="z-index:2420;">
+    <div class="modal-box modal-md">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="btn-outline" style="padding:5px 10px; font-size:12px;" onclick="closeCustomerAuthModal()">← Back</button>
+          <h3 id="rnsCustModalTitle">🔐 Customer Account</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeCustomerAuthModal()">✕</button>
+      </div>
+      <div id="rnsCustModalBody"></div>
+    </div>
+  </div>
+
+  <!-- B. Customer My Orders Popup Modal (1 to 100+ Orders + Complete A-to-Z Detail View) -->
+  <div class="modal-overlay" id="rnsMyOrdersModal" style="z-index:2410;">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" id="rnsMyOrdBackBtn" class="btn-outline" style="display:none; padding:5px 11px; font-size:12px;" onclick="renderMyOrdersModalList()">← Back to All Orders</button>
+          <h3 id="rnsMyOrdTitle">📦 My Orders</h3>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('rnsMyOrdersModal')">✕</button>
+      </div>
+      <div id="rnsMyOrdersBody" style="max-height:74vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- C. Customer Saved Address Book Popup Modal -->
+  <div class="modal-overlay" id="rnsAddressBookModal" style="z-index:2430;">
+    <div class="modal-box modal-md">
+      <div class="modal-header">
+        <h3 id="rnsAddrModalTitle">📍 My Saved Addresses</h3>
+        <button type="button" class="close-btn" onclick="closeModal('rnsAddressBookModal')">✕</button>
+      </div>
+      <div id="rnsAddrListWrap" style="max-height:46vh; overflow-y:auto; margin-bottom:12px;"></div>
+      <div style="border-top:1.5px dashed var(--border); padding-top:12px;">
+        <h4 style="font-size:13px; color:#0f766e; margin-bottom:7px;">➕ Add New Delivery Address</h4>
+        <div style="display:grid; gap:8px;">
+          <input type="text" id="rnsNewAddrLabel" class="input-field" placeholder="Label (e.g. Home / Office / Shop)" />
+          <textarea id="rnsNewAddrText" class="input-field" rows="2" placeholder="Full Address, Landmark &amp; 6-Digit PIN Code *"></textarea>
+          <button type="button" class="btn-primary" onclick="saveNewCustomerAddress()">💾 Save Address to Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D. Owner Portal Dual MRP + Selling Price Editor Modal (Enforces Selling Price <= MRP) -->
+  <div class="modal-overlay" id="ownerEditMrpModal" style="z-index:2440;">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>✏️ Edit MRP &amp; Selling Price</h3>
+        <button type="button" class="close-btn" onclick="closeModal('ownerEditMrpModal')">✕</button>
+      </div>
+      <form onsubmit="saveOwnerDualMrpEdit(event)" style="display:grid; gap:11px;">
+        <input type="hidden" id="editDualOrderId" />
+        <input type="hidden" id="editDualItemIdx" />
+        <div id="editDualItemLabel" style="font-size:14px; font-weight:800; color:#0f766e; background:var(--primary-bg); padding:9px 12px; border-radius:9px;"></div>
+        <div>
+          <label style="font-size:12px; font-weight:800; display:block; margin-bottom:4px;">MRP (₹) — Printed Unit MRP *</label>
+          <input type="number" step="0.01" id="editDualMrpInp" class="input-field" style="font-weight:800;" required />
+        </div>
+        <div>
+          <label style="font-size:12px; font-weight:800; display:block; margin-bottom:4px;">Selling Price / Offer Rate (₹) — Customer Bill Rate *</label>
+          <input type="number" step="0.01" id="editDualSellInp" class="input-field" style="font-weight:800; border:2px solid #0f766e;" required />
+          <small style="font-size:11px; color:var(--muted);">नोट: Selling Price कभी MRP से ज्यादा नहीं हो सकती (जैसे MRP ₹700, Selling Price ₹430)।</small>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+          <button type="button" class="btn-outline" onclick="closeModal('ownerEditMrpModal')">Cancel</button>
+          <button type="submit" class="btn-primary">💾 Update Bill &amp; Sync Cloud</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      /* ===== 1. STATE, SHA-256 HASHING, AUTO-URL & APPWRITE PERMISSION SAFETY ===== */
+      var K_CUST_MAP   = "rns_v9_customers_map";
+      var K_RESET_MAP  = "rns_v9_reset_reqs_map";
+      var K_ACTIVE_C   = "rns_v9_active_customer";
+      var K_BRAND      = "rns_v9_brand_assets";
+      var RESET_TTL_MS = 24 * 60 * 60 * 1000;
+      var MAX_BANNERS  = 10;
+
+      var rnsCustomersMap = safeJsonParse(localStorage.getItem(K_CUST_MAP), {}) || {};
+      var rnsResetReqsMap = safeJsonParse(localStorage.getItem(K_RESET_MAP), {}) || {};
+      var rnsBrandAssets  = safeJsonParse(localStorage.getItem(K_BRAND), { logoFileId: "", banners: [] }) || { logoFileId: "", banners: [] };
+      if (!Array.isArray(rnsBrandAssets.banners)) rnsBrandAssets.banners = [];
+
+      var activeCustomer = safeJsonParse(localStorage.getItem(K_ACTIVE_C), null);
+      if (activeCustomer && !activeCustomer.phone) activeCustomer = null;
+
+      var storeBrowseOpen = false;
+      var bannerSlideIdx = 0;
+      var bannerAutoTimer = null;
+      var authSuccessCallback = null;
+      var addressPickerForCheckout = false;
+      var deferredPwaPrompt = null;
+
+      function saveV9Local() {
+        try {
+          localStorage.setItem(K_CUST_MAP, JSON.stringify(rnsCustomersMap));
+          localStorage.setItem(K_RESET_MAP, JSON.stringify(rnsResetReqsMap));
+          localStorage.setItem(K_BRAND, JSON.stringify(rnsBrandAssets));
+          if (activeCustomer) localStorage.setItem(K_ACTIVE_C, JSON.stringify(activeCustomer));
+          else localStorage.removeItem(K_ACTIVE_C);
+        } catch (e) {}
+      }
+
+      /* Auto-detect current site URL (Demo or RNS-PHARMACY) for ?pay= and ?track= */
+      if (window.location && /^https?:$/i.test(window.location.protocol)) {
+        var curBase = window.location.origin + window.location.pathname;
+        curBase = curBase.replace(/index\.html$/i, "");
+        if (curBase.slice(-1) !== "/") curBase += "/";
+        window.getDirectPayPageUrl = function(payId) {
+          return curBase + "?pay=" + encodeURIComponent(String(payId || "").trim());
+        };
+        window.getDirectOrderTrackUrl = function(orderNo) {
+          return curBase + "?track=" + encodeURIComponent(String(orderNo || "").trim());
+        };
+      }
+
+      /* Document-Security Safe Appwrite Upsert */
+      var _origAwUpsert = window.awUpsertRow;
+      if (typeof _origAwUpsert === "function") {
+        window.awUpsertRow = async function(docId, type, dataObj) {
+          var safeId = String(docId || ("DOC_" + Date.now())).replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 36);
+          if (!window.awConfigured || !window.awDatabases) return { $id: safeId, offline: true };
+          var payload = { type: type, data: JSON.stringify(dataObj) };
+          try {
+            return await window.awDatabases.updateDocument(APPWRITE_CFG.databaseId, APPWRITE_CFG.collectionId, safeId, payload);
+          } catch (updErr) {}
+          var isPrivateAdmin = (type === "groq_cfg" || safeId === "cfg_groq");
+          if (!isPrivateAdmin && typeof Appwrite !== "undefined" && Appwrite.Permission && Appwrite.Role) {
+            try {
+              var pubPerms = [
+                Appwrite.Permission.read(Appwrite.Role.any()),
+                Appwrite.Permission.update(Appwrite.Role.any())
+              ];
+              return await window.awDatabases.createDocument(APPWRITE_CFG.databaseId, APPWRITE_CFG.collectionId, safeId, payload, pubPerms);
+            } catch (pErr) {}
+          }
+          return await window.awDatabases.createDocument(APPWRITE_CFG.databaseId, APPWRITE_CFG.collectionId, safeId, payload);
+        };
+      }
+
+      /* SHA-256 Password Hasher */
+      async function sha256Hex(str) {
+        var input = "RNS_PHARM_SALT_2026::" + String(str || "");
+        try {
+          if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+            var buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+            return Array.prototype.map.call(new Uint8Array(buf), function(b) {
+              return ("00" + b.toString(16)).slice(-2);
+            }).join("");
+          }
+        } catch (e) {}
+        var h1 = 0xdeadbeef ^ input.length, h2 = 0x41c6ce57 ^ input.length;
+        for (var i = 0; i < input.length; i++) {
+          var ch = input.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return ("00000000" + (h2 >>> 0).toString(16)).slice(-8) + ("00000000" + (h1 >>> 0).toString(16)).slice(-8);
+      }
+
+      /* Auto-Compress Logo / 21:9 Banner (~180-220 KB) before Appwrite Bucket Upload */
+      async function uploadCompressedBrandAsset(file, prefix, maxWidth) {
+        if (!window.awStorage || typeof Appwrite === "undefined") {
+          throw new Error("Appwrite Storage Bucket is not ready.");
+        }
+        var dataUrl = await new Promise(function(res, rej) {
+          var r = new FileReader();
+          r.onload = function(ev) { res(ev.target.result); };
+          r.onerror = function() { rej(new Error("File read error")); };
+          r.readAsDataURL(file);
+        });
+        var blob = await new Promise(function(res, rej) {
+          var img = new Image();
+          img.onload = function() {
+            var w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            var c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            var ctx = c.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            var q = 0.86;
+            (function tryEnc() {
+              c.toBlob(function(b) {
+                if (!b) return rej(new Error("Encode error"));
+                if (b.size <= 220 * 1024 || q <= 0.42) return res(b);
+                q -= 0.12;
+                tryEnc();
+              }, "image/jpeg", q);
+            })();
+          };
+          img.onerror = function() { rej(new Error("Invalid image")); };
+          img.src = dataUrl;
+        });
+        var upFile = new File([blob], prefix + "_" + Date.now() + ".jpg", { type: "image/jpeg" });
+        var uploaded = await window.awStorage.createFile(APPWRITE_CFG.bucketId, Appwrite.ID.unique(), upFile);
+        return { fileId: uploaded.$id, sizeKB: Math.round(blob.size / 1024) };
+      }
+
+      /* ===== 2. APPWRITE CLOUD SYNC HOOK FOR CUSTOMERS, RESETS & BRAND ASSETS ===== */
+      var _origApplyCloud = window.applyCloudRowsToState;
+      if (typeof _origApplyCloud === "function") {
+        window.applyCloudRowsToState = function(rows, isDeltaSync) {
+          _origApplyCloud(rows, isDeltaSync);
+          if (!Array.isArray(rows)) return;
+          var changedBrand = false, changedCust = false, changedReset = false;
+
+          rows.forEach(function(row) {
+            if (!row || !row.data) return;
+            var t = String(row.type || "").toLowerCase();
+            var obj = safeJsonParse(row.data, null);
+            if (!obj) return;
+
+            if (t === "customer_account" || String(row.$id || "").indexOf("cust_") === 0) {
+              var ph = cleanPhoneDigits(obj.phone).slice(-10);
+              if (ph.length === 10) {
+                obj.phone = ph; obj._docId = row.$id;
+                if (!Array.isArray(obj.addresses)) obj.addresses = [];
+                rnsCustomersMap[ph] = obj;
+                if (activeCustomer && activeCustomer.phone === ph) activeCustomer = obj;
+                changedCust = true;
+              }
+            } else if (t === "pwd_reset_req" || String(row.$id || "").indexOf("resetReq_") === 0) {
+              var rph = cleanPhoneDigits(obj.phone).slice(-10);
+              if (rph.length === 10) {
+                obj.phone = rph; obj._docId = row.$id;
+                rnsResetReqsMap[rph] = obj;
+                changedReset = true;
+              }
+            } else if (t === "brand_assets" || row.$id === "cfg_brand_assets") {
+              rnsBrandAssets = {
+                logoFileId: String(obj.logoFileId || ""),
+                banners: Array.isArray(obj.banners) ? obj.banners : []
+              };
+              changedBrand = true;
+            }
+          });
+
+          if (changedCust || changedReset || changedBrand) saveV9Local();
+          if (changedBrand) { applyStoreLogoToHeader(); renderWidescreenBannerSlider(); renderOwnerBrandManager(); }
+          if (changedCust) {
+            updateCustomerAccountUI();
+            if (typeof window.renderPromoCustomerDirectory === "function") window.renderPromoCustomerDirectory();
+          }
+          if (changedReset || changedCust) renderOwnerResetRequestsTab();
+        };
+      }
+
+      async function saveCustomerAccountCloud(custObj) {
+        var ph = cleanPhoneDigits(custObj.phone).slice(-10);
+        custObj.phone = ph; custObj._docId = "cust_" + ph; custObj.updatedAt = Date.now();
+        if (!Array.isArray(custObj.addresses)) custObj.addresses = [];
+        rnsCustomersMap[ph] = custObj;
+        if (activeCustomer && activeCustomer.phone === ph) activeCustomer = custObj;
+        saveV9Local();
+        await window.awUpsertRow("cust_" + ph, "customer_account", custObj);
+        if (typeof window.renderPromoCustomerDirectory === "function") window.renderPromoCustomerDirectory();
+        renderOwnerResetRequestsTab();
+        return custObj;
+      }
+
+      async function fetchFreshCustomerCloud(phoneOrEmail) {
+        var raw = String(phoneOrEmail || "").trim();
+        var phCheck = validateIndianMobile(raw);
+        if (phCheck.valid) {
+          var row = await window.awGetRow("cust_" + phCheck.cleaned);
+          if (row && row.data) {
+            var c = safeJsonParse(row.data, null);
+            if (c && c.phone) {
+              if (!Array.isArray(c.addresses)) c.addresses = [];
+              rnsCustomersMap[phCheck.cleaned] = c;
+              saveV9Local();
+              return c;
+            }
+          }
+          return rnsCustomersMap[phCheck.cleaned] || null;
+        }
+        var lower = raw.toLowerCase();
+        var localKeys = Object.keys(rnsCustomersMap);
+        for (var i = 0; i < localKeys.length; i++) {
+          var rec = rnsCustomersMap[localKeys[i]];
+          if (rec && String(rec.email || "").toLowerCase() === lower) {
+            var freshRow = await window.awGetRow("cust_" + rec.phone);
+            if (freshRow && freshRow.data) {
+              var fc = safeJsonParse(freshRow.data, null);
+              if (fc) { rnsCustomersMap[rec.phone] = fc; saveV9Local(); return fc; }
+            }
+            return rec;
+          }
+        }
+        try {
+          var allRows = await window.awListRowsDelta(null);
+          if (Array.isArray(allRows)) {
+            for (var j = 0; j < allRows.length; j++) {
+              var r = allRows[j];
+              if (r && (String(r.type || "").toLowerCase() === "customer_account" || String(r.$id || "").indexOf("cust_") === 0)) {
+                var o = safeJsonParse(r.data, null);
+                if (o && o.phone) {
+                  rnsCustomersMap[cleanPhoneDigits(o.phone).slice(-10)] = o;
+                  if (String(o.email || "").toLowerCase() === lower) { saveV9Local(); return o; }
+                }
+              }
+            }
+            saveV9Local();
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      async function saveResetReqCloud(reqObj) {
+        var ph = cleanPhoneDigits(reqObj.phone).slice(-10);
+        reqObj.phone = ph; reqObj._docId = "resetReq_" + ph; reqObj.updatedAt = Date.now();
+        rnsResetReqsMap[ph] = reqObj;
+        saveV9Local();
+        await window.awUpsertRow("resetReq_" + ph, "pwd_reset_req", reqObj);
+        renderOwnerResetRequestsTab();
+        return reqObj;
+      }
+
+      async function fetchFreshResetReqCloud(phone10) {
+        var row = await window.awGetRow("resetReq_" + phone10);
+        if (row && row.data) {
+          var o = safeJsonParse(row.data, null);
+          if (o) { rnsResetReqsMap[phone10] = o; saveV9Local(); return o; }
+        }
+        return rnsResetReqsMap[phone10] || null;
+      }
+
+      /* ===== 3. HEADER RE-LAYOUT (DARK + TRACK BELOW WHATSAPP + INSTALL APP) & PWA ===== */
+      function setupHeaderAndPWA() {
+        var headerRight = document.querySelector(".header-right");
+        var navBottom   = document.querySelector(".header-right .nav-row-bottom");
+        var themeBtn    = document.getElementById("themeBtn");
+        var trackBtn    = document.getElementById("topTrackBtn");
+
+        if (headerRight && navBottom && !document.getElementById("rnsNavRow3")) {
+          var row3 = document.createElement("div");
+          row3.id = "rnsNavRow3";
+          row3.className = "nav-row-3";
+          if (themeBtn) row3.appendChild(themeBtn);
+          if (trackBtn) row3.appendChild(trackBtn);
+
+          var row4 = document.createElement("div");
+          row4.id = "rnsNavRow4";
+          row4.className = "nav-row-4";
+          var instBtn = document.createElement("button");
+          instBtn.type = "button";
+          instBtn.id = "rnsInstallAppBtn";
+          instBtn.className = "btn-install-app";
+          instBtn.innerHTML = "📲 Install App";
+          instBtn.onclick = triggerPwaInstall;
+          row4.appendChild(instBtn);
+
+          headerRight.appendChild(row3);
+          headerRight.appendChild(row4);
+        }
+
+        var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+        var iBtn = document.getElementById("rnsInstallAppBtn");
+        if (isStandalone && iBtn) iBtn.style.display = "none";
+
+        if (!document.querySelector('link[rel="manifest"]')) {
+          var l = document.createElement("link");
+          l.rel = "manifest"; l.href = "manifest.json";
+          document.head.appendChild(l);
+        }
+        if ("serviceWorker" in navigator && /^https?:$/i.test(window.location.protocol)) {
+          navigator.serviceWorker.register("./sw.js").catch(function() {});
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", function(e) {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        var b = document.getElementById("rnsInstallAppBtn");
+        if (b) b.style.display = "inline-flex";
+      });
+
+      window.addEventListener("appinstalled", function() {
+        deferredPwaPrompt = null;
+        var b = document.getElementById("rnsInstallAppBtn");
+        if (b) b.style.display = "none";
+        showRnsToast("✅ RNS PHARMACY App installed!");
+      });
+
+      window.triggerPwaInstall = async function() {
+        if (deferredPwaPrompt) {
+          deferredPwaPrompt.prompt();
+          try { await deferredPwaPrompt.userChoice; } catch (e) {}
+          deferredPwaPrompt = null;
+          return;
+        }
+        var isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || "");
+        if (isIOS) alert("📲 Safari में नीचे 'Share (⬆️)' दबाएं और 'Add to Home Screen' चुनें।");
+        else alert("📲 Chrome के ऊपर दाईं तरफ 3 डॉट्स (⋮) पर टैप करें और 'Install app' / 'Add to Home screen' दबाएं।");
+      };
+
+      /* ===== 4. STOREFRONT SECTIONS (LOGO, ACCOUNT BAR, CATEGORIES, AUTH CARD, 21:9 BANNER) ===== */
+      function applyStoreLogoToHeader() {
+        var box = document.querySelector(".store-icon-box");
+        if (!box) return;
+        if (rnsBrandAssets && rnsBrandAssets.logoFileId) {
+          var url = getAppwriteFileUrl(rnsBrandAssets.logoFileId);
+          box.innerHTML = '<img class="rns-brand-logo-img" data-aw-img="' + escHtml(rnsBrandAssets.logoFileId) + '" src="' + escHtml(url) + '" alt="RNS Logo" />';
+          hydrateAllCachedImagesIn(box);
+        } else {
+          box.innerHTML = "🏪";
+        }
+      }
+
+      function injectStorefrontV9Sections() {
+        var main = document.querySelector("main.store-only");
+        if (!main) return;
+
+        if (!document.getElementById("rnsAccountBar")) {
+          var accBar = document.createElement("div");
+          accBar.id = "rnsAccountBar";
+          accBar.className = "rns-account-bar";
+          main.insertBefore(accBar, main.firstChild);
+        }
+
+        var prodGrid = document.getElementById("productGrid");
+        if (prodGrid && !document.getElementById("rnsCatCardsWrap")) {
+          var backBar = document.createElement("div");
+          backBar.id = "rnsBrowseBackBar";
+          backBar.className = "rns-browse-backbar";
+          backBar.innerHTML =
+            '<div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">' +
+              '<button type="button" class="btn-outline" style="background:var(--card); padding:6px 12px; font-size:12px;" onclick="rnsBackToCategories()">← Back</button>' +
+              '<strong id="rnsBrowseTitle" style="font-size:13.5px; color:#0f766e;">Showing Medicines</strong>' +
+            '</div>' +
+            '<span id="rnsBrowseCount" style="font-size:12px; font-weight:700; color:var(--muted);"></span>';
+
+          var catGrid = document.createElement("div");
+          catGrid.id = "rnsCatCardsWrap";
+          catGrid.className = "rns-cat-grid";
+
+          prodGrid.parentNode.insertBefore(backBar, prodGrid);
+          prodGrid.parentNode.insertBefore(catGrid, prodGrid);
+        }
+
+        var revSec = main.querySelector(".reviews-section");
+        if (revSec && !document.getElementById("rnsCustAuthCard")) {
+          var authCard = document.createElement("section");
+          authCard.id = "rnsCustAuthCard";
+          authCard.className = "rns-auth-card";
+          revSec.parentNode.insertBefore(authCard, revSec);
+
+          var bannerWrap = document.createElement("section");
+          bannerWrap.id = "rnsBannerSliderWrap";
+          bannerWrap.className = "rns-banner-outer";
+          revSec.parentNode.insertBefore(bannerWrap, revSec);
+        }
+
+        renderInlineAuthCard("login");
+        renderWidescreenBannerSlider();
+        applyStoreLogoToHeader();
+        updateCustomerAccountUI();
+      }
+
+      /* 21:9 Widescreen Multi-Banner Slider (1–10 Banners, 5s Auto-Slide, ‹ › Arrows, 1/N Counter) */
+      function renderWidescreenBannerSlider() {
+        var wrap = document.getElementById("rnsBannerSliderWrap");
+        if (!wrap) return;
+        var banners = Array.isArray(rnsBrandAssets.banners) ? rnsBrandAssets.banners.filter(function(b) { return b && b.fileId; }) : [];
+        if (banners.length === 0) {
+          wrap.innerHTML =
+            '<div class="rns-banner-viewport">' +
+              '<div class="rns-banner-slide active" style="padding:18px; text-align:center; color:#ffffff; flex-direction:column;">' +
+                '<div style="font-size:11px; font-weight:800; letter-spacing:1px; color:#a7f3d0; margin-bottom:4px;">RNS PHARMACY &bull; 24×7 HELPLINE</div>' +
+                '<div style="font-size:21px; font-weight:900; line-height:1.25;">100% Batch-Verified Medicines &amp; Fast 1–3 Hr Local Delivery</div>' +
+                '<div style="font-size:12.5px; color:#e2e8f0; margin-top:5px;">Helpline: ' + RNS_HELPLINE + ' &bull; Kali Mata Road, Sikta (274303)</div>' +
+              '</div>' +
+            '</div>';
+          clearInterval(bannerAutoTimer);
+          return;
+        }
+        if (bannerSlideIdx >= banners.length) bannerSlideIdx = 0;
+
+        var slidesHtml = banners.map(function(b, idx) {
+          var url = getAppwriteFileUrl(b.fileId);
+          return '<div class="rns-banner-slide' + (idx === bannerSlideIdx ? ' active' : '') + '"><img data-aw-img="' + escHtml(b.fileId) + '" src="' + escHtml(url) + '" alt="RNS Banner ' + (idx + 1) + '" /></div>';
+        }).join("");
+
+        var dotsHtml = banners.length > 1
+          ? '<div class="rns-banner-dots">' + banners.map(function(_, idx) {
+              return '<button type="button" class="rns-banner-dot' + (idx === bannerSlideIdx ? ' active' : '') + '" onclick="rnsGoBannerSlide(' + idx + ')" aria-label="Slide ' + (idx + 1) + '"></button>';
+            }).join("") + '</div>'
+          : "";
+
+        wrap.innerHTML =
+          '<div class="rns-banner-viewport">' +
+            '<span class="rns-banner-counter" id="rnsBannerCounter">' + (bannerSlideIdx + 1) + '/' + banners.length + '</span>' +
+            (banners.length > 1 ? '<button type="button" class="rns-banner-arrow prev" onclick="rnsStepBannerSlide(-1)" aria-label="Prev">‹</button>' : '') +
+            slidesHtml +
+            (banners.length > 1 ? '<button type="button" class="rns-banner-arrow next" onclick="rnsStepBannerSlide(1)" aria-label="Next">›</button>' : '') +
+          '</div>' + dotsHtml;
+
+        hydrateAllCachedImagesIn(wrap);
+        restartBannerAutoTimer(banners.length);
+      }
+
+      function updateBannerSlideDom() {
+        var wrap = document.getElementById("rnsBannerSliderWrap");
+        if (!wrap) return;
+        var slides = wrap.querySelectorAll(".rns-banner-slide");
+        var dots   = wrap.querySelectorAll(".rns-banner-dot");
+        var cntEl  = document.getElementById("rnsBannerCounter");
+        if (slides.length === 0) return;
+        if (bannerSlideIdx < 0) bannerSlideIdx = slides.length - 1;
+        if (bannerSlideIdx >= slides.length) bannerSlideIdx = 0;
+        for (var i = 0; i < slides.length; i++) slides[i].classList.toggle("active", i === bannerSlideIdx);
+        for (var j = 0; j < dots.length; j++) dots[j].classList.toggle("active", j === bannerSlideIdx);
+        if (cntEl) cntEl.textContent = (bannerSlideIdx + 1) + "/" + slides.length;
+      }
+
+      function restartBannerAutoTimer(count) {
+        clearInterval(bannerAutoTimer);
+        if (count > 1) {
+          bannerAutoTimer = setInterval(function() {
+            if (document.visibilityState === "visible" && !document.body.classList.contains("owner-mode") && !document.body.classList.contains("pay-mode")) {
+              bannerSlideIdx += 1;
+              updateBannerSlideDom();
+            }
+          }, 5000);
+        }
+      }
+
+      window.rnsStepBannerSlide = function(d) { bannerSlideIdx += d; updateBannerSlideDom(); restartBannerAutoTimer((rnsBrandAssets.banners || []).length); };
+      window.rnsGoBannerSlide = function(i) { bannerSlideIdx = i; updateBannerSlideDom(); restartBannerAutoTimer((rnsBrandAssets.banners || []).length); };
+
+      /* ===== 5. PLATINUM-RX CATEGORY GRID + SMART SEARCH-NOT-FOUND MANUAL PROMPT ===== */
+      function renderCategoryGridCards() {
+        var wrap = document.getElementById("rnsCatCardsWrap");
+        if (!wrap) return;
+        var cats = getAllDynamicCategories().filter(function(c) { return c.key !== "ALL"; });
+        var validStock = (window.stockList || []).filter(function(m) { return getExpiryStatus(m.exp).state !== "EXPIRED"; });
+        var countByCat = {};
+        validStock.forEach(function(m) {
+          var ck = normalizeCategoryKey(m.category, m.name, m.generic, m.pack, true);
+          countByCat[ck] = (countByCat[ck] || 0) + 1;
+        });
+
+        var cardsHtml = cats.map(function(c) {
+          var parts = String(c.label || "").split(" ");
+          var icon = parts[0] || "💊";
+          var title = parts.slice(1).join(" ") || c.key;
+          return (
+            '<button type="button" class="rns-cat-card" onclick="rnsOpenCategoryBrowse(decodeURIComponent(\'' + encodeURIComponent(c.key) + '\'))">' +
+              '<span class="rns-cat-card-icon">' + escHtml(icon) + '</span>' +
+              '<div><strong>' + escHtml(title) + '</strong><span>' + (countByCat[c.key] || 0) + ' items →</span></div>' +
+            '</button>'
+          );
+        }).join("");
+
+        cardsHtml +=
+          '<button type="button" class="rns-cat-card" style="border-color:#0f766e; background:var(--primary-bg);" onclick="rnsOpenCategoryBrowse(\'ALL\')">' +
+            '<span class="rns-cat-card-icon">🏥</span>' +
+            '<div><strong>All Medicines</strong><span>' + validStock.length + ' items →</span></div>' +
+          '</button>';
+        wrap.innerHTML = cardsHtml;
+      }
+
+      window.rnsOpenCategoryBrowse = function(catKey) {
+        storeBrowseOpen = true;
+        window.ACTIVE_STORE_CAT = catKey;
+        if (typeof window.renderStoreCategoryChips === "function") window.renderStoreCategoryChips();
+        if (typeof window.renderCatalog === "function") window.renderCatalog();
+        var bb = document.getElementById("rnsBrowseBackBar");
+        if (bb) bb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      };
+
+      window.rnsBackToCategories = function() {
+        storeBrowseOpen = false;
+        window.ACTIVE_STORE_CAT = "ALL";
+        var sInp = document.getElementById("searchMed");
+        if (sInp) sInp.value = "";
+        if (typeof window.renderStoreCategoryChips === "function") window.renderStoreCategoryChips();
+        if (typeof window.renderCatalog === "function") window.renderCatalog();
+      };
+
+      var _origSetStoreCat = window.setStoreCategory;
+      window.setStoreCategory = function(catKey) {
+        storeBrowseOpen = true;
+        if (typeof _origSetStoreCat === "function") _origSetStoreCat(catKey);
+      };
+
+      var _origRenderCatalog = window.renderCatalog;
+      if (typeof _origRenderCatalog === "function") {
+        window.renderCatalog = function() {
+          _origRenderCatalog();
+          renderCategoryGridCards();
+
+          var grid     = document.getElementById("productGrid");
+          var catCards = document.getElementById("rnsCatCardsWrap");
+          var chipsBar = document.getElementById("storeCategoryChips");
+          var backBar  = document.getElementById("rnsBrowseBackBar");
+          var sInp     = document.getElementById("searchMed");
+          var query    = String(sInp ? sInp.value : "").trim();
+          if (!grid || !catCards) return;
+
+          if (!query && !storeBrowseOpen) {
+            grid.style.display = "none";
+            if (chipsBar) chipsBar.style.display = "none";
+            catCards.style.display = "grid";
+            if (backBar) backBar.classList.remove("show");
+            return;
+          }
+
+          catCards.style.display = "none";
+          if (chipsBar) chipsBar.style.display = "flex";
+          grid.style.display = "grid";
+          if (backBar) {
+            backBar.classList.add("show");
+            var tEl = document.getElementById("rnsBrowseTitle");
+            var cEl = document.getElementById("rnsBrowseCount");
+            if (tEl) tEl.textContent = query ? ('🔍 Search: "' + query + '"') : ('📂 ' + getCategoryDisplayLabel(window.ACTIVE_STORE_CAT === "ALL" ? "All Medicines" : window.ACTIVE_STORE_CAT));
+            if (cEl) cEl.textContent = grid.querySelectorAll(".product-card").length + " Medicine(s)";
+          }
+
+          if (grid.querySelectorAll(".product-card").length === 0) {
+            var encQ = encodeURIComponent(query);
+            grid.innerHTML =
+              '<div style="grid-column: 1 / -1; background:var(--card); border:2px dashed #0f766e; border-radius:15px; padding:24px; text-align:center;">' +
+                '<div style="font-size:32px; margin-bottom:6px;">🔍💊</div>' +
+                '<h3 style="margin-bottom:6px; color:#0f766e;">' + (query ? ('"' + escHtml(query) + '" अभी लिस्ट में नहीं मिली') : 'इस कैटेगरी में अभी कोई दवा उपलब्ध नहीं है') + '</h3>' +
+                '<p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">अगर आपको यह मेडिसिन नहीं मिल रही है, तो कृपया नीचे टैप करके अपना <strong>मैन्युअल ऑर्डर</strong> ऐड कर दें या डॉक्टर की पर्ची अपलोड कर दें।</p>' +
+                '<div style="display:flex; justify-content:center; gap:9px; flex-wrap:wrap;">' +
+                  '<button type="button" class="btn-primary" style="padding:10px 16px;" onclick="rnsOpenManualAddPrefilled(decodeURIComponent(\'' + encQ + '\'))">➕ ' + (query ? ('Manual Order Add ("' + escHtml(query) + '")') : 'Manual Order Add') + '</button>' +
+                  '<button type="button" class="btn-blue" style="padding:10px 16px;" onclick="openModal(\'rxModal\')">📄 Upload Prescription</button>' +
+                  '<button type="button" class="btn-outline" style="padding:9px 14px;" onclick="rnsBackToCategories()">← Back to Categories</button>' +
+                '</div>' +
+              '</div>';
+          }
+        };
+      }
+
+      window.rnsOpenManualAddPrefilled = function(medName) {
+        openModal("directCustomModal");
+        var nInp = document.getElementById("frontCustomName");
+        var mInp = document.getElementById("frontCustomMrp");
+        if (nInp) nInp.value = String(medName || "").trim();
+        setTimeout(function() { if (medName && mInp) mInp.focus(); else if (nInp) nInp.focus(); }, 120);
+      };
+
+      /* ===== 6. CUSTOMER AUTH (2x PASSWORD, 'Wrong Details', CLOUD-VERIFIED FORGOT + 24H EXPIRY) ===== */
+      function buildAuthFormHtml(prefix, mode, prefill) {
+        prefill = prefill || {};
+        var prePhone = escHtml(prefill.phone || "");
+        var preName  = escHtml(prefill.name || "");
+        var tabsHtml =
+          '<div class="rns-auth-tabs">' +
+            '<button type="button" class="rns-auth-tab' + (mode === "login" ? " active" : "") + '" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'login\')">🔐 Login</button>' +
+            '<button type="button" class="rns-auth-tab' + (mode === "register" ? " active" : "") + '" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'register\')">👤 Register</button>' +
+            '<button type="button" class="rns-auth-tab' + (mode === "forgot" ? " active" : "") + '" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'forgot\')">🔑 Forgot Password</button>' +
+          '</div>' +
+          '<div id="' + prefix + '_err" class="rns-auth-err"></div>' +
+          '<div id="' + prefix + '_ok" class="rns-auth-ok"></div>';
+
+        if (mode === "login") {
+          return tabsHtml +
+            '<form onsubmit="rnsHandleCustLogin(event, \'' + prefix + '\')">' +
+              '<div class="rns-auth-grid">' +
+                '<input type="text" id="' + prefix + '_loginId" class="input-field" value="' + prePhone + '" placeholder="10-Digit Mobile No. or Email *" required />' +
+                '<input type="password" id="' + prefix + '_loginPass" class="input-field" placeholder="Enter Password *" required />' +
+              '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">' +
+                '<button type="submit" id="' + prefix + '_loginBtn" class="btn-primary" style="flex:1; min-width:170px; padding:11px;">🔓 Login to Account</button>' +
+                '<button type="button" class="btn-outline" style="padding:10px 13px; font-size:12px;" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'forgot\')">Forgot Password?</button>' +
+              '</div>' +
+            '</form>';
+        }
+        if (mode === "register") {
+          return tabsHtml +
+            '<form onsubmit="rnsHandleCustRegister(event, \'' + prefix + '\')">' +
+              '<div class="rns-auth-grid">' +
+                '<input type="text" id="' + prefix + '_regName" class="input-field" value="' + preName + '" placeholder="Full Name (पूरा नाम) *" required />' +
+                '<input type="tel" id="' + prefix + '_regPhone" class="input-field" value="' + prePhone + '" placeholder="10-Digit Indian Mobile No. *" required />' +
+                '<input type="email" id="' + prefix + '_regEmail" class="input-field" placeholder="Email ID *" required />' +
+                '<input type="password" id="' + prefix + '_regPass1" class="input-field" placeholder="Create Password (min 4 chars) *" required />' +
+                '<input type="password" id="' + prefix + '_regPass2" class="input-field" placeholder="Confirm Password (दोबारा डालें) *" required />' +
+              '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+                '<button type="button" class="btn-outline" style="padding:10px 14px;" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'login\')">← Back</button>' +
+                '<button type="submit" id="' + prefix + '_regBtn" class="btn-primary" style="flex:1; min-width:180px; padding:11px;">✅ Create Account (Cloud Saved)</button>' +
+              '</div>' +
+            '</form>';
+        }
+        return tabsHtml +
+          '<div style="display:grid; gap:12px;">' +
+            '<form onsubmit="rnsHandleForgotRequest(event, \'' + prefix + '\')" style="background:var(--bg); border:1px solid var(--border); border-radius:11px; padding:12px;">' +
+              '<div style="font-size:12.5px; font-weight:800; color:#0f766e; margin-bottom:7px;">Step 1: Send Reset Request to RNS Pharmacy</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+                '<input type="text" id="' + prefix + '_fgId" class="input-field" style="flex:1; min-width:190px; background:var(--card);" value="' + prePhone + '" placeholder="Registered 10-Digit Mobile or Email *" required />' +
+                '<button type="submit" id="' + prefix + '_fgBtn" class="btn-amber" style="padding:10px 15px;">📤 Request Code</button>' +
+              '</div>' +
+            '</form>' +
+            '<form onsubmit="rnsHandleCompleteReset(event, \'' + prefix + '\')" style="background:var(--primary-bg); border:1.5px dashed #0f766e; border-radius:11px; padding:12px;">' +
+              '<div style="font-size:12.5px; font-weight:800; color:#047857; margin-bottom:7px;">Step 2: Enter Received Reset Code &amp; New Password (2 Times):</div>' +
+              '<div class="rns-auth-grid">' +
+                '<input type="tel" id="' + prefix + '_rstPhone" class="input-field" style="background:var(--card);" value="' + prePhone + '" placeholder="Registered 10-Digit Mobile No. *" required />' +
+                '<input type="text" id="' + prefix + '_rstCode" class="input-field" style="background:var(--card); font-weight:800;" placeholder="Enter Reset Code *" required />' +
+                '<input type="password" id="' + prefix + '_rstPass1" class="input-field" style="background:var(--card);" placeholder="New Password *" required />' +
+                '<input type="password" id="' + prefix + '_rstPass2" class="input-field" style="background:var(--card);" placeholder="Confirm New Password (दोबारा) *" required />' +
+              '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+                '<button type="button" class="btn-outline" style="background:var(--card); padding:9px 14px;" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'login\')">← Back</button>' +
+                '<button type="submit" id="' + prefix + '_rstBtn" class="btn-primary" style="flex:1; min-width:170px; padding:10px;">🔑 Verify Code &amp; Update Password</button>' +
+              '</div>' +
+            '</form>' +
+          '</div>';
+      }
+
+      function renderInlineAuthCard(mode, prefill) {
+        var box = document.getElementById("rnsCustAuthCard");
+        if (!box) return;
+        box.innerHTML =
+          '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px;">' +
+            '<h3 style="font-size:16px; font-weight:900; color:#0f766e;">👤 Customer Login / Registration</h3>' +
+            '<span style="font-size:11.5px; color:var(--muted); font-weight:600;">ऑर्डर करने, सभी ऑर्डर देखने व पता सेव रखने के लिए लॉगिन करें</span>' +
+          '</div>' + buildAuthFormHtml("inlineAuth", mode || "login", prefill);
+      }
+
+      window.openCustomerAuthModal = function(mode, prefill, onSuccess) {
+        authSuccessCallback = typeof onSuccess === "function" ? onSuccess : null;
+        var titleMap = { login: "🔐 Customer Login", register: "👤 Customer Registration", forgot: "🔑 Forgot / Reset Password" };
+        document.getElementById("rnsCustModalTitle").textContent = titleMap[mode] || "🔐 Customer Account";
+        document.getElementById("rnsCustModalBody").innerHTML = buildAuthFormHtml("modalAuth", mode || "login", prefill);
+        openModal("rnsCustAuthModal");
+      };
+
+      window.closeCustomerAuthModal = function() {
+        authSuccessCallback = null;
+        closeModal("rnsCustAuthModal");
+      };
+
+      window.rnsSwitchAuthMode = function(prefix, mode, prefill) {
+        if (prefix === "inlineAuth") renderInlineAuthCard(mode, prefill);
+        else {
+          var titleMap = { login: "🔐 Customer Login", register: "👤 Customer Registration", forgot: "🔑 Forgot / Reset Password" };
+          document.getElementById("rnsCustModalTitle").textContent = titleMap[mode] || "🔐 Customer Account";
+          document.getElementById("rnsCustModalBody").innerHTML = buildAuthFormHtml("modalAuth", mode, prefill);
+        }
+      };
+
+      function showAuthFeedback(prefix, isErr, msg) {
+        var eEl = document.getElementById(prefix + "_err");
+        var oEl = document.getElementById(prefix + "_ok");
+        if (eEl) { eEl.style.display = isErr ? "block" : "none"; if (isErr) eEl.textContent = msg; }
+        if (oEl) { oEl.style.display = !isErr ? "block" : "none"; if (!isErr) oEl.textContent = msg; }
+      }
+
+      window.rnsHandleCustLogin = async function(e, prefix) {
+        e.preventDefault();
+        var idVal   = String((document.getElementById(prefix + "_loginId") || {}).value || "").trim();
+        var passVal = String((document.getElementById(prefix + "_loginPass") || {}).value || "");
+        var btn     = document.getElementById(prefix + "_loginBtn");
+        if (!idVal || !passVal) return showAuthFeedback(prefix, true, "❌ Wrong Details");
+
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Checking..."; }
+        try {
+          var cust = await fetchFreshCustomerCloud(idVal);
+          var hash = await sha256Hex(passVal);
+          if (!cust || !cust.passwordHash || cust.passwordHash !== hash) {
+            showAuthFeedback(prefix, true, "❌ Wrong Details");
+            return;
+          }
+          activeCustomer = cust;
+          saveV9Local();
+          syncCustomerToForms();
+          updateCustomerAccountUI();
+          showRnsToast("✅ Welcome back, " + cust.name + "!");
+          var cb = authSuccessCallback;
+          authSuccessCallback = null;
+          if (prefix === "modalAuth") closeModal("rnsCustAuthModal");
+          if (typeof cb === "function") cb(cust);
+        } catch (err) {
+          showAuthFeedback(prefix, true, "❌ Network error. Please try again.");
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "🔓 Login to Account"; }
+        }
+      };
+
+      window.rnsHandleCustRegister = async function(e, prefix) {
+        e.preventDefault();
+        var name  = String((document.getElementById(prefix + "_regName") || {}).value || "").trim();
+        var phRaw = String((document.getElementById(prefix + "_regPhone") || {}).value || "").trim();
+        var email = String((document.getElementById(prefix + "_regEmail") || {}).value || "").trim().toLowerCase();
+        var p1    = String((document.getElementById(prefix + "_regPass1") || {}).value || "");
+        var p2    = String((document.getElementById(prefix + "_regPass2") || {}).value || "");
+        var btn   = document.getElementById(prefix + "_regBtn");
+
+        var phCheck = validateIndianMobile(phRaw);
+        if (!name || !phCheck.valid) return showAuthFeedback(prefix, true, "⚠️ कृपया सही नाम और 10-अंकों का भारतीय मोबाइल नंबर डालें!");
+        if (!email || email.indexOf("@") === -1) return showAuthFeedback(prefix, true, "⚠️ कृपया सही Email ID डालें!");
+        if (p1.length < 4) return showAuthFeedback(prefix, true, "⚠️ पासवर्ड कम से कम 4 अक्षरों का होना चाहिए!");
+        if (p1 !== p2) return showAuthFeedback(prefix, true, "❌ Your Wrong Password — दोनों पासवर्ड मैच नहीं कर रहे हैं!");
+
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Creating Account..."; }
+        try {
+          var existing = await fetchFreshCustomerCloud(phCheck.cleaned);
+          if (existing && existing.phone === phCheck.cleaned) {
+            showAuthFeedback(prefix, true, "⚠️ यह मोबाइल नंबर पहले से रजिस्टर्ड है! कृपया Login या Forgot Password करें।");
+            return;
+          }
+
+          var pastAddrs = [], seenAddr = {};
+          (window.ordersList || []).forEach(function(o) {
+            if (cleanPhoneDigits(o.phone).slice(-10) === phCheck.cleaned && o.address && String(o.address).trim()) {
+              var cleanA = String(o.address).trim();
+              if (!seenAddr[cleanA.toLowerCase()]) {
+                seenAddr[cleanA.toLowerCase()] = true;
+                pastAddrs.push({ id: "ADDR_" + Date.now() + "_" + pastAddrs.length, label: "Saved Address", text: cleanA, isDefault: pastAddrs.length === 0 });
+              }
+            }
+          });
+
+          var newCust = await saveCustomerAccountCloud({
+            phone: phCheck.cleaned, name: name, email: email,
+            passwordHash: await sha256Hex(p1), addresses: pastAddrs,
+            createdAt: Date.now(), date: new Date().toLocaleString()
+          });
+
+          activeCustomer = newCust;
+          saveV9Local();
+          syncCustomerToForms();
+          updateCustomerAccountUI();
+          showRnsToast("🎉 Account Created & Logged In!");
+          var cb = authSuccessCallback;
+          authSuccessCallback = null;
+          if (prefix === "modalAuth") closeModal("rnsCustAuthModal");
+          if (typeof cb === "function") cb(newCust);
+        } catch (err) {
+          showAuthFeedback(prefix, true, "❌ Registration failed: " + (err.message || "Network Error"));
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "✅ Create Account (Cloud Saved)"; }
+        }
+      };
+
+      window.rnsHandleForgotRequest = async function(e, prefix) {
+        e.preventDefault();
+        var idVal = String((document.getElementById(prefix + "_fgId") || {}).value || "").trim();
+        var btn   = document.getElementById(prefix + "_fgBtn");
+        if (!idVal) return showAuthFeedback(prefix, true, "❌ Wrong Number");
+
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Checking Cloud..."; }
+        try {
+          var cust = await fetchFreshCustomerCloud(idVal);
+          if (!cust || !cust.phone) {
+            showAuthFeedback(prefix, true, "❌ Wrong Number — यह नंबर / ईमेल हमारे रिकॉर्ड में रजिस्टर्ड नहीं है।");
+            return;
+          }
+          await saveResetReqCloud({
+            phone: cust.phone, name: cust.name, email: cust.email || "",
+            status: "Pending", code: "", codeSavedAt: 0, used: false,
+            requestedAt: Date.now(), date: new Date().toLocaleString()
+          });
+          var rstPhEl = document.getElementById(prefix + "_rstPhone");
+          if (rstPhEl) rstPhEl.value = cust.phone;
+          showAuthFeedback(prefix, false, "✅ पासवर्ड रिसेट रिक्वेस्ट भेज दी गई है! WhatsApp/SMS पर कोड मिलते ही Step 2 में नया पासवर्ड सेट करें।");
+        } catch (err) {
+          showAuthFeedback(prefix, true, "❌ रिक्वेस्ट नहीं जा सकी, कृपया दोबारा प्रयास करें।");
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "📤 Request Code"; }
+        }
+      };
+
+      window.rnsHandleCompleteReset = async function(e, prefix) {
+        e.preventDefault();
+        var phRaw = String((document.getElementById(prefix + "_rstPhone") || {}).value || "").trim();
+        var code  = String((document.getElementById(prefix + "_rstCode") || {}).value || "").trim().toUpperCase();
+        var p1    = String((document.getElementById(prefix + "_rstPass1") || {}).value || "");
+        var p2    = String((document.getElementById(prefix + "_rstPass2") || {}).value || "");
+        var btn   = document.getElementById(prefix + "_rstBtn");
+
+        var phCheck = validateIndianMobile(phRaw);
+        if (!phCheck.valid) return showAuthFeedback(prefix, true, "❌ Wrong Number");
+        if (!code) return showAuthFeedback(prefix, true, "⚠️ कृपया भेजा गया Reset Code डालें।");
+        if (p1.length < 4) return showAuthFeedback(prefix, true, "⚠️ नया पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।");
+        if (p1 !== p2) return showAuthFeedback(prefix, true, "❌ Your Wrong Password — दोनों नए पासवर्ड मैच नहीं कर रहे हैं!");
+
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Verifying..."; }
+        try {
+          var cust = await fetchFreshCustomerCloud(phCheck.cleaned);
+          if (!cust) return showAuthFeedback(prefix, true, "❌ Wrong Number");
+          var req = await fetchFreshResetReqCloud(phCheck.cleaned);
+          if (!req || !req.code || req.used) return showAuthFeedback(prefix, true, "❌ Invalid या Expired Reset Code!");
+          if (String(req.code).trim().toUpperCase() !== code) return showAuthFeedback(prefix, true, "❌ Wrong Reset Code!");
+          if (req.codeSavedAt && (Date.now() - Number(req.codeSavedAt)) > RESET_TTL_MS) {
+            req.used = true; req.code = ""; req.status = "Expired";
+            await saveResetReqCloud(req);
+            return showAuthFeedback(prefix, true, "⏳ यह Reset Code 24 घंटे बाद Expire हो गया है। कृपया नई रिक्वेस्ट भेजें।");
+          }
+
+          cust.passwordHash = await sha256Hex(p1);
+          await saveCustomerAccountCloud(cust);
+          req.used = true; req.code = ""; req.status = "Completed"; req.completedAt = Date.now();
+          await saveResetReqCloud(req);
+
+          rnsSwitchAuthMode(prefix, "login", { phone: phCheck.cleaned });
+          showAuthFeedback(prefix, false, "✅ पासवर्ड बदल गया और पुराना कोड ऑटो-एक्सपायर हो गया! अब Login करें।");
+        } catch (err) {
+          showAuthFeedback(prefix, true, "❌ Reset error: " + (err.message || "Network Error"));
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "🔑 Verify Code & Update Password"; }
+        }
+      };
+
+      /* ===== 7. LOGGED-IN ACCOUNT BAR, MY ORDERS POPUP, ADDRESS BOOK & CLEAN LOGOUT ===== */
+      function getOrdersForCustomerPhone(phone10) {
+        var c10 = cleanPhoneDigits(phone10).slice(-10);
+        if (c10.length !== 10) return [];
+        return (window.ordersList || []).filter(function(o) { return cleanPhoneDigits(o.phone).slice(-10) === c10; });
+      }
+
+      function updateCustomerAccountUI() {
+        var isLoggedIn = Boolean(activeCustomer && activeCustomer.phone);
+        document.body.classList.toggle("cust-logged-in", isLoggedIn);
+        var bar = document.getElementById("rnsAccountBar");
+        if (bar && isLoggedIn) {
+          var myOrders = getOrdersForCustomerPhone(activeCustomer.phone);
+          var addrCnt  = Array.isArray(activeCustomer.addresses) ? activeCustomer.addresses.length : 0;
+          var initial  = String(activeCustomer.name || "C").trim().charAt(0).toUpperCase();
+          bar.innerHTML =
+            '<div class="rns-acct-user">' +
+              '<span class="rns-acct-avatar">' + escHtml(initial) + '</span>' +
+              '<div><div>' + escHtml(activeCustomer.name) + '</div><div style="font-size:11px; color:#a7f3d0; font-weight:600;">📞 ' + escHtml(activeCustomer.phone) + '</div></div>' +
+            '</div>' +
+            '<div class="rns-acct-btns">' +
+              '<button type="button" class="rns-acct-btn" onclick="openMyOrdersModal()">📦 My Orders (' + myOrders.length + ')</button>' +
+              '<button type="button" class="rns-acct-btn" onclick="openAddressBookModal(false)">📍 My Addresses (' + addrCnt + ')</button>' +
+              '<button type="button" class="rns-acct-btn logout" onclick="customerLogoutClean()">🚪 Logout</button>' +
+            '</div>';
+        }
+        injectCartAddressBookButton();
+      }
+
+      /* Clean Logout: ZERO impact on Owner Portal & ZERO impact/chatter on AI */
+      window.customerLogoutClean = function() {
+        activeCustomer = null;
+        saveV9Local();
+        updateCustomerAccountUI();
+        renderInlineAuthCard("login");
+        showRnsToast("🚪 Logged out cleanly.");
+      };
+
+      function syncCustomerToForms() {
+        if (!activeCustomer) return;
+        var defAddr = (activeCustomer.addresses || []).find(function(a) { return a.isDefault; }) || (activeCustomer.addresses || [])[0];
+        var cn = document.getElementById("custName"), cp = document.getElementById("custPhone"), ca = document.getElementById("custAddress");
+        if (cn && !cn.value) cn.value = activeCustomer.name || "";
+        if (cp) cp.value = activeCustomer.phone || "";
+        if (ca && !ca.value && defAddr) ca.value = defAddr.text || "";
+
+        var rn = document.getElementById("rxName"), rp = document.getElementById("rxPhone"), ra = document.getElementById("rxAddress");
+        if (rn && !rn.value) rn.value = activeCustomer.name || "";
+        if (rp && !rp.value) rp.value = activeCustomer.phone || "";
+        if (ra && !ra.value && defAddr) ra.value = defAddr.text || "";
+      }
+
+      window.openMyOrdersModal = async function() {
+        if (!activeCustomer) { openCustomerAuthModal("login", {}, function() { openMyOrdersModal(); }); return; }
+        openModal("rnsMyOrdersModal");
+        renderMyOrdersModalList();
+        if (typeof window.syncFromCloud === "function") {
+          await window.syncFromCloud(false, true, false).catch(function() {});
+          if (document.getElementById("rnsMyOrdersModal").classList.contains("active") && document.getElementById("rnsMyOrdBackBtn").style.display === "none") {
+            renderMyOrdersModalList();
+          }
+        }
+      };
+
+      window.renderMyOrdersModalList = function() {
+        var body = document.getElementById("rnsMyOrdersBody");
+        var backBtn = document.getElementById("rnsMyOrdBackBtn");
+        var title = document.getElementById("rnsMyOrdTitle");
+        if (!body || !activeCustomer) return;
+        if (backBtn) backBtn.style.display = "none";
+        var list = getOrdersForCustomerPhone(activeCustomer.phone);
+        if (title) title.textContent = "📦 My Orders (" + list.length + ")";
+        if (list.length === 0) {
+          body.innerHTML = '<div style="text-align:center; padding:30px; color:var(--muted);">अभी तक इस नंबर (' + escHtml(activeCustomer.phone) + ') से कोई ऑर्डर नहीं मिला।</div>';
+          return;
+        }
+        body.innerHTML = list.map(function(o) {
+          var st = STAGE_MAP[normalizeOrderStatus(o.status)] || STAGE_MAP.PROCESSING;
+          var grand = (o.totals && o.totals.grandTotal > 0) ? ("₹" + Number(o.totals.grandTotal).toFixed(2)) : "Under Review";
+          var flags = "";
+          if (o.priceUpdatePending && st.key !== "DELIVERED" && st.key !== "REJECTED") flags += ' <span style="background:#fef3c7; color:#b45309; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px;">⚠️ Confirm MRP/Delivery</span>';
+          if (o.rxReuploadPending && st.key !== "DELIVERED" && st.key !== "REJECTED") flags += ' <span style="background:#fee2e2; color:#b91c1c; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px;">📄 Re-upload Rx</span>';
+          return (
+            '<div class="rns-myord-row" onclick="openMyOrderFullDetail(\'' + escHtml(o.id) + '\')">' +
+              '<div>' +
+                '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:3px;">' +
+                  '<strong style="font-size:14.5px; color:#0f766e;">' + (o.isRx ? '📄 Rx Order No.: ' : '🧾 Order No.: ') + escHtml(o.id) + '</strong>' +
+                  '<span class="status-pill status-' + st.key + '">' + st.icon + ' ' + st.label + '</span>' + flags +
+                '</div>' +
+                '<div style="font-size:12px; color:var(--muted);">👤 ' + escHtml(o.customer) + ' &bull; 🕒 ' + escHtml(o.date) + ' &bull; Items: ' + (o.items ? o.items.length : 0) + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;"><div style="font-size:15px; font-weight:900; color:#0f766e;">' + grand + '</div><span style="font-size:11.5px; font-weight:700; color:#0284c7;">Full Details →</span></div>' +
+            '</div>'
+          );
+        }).join("");
+      };
+
+      window.openMyOrderFullDetail = function(orderId) {
+        var o = (window.ordersList || []).find(function(x) { return x.id === orderId; });
+        var body = document.getElementById("rnsMyOrdersBody");
+        var backBtn = document.getElementById("rnsMyOrdBackBtn");
+        var title = document.getElementById("rnsMyOrdTitle");
+        if (!o || !body) return;
+        if (backBtn) backBtn.style.display = "inline-flex";
+        if (title) title.textContent = (o.isRx ? "📄 Rx Order No.: " : "🧾 Order No.: ") + o.id;
+
+        var stObj = STAGE_MAP[normalizeOrderStatus(o.status)] || STAGE_MAP.PROCESSING;
+        var deliv = o.totals && o.totals.deliveryCharge !== undefined ? Number(o.totals.deliveryCharge) : 0;
+        var pkg   = o.totals && o.totals.packagingCharge !== undefined ? Number(o.totals.packagingCharge) : 6;
+        var grand = o.totals && o.totals.grandTotal !== undefined ? Number(o.totals.grandTotal) : 0;
+        var hasItems = Array.isArray(o.items) && o.items.length > 0;
+        var isDelivered = stObj.key === "DELIVERED", isRejected = stObj.key === "REJECTED";
+        var imgRef = o.fileId || o.image || "";
+
+        var priceHtml = "";
+        if (o.priceUpdatePending && !isDelivered && !isRejected) {
+          var prevAmt = Number(o.previousGrandTotal) || 0;
+          priceHtml =
+            '<div class="price-confirm-alert">' +
+              '<h4>⚠️ आपका MRP या डिलीवरी चार्ज (₹50 से अधिक) अपडेट हुआ है</h4>' +
+              '<p style="margin-bottom:8px; font-weight:600;">' +
+                (o.priceUpdateReason ? ('<strong>कारण:</strong> ' + escHtml(o.priceUpdateReason) + '<br/>') : '') +
+                (prevAmt > 0 ? ('पुराना बिल: <strong>₹' + prevAmt.toFixed(2) + '</strong> → ') : '') +
+                'नया कुल बिल: <strong style="color:#b91c1c;">₹' + grand.toFixed(2) + '</strong>' +
+              '</p>' +
+              '<label style="display:flex; align-items:center; gap:8px; font-weight:800; cursor:pointer; margin-bottom:10px; color:#0f172a;">' +
+                '<input type="checkbox" id="chkPriceAgree_' + escHtml(o.id) + '" style="width:17px; height:17px;" />' +
+                '<span>I agree to the revised MRP &amp; delivery charges</span>' +
+              '</label>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:9px;">' +
+                '<button type="button" class="btn-primary" style="background:#16a34a;" onclick="rnsMyOrdRespondPrice(\'' + escHtml(o.id) + '\', true)">✅ Proceed / Agree</button>' +
+                '<button type="button" class="btn-danger" onclick="rnsMyOrdRespondPrice(\'' + escHtml(o.id) + '\', false)">❌ Reject</button>' +
+              '</div>' +
+            '</div>';
+        } else if (o.customerPriceStatus === "AGREED") {
+          priceHtml = '<div style="background:#dcfce7; color:#15803d; border:1.5px solid #16a34a; border-radius:9px; padding:8px 12px; margin-bottom:10px; font-size:12.5px; font-weight:800;">✅ You agreed to the revised MRP &amp; delivery charges.</div>';
+        }
+
+        var rxReupHtml = (o.rxReuploadPending && !isDelivered && !isRejected)
+          ? '<div class="rx-reupload-customer-box"><h4>📄 कृपया साफ पर्ची दोबारा अपलोड करें</h4><div style="font-size:13px; font-weight:700; margin-bottom:8px;">⚠️ कारण: ' + escHtml(o.rxReuploadReason || "फोटो साफ नहीं आया है") + '</div><div style="display:flex; flex-wrap:wrap; gap:8px;"><input type="file" id="custReupFile_' + escHtml(o.id) + '" accept="image/*" class="input-field" style="flex:1; background:#fff;" /><button type="button" id="custReupBtn_' + escHtml(o.id) + '" class="btn-primary" onclick="rnsMyOrdReuploadRx(\'' + escHtml(o.id) + '\')">📤 Upload New Prescription</button></div></div>'
+          : "";
+
+        var itemsListHtml = hasItems
+          ? '<div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px; margin:9px 0;"><strong style="font-size:12.5px; display:block; margin-bottom:6px;">💊 Ordered Medicines (' + o.items.length + '):</strong>' +
+              o.items.map(function(it, idx) {
+                return '<div style="font-size:12.5px; padding:4px 0; border-bottom:1px dashed var(--border);">' + (idx + 1) + '. <strong>' + escHtml(it.name) + '</strong> ×' + it.qty + ' — Rate: <strong>₹' + Number(it.price).toFixed(2) + '</strong> (MRP ₹' + Number(it.mrp).toFixed(2) + ')</div>';
+              }).join("") + '</div>'
+          : "";
+
+        var promoHtml = (o.promoUsed && o.promoUsed.code)
+          ? '<div style="margin:6px 0; padding:6px 10px; background:#ecfdf5; color:#047857; border:1px solid #6ee7b7; border-radius:8px; font-size:12px; font-weight:800;">🎟️ Promo Code Applied: ' + escHtml(o.promoUsed.code) + (o.totals && o.totals.promoDiscount > 0 ? (' (− ₹' + Number(o.totals.promoDiscount).toFixed(2) + ')') : '') + '</div>'
+          : "";
+
+        var rxThumbHtml = imgRef
+          ? '<div style="margin:8px 0; display:flex; align-items:center; gap:10px; padding:8px; border:1px dashed #0284c7; border-radius:10px;"><img data-aw-img="' + escHtml(imgRef) + '" alt="Rx" onclick="viewPrescriptionPhoto(\'' + escHtml(o.id) + '\')" style="width:60px; height:60px; object-fit:cover; border-radius:7px; cursor:pointer;" /><button type="button" class="btn-outline" style="padding:5px 10px; font-size:12px;" onclick="viewPrescriptionPhoto(\'' + escHtml(o.id) + '\')">👁️ View Full Prescription</button></div>'
+          : "";
+
+        var payableAmt = (o.upiPayEnabled && Number(o.upiPayAmount) > 0) ? Number(o.upiPayAmount) : grand;
+        var showQr = isPreReadyStage(stObj.key) && o.utrStatus !== "Verified" && !o.upiPayHiddenByOwner && payableAmt > 0 &&
+                     (o.upiPayEnabled || (o.payMethod === "UPI" && o.utrStatus === "Not Verified") || o.payMethod === "COD") &&
+                     !(o.payMethod === "UPI" && o.utrStatus === "Pending Verification" && !o.upiPayEnabled);
+        var upiHtml = showQr
+          ? '<div class="track-upi-pay-card"><div style="font-size:13px; font-weight:900; color:#0f766e; margin-bottom:6px;">💳 Pay Online via UPI QR / App (' + RNS_TRADE_NAME + ') — ₹' + payableAmt.toFixed(2) + '</div><img src="' + getDynamicUpiQrUrl(payableAmt, "Order " + o.id, RNS_UPI_ID, RNS_TRADE_NAME) + '" alt="UPI QR" style="width:165px; height:165px; background:#fff; padding:5px; border-radius:9px; margin-bottom:8px;" /><div style="margin-bottom:9px;"><a href="' + buildUpiDeepLink(payableAmt, "Order " + o.id, RNS_UPI_ID, RNS_TRADE_NAME) + '" class="btn-upi-app">📱 Pay via UPI App</a></div><div style="display:flex; gap:7px; flex-wrap:wrap; max-width:390px; margin:0 auto;"><input type="text" id="trackUtrInp_' + escHtml(o.id) + '" class="input-field" style="flex:1; background:#fff; color:#0f172a; font-weight:700;" placeholder="Enter 12-Digit UTR *" /><button type="button" id="trackUtrBtn_' + escHtml(o.id) + '" class="btn-primary" onclick="rnsMyOrdSubmitUtr(\'' + escHtml(o.id) + '\')">✅ Submit UTR</button></div></div>'
+          : "";
+
+        var courierHtml = "";
+        if (isTrackingVisibleStage(stObj.key) && (o.trackingId || o.courierName || o.deliveryEta)) {
+          var cInfo = detectCourierTrackingLinks(o.trackingId, o.courierName);
+          courierHtml = '<div style="margin:9px 0; padding:10px 12px; border-radius:10px; background:var(--primary-bg); border:1.5px solid #10b981; font-size:12.5px;">🚚 <strong>Courier:</strong> ' + escHtml(o.courierName || cInfo.name) + (o.trackingId ? (' | <strong>Tracking ID:</strong> ' + escHtml(o.trackingId)) : '') + (o.deliveryEta ? (' | <strong>Delivery:</strong> ' + escHtml(o.deliveryEta)) : '') + (o.trackingId && cInfo.url ? ('<br/><a href="' + escHtml(cInfo.url) + '" target="_blank" rel="noopener noreferrer" style="color:#0284c7; font-weight:800;">🔗 Track Live ↗</a>') : '') + '</div>';
+        }
+
+        var noteHtml = o.adminNote ? '<div class="track-highlight-note"><strong>📢 Pharmacy Note:</strong> ' + escHtml(o.adminNote) + '</div>' : "";
+
+        body.innerHTML =
+          priceHtml +
+          '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:9px;">' +
+            '<div><strong>👤 Patient:</strong> ' + escHtml(o.customer) + ' &bull; 📞 ' + escHtml(o.phone) + '<br/><span style="font-size:12px; color:var(--muted);">📍 ' + escHtml(o.address || "-") + ' &bull; 🕒 ' + escHtml(o.date) + '</span></div>' +
+            '<span class="status-pill status-' + stObj.key + '" style="font-size:12px; padding:5px 12px;">' + stObj.icon + ' ' + stObj.label + '</span>' +
+          '</div>' +
+          '<div style="font-size:13px; margin-bottom:6px;">💳 <strong>Payment:</strong> ' + escHtml(o.payMethod) + (o.utrNumber ? (' (UTR: ' + escHtml(o.utrNumber) + ' — ' + escHtml(o.utrStatus) + ')') : '') + '</div>' +
+          (hasItems ? ('<div style="font-size:13px;">Delivery: ₹' + deliv.toFixed(2) + ' | Packaging: ₹' + pkg.toFixed(2) + ' | <strong style="color:#0f766e;">Net Payable Bill: ₹' + grand.toFixed(2) + '</strong></div>') : '') +
+          promoHtml + itemsListHtml + rxReupHtml + rxThumbHtml + noteHtml + upiHtml + courierHtml +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">' +
+            (hasItems ? '<button type="button" class="btn-outline" onclick="printBill(\'' + escHtml(o.id) + '\')">🖨️ Official Bill</button>' : '') +
+            (hasItems ? '<button type="button" class="btn-repeat-order" onclick="closeModal(\'rnsMyOrdersModal\'); repeatDeliveredOrder(\'' + escHtml(o.id) + '\')">🔁 Repeat Order</button>' : '') +
+            (isDelivered ? '<button type="button" class="btn-return-wa" onclick="requestDeliveredOrderReturn(\'' + escHtml(o.id) + '\')">🔄 Return Order</button>' : '') +
+          '</div>';
+        hydrateAllCachedImagesIn(body);
+      };
+
+      window.rnsMyOrdRespondPrice = async function(oid, ok) { await window.customerRespondPriceUpdate(oid, ok); openMyOrderFullDetail(oid); };
+      window.rnsMyOrdReuploadRx   = async function(oid) { await window.customerUploadReuploadedRx(oid); openMyOrderFullDetail(oid); };
+      window.rnsMyOrdSubmitUtr    = async function(oid) { await window.submitTrackingOrderUtr(oid); openMyOrderFullDetail(oid); };
+
+      /* Saved Address Book Popup */
+      window.openAddressBookModal = function(forCheckout) {
+        if (!activeCustomer) { openCustomerAuthModal("login", {}, function() { openAddressBookModal(forCheckout); }); return; }
+        addressPickerForCheckout = Boolean(forCheckout);
+        document.getElementById("rnsAddrModalTitle").textContent = addressPickerForCheckout ? "📍 Select Delivery Address" : "📍 My Saved Addresses";
+        renderAddressBookList();
+        openModal("rnsAddressBookModal");
+      };
+
+      function renderAddressBookList() {
+        var wrap = document.getElementById("rnsAddrListWrap");
+        if (!wrap || !activeCustomer) return;
+        var addrs = Array.isArray(activeCustomer.addresses) ? activeCustomer.addresses : [];
+        if (addrs.length === 0) {
+          wrap.innerHTML = '<div style="text-align:center; padding:18px; color:var(--muted); border:1px dashed var(--border); border-radius:10px;">अभी कोई पता सेव नहीं है। नीचे नया पता जोड़ें।</div>';
+          return;
+        }
+        wrap.innerHTML = addrs.map(function(a, idx) {
+          return (
+            '<div class="rns-addr-card' + (a.isDefault ? ' is-default' : '') + '">' +
+              '<div style="flex:1; min-width:190px;">' +
+                '<strong style="font-size:13px; color:#0f766e;">📍 ' + escHtml(a.label || ("Address " + (idx + 1))) + (a.isDefault ? ' (Default)' : '') + '</strong>' +
+                '<div style="font-size:12.5px; margin-top:3px;">' + escHtml(a.text) + '</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                '<button type="button" class="btn-primary" style="padding:6px 10px; font-size:11.5px;" onclick="selectSavedCustomerAddress(' + idx + ')">' + (addressPickerForCheckout ? '✅ Use This' : '✔ Default') + '</button>' +
+                '<button type="button" class="btn-danger" style="padding:6px 9px; font-size:11.5px;" onclick="deleteSavedCustomerAddress(' + idx + ')">🗑️</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      window.selectSavedCustomerAddress = async function(idx) {
+        if (!activeCustomer || !activeCustomer.addresses || !activeCustomer.addresses[idx]) return;
+        activeCustomer.addresses.forEach(function(a, i) { a.isDefault = (i === idx); });
+        await saveCustomerAccountCloud(activeCustomer);
+        var ca = document.getElementById("custAddress");
+        if (ca) { ca.value = activeCustomer.addresses[idx].text; if (typeof window.saveCustomerProfileDraft === "function") window.saveCustomerProfileDraft(); }
+        showRnsToast("📍 Delivery address selected!");
+        if (addressPickerForCheckout) closeModal("rnsAddressBookModal");
+        else renderAddressBookList();
+      };
+
+      window.saveNewCustomerAddress = async function() {
+        if (!activeCustomer) return;
+        var lbl = String((document.getElementById("rnsNewAddrLabel") || {}).value || "").trim() || "Saved Address";
+        var txt = String((document.getElementById("rnsNewAddrText") || {}).value || "").trim();
+        if (txt.length < 5) return alert("⚠️ कृपया पूरा डिलीवरी पता और PIN कोड लिखें!");
+        activeCustomer.addresses = Array.isArray(activeCustomer.addresses) ? activeCustomer.addresses : [];
+        activeCustomer.addresses.forEach(function(a) { a.isDefault = false; });
+        activeCustomer.addresses.unshift({ id: "ADDR_" + Date.now(), label: lbl, text: txt, isDefault: true });
+        await saveCustomerAccountCloud(activeCustomer);
+        document.getElementById("rnsNewAddrLabel").value = "";
+        document.getElementById("rnsNewAddrText").value = "";
+        var ca = document.getElementById("custAddress");
+        if (ca) ca.value = txt;
+        updateCustomerAccountUI();
+        renderAddressBookList();
+        showRnsToast("✅ Address saved!");
+        if (addressPickerForCheckout) closeModal("rnsAddressBookModal");
+      };
+
+      window.deleteSavedCustomerAddress = async function(idx) {
+        if (!activeCustomer || !Array.isArray(activeCustomer.addresses)) return;
+        if (!confirm("इस सेव किए गए पते को हटाएं?")) return;
+        activeCustomer.addresses.splice(idx, 1);
+        if (activeCustomer.addresses.length > 0 && !activeCustomer.addresses.some(function(a) { return a.isDefault; })) {
+          activeCustomer.addresses[0].isDefault = true;
+        }
+        await saveCustomerAccountCloud(activeCustomer);
+        updateCustomerAccountUI();
+        renderAddressBookList();
+      };
+
+      /* ===== 8. CHECKOUT LOGIN GATE + ADDRESS PICKER + AUTO-SAVE NEW ADDRESS ===== */
+      function injectCartAddressBookButton() {
+        var addrEl = document.getElementById("custAddress");
+        if (!addrEl) return;
+        var existing = document.getElementById("rnsCartAddrPickerBar");
+        if (!activeCustomer) { if (existing) existing.style.display = "none"; return; }
+        if (!existing) {
+          var bar = document.createElement("div");
+          bar.id = "rnsCartAddrPickerBar";
+          bar.style.cssText = "display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:7px; margin-bottom:7px; background:var(--primary-bg); border:1px solid #a7f3d0; border-radius:9px; padding:7px 10px; font-size:12px;";
+          bar.innerHTML =
+            '<span style="font-weight:700; color:#047857;">👤 Patient Name ऊपर बदल सकते हैं &bull; सेव पता चुनें:</span>' +
+            '<button type="button" class="btn-outline" style="padding:5px 10px; font-size:11.5px; background:var(--card);" onclick="openAddressBookModal(true)">📍 Saved Addresses Popup</button>';
+          addrEl.parentNode.insertBefore(bar, addrEl);
+        } else {
+          existing.style.display = "flex";
+        }
+      }
+
+      var _origOpenModal = window.openModal;
+      if (typeof _origOpenModal === "function") {
+        window.openModal = function(id) {
+          _origOpenModal(id);
+          if (id === "cartModal" || id === "rxModal") { syncCustomerToForms(); injectCartAddressBookButton(); }
+        };
+      }
+
+      var _origPlaceOrder = window.placePortalOrder;
+      if (typeof _origPlaceOrder === "function") {
+        window.placePortalOrder = async function(copySummary) {
+          if (!Array.isArray(window.cart) || window.cart.length === 0) return _origPlaceOrder(copySummary);
+          if (!activeCustomer) {
+            var typedPh = String((document.getElementById("custPhone") || {}).value || "").trim();
+            var typedNm = String((document.getElementById("custName") || {}).value || "").trim();
+            showRnsToast("🔐 ऑर्डर पूरा करने के लिए कृपया Login या Register करें!");
+            openCustomerAuthModal("login", { phone: typedPh, name: typedNm }, function() {
+              syncCustomerToForms(); injectCartAddressBookButton(); openModal("cartModal");
+              showRnsToast("✅ Login सफल! अब अपना ऑर्डर कन्फर्म करें।");
+            });
+            return;
+          }
+          var usedAddr = String((document.getElementById("custAddress") || {}).value || "").trim();
+          if (usedAddr.length >= 5) {
+            activeCustomer.addresses = Array.isArray(activeCustomer.addresses) ? activeCustomer.addresses : [];
+            var hasIt = activeCustomer.addresses.some(function(a) { return String(a.text || "").trim().toLowerCase() === usedAddr.toLowerCase(); });
+            if (!hasIt) {
+              activeCustomer.addresses.forEach(function(a) { a.isDefault = false; });
+              activeCustomer.addresses.unshift({ id: "ADDR_" + Date.now(), label: "Order Address", text: usedAddr, isDefault: true });
+              saveCustomerAccountCloud(activeCustomer).catch(function() {});
+            }
+          }
+          return await _origPlaceOrder(copySummary);
+        };
+      }
+
+      /* ===== 9. PUBLIC TRACKING PORTAL (SAFETY GUARD + SMART LOGIN/REGISTER CTA) ===== */
+      var _origTrackSearchV9 = window.searchCustomerTracking;
+      if (typeof _origTrackSearchV9 === "function") {
+        window.searchCustomerTracking = async function() {
+          await _origTrackSearchV9.apply(this, arguments);
+          var box = document.getElementById("trackResultsContainer");
+          var q   = String((document.getElementById("trackInput") || {}).value || "").trim();
+          if (!box || !q) return;
+
+          var cards = box.children;
+          for (var i = 0; i < cards.length; i++) {
+            var card = cards[i];
+            var titleEl = card.querySelector("strong");
+            if (!titleEl) continue;
+            var m = titleEl.textContent.match(/Order No\.:\s*([^\s]+)/i);
+            if (!m || !m[1]) continue;
+            var ord = (window.ordersList || []).find(function(o) { return o.id === m[1].trim(); });
+            if (!ord) continue;
+
+            var ordPhone10 = cleanPhoneDigits(ord.phone).slice(-10);
+            var isOwnerOfOrder = Boolean(activeCustomer && activeCustomer.phone === ordPhone10);
+            var enteredFullMobile = (cleanPhoneDigits(q).slice(-10) === ordPhone10 && cleanPhoneDigits(q).length >= 10);
+            var enteredFullOrder  = (q.toLowerCase() === String(ord.id || "").toLowerCase());
+
+            var priceBox = card.querySelector(".price-confirm-alert");
+            if (priceBox && !isOwnerOfOrder && !enteredFullMobile && !enteredFullOrder) {
+              var btnsRow = priceBox.querySelector("div");
+              var chkLbl  = priceBox.querySelector("label");
+              if (btnsRow) btnsRow.style.display = "none";
+              if (chkLbl) chkLbl.style.display = "none";
+              if (!priceBox.querySelector(".rns-safe-hint")) {
+                var hint = document.createElement("div");
+                hint.className = "rns-safe-hint";
+                hint.style.cssText = "font-size:12px; font-weight:800; color:#b91c1c; margin-top:6px;";
+                hint.textContent = "🔒 Proceed/Reject करने के लिए पूरा 10-अंक मोबाइल नंबर या पूरा Order No. डालकर सर्च करें, या Login करें।";
+                priceBox.appendChild(hint);
+              }
+            }
+
+            if (!activeCustomer && ordPhone10.length === 10 && !card.querySelector(".rns-track-auth-cta")) {
+              var isRegistered = Boolean(rnsCustomersMap[ordPhone10]);
+              if (!isRegistered) {
+                var freshC = await fetchFreshCustomerCloud(ordPhone10).catch(function() { return null; });
+                isRegistered = Boolean(freshC && freshC.phone);
+              }
+              var cta = document.createElement("div");
+              cta.className = "rns-track-auth-cta";
+              cta.style.cssText = "margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--primary-bg); border:1.5px dashed #0f766e; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px;";
+              if (isRegistered) {
+                cta.innerHTML =
+                  '<span style="font-weight:700; color:#047857;">🔐 सभी ऑर्डर और पूरी डिटेल देखने के लिए Login करें:</span>' +
+                  '<button type="button" class="btn-primary" style="padding:7px 13px; font-size:12px;" onclick="openCustomerAuthModal(\'login\', {phone:\'' + escHtml(ordPhone10) + '\'})">🔐 Please Login Your Account</button>';
+              } else {
+                var encNm = encodeURIComponent(ord.customer || "");
+                cta.innerHTML =
+                  '<span style="font-weight:700; color:#0369a1;">👤 अपने सभी ऑर्डर व पते सुरक्षित रखने के लिए नया अकाउंट बनाएं:</span>' +
+                  '<button type="button" class="btn-blue" style="padding:7px 13px; font-size:12px;" onclick="openCustomerAuthModal(\'register\', {name:decodeURIComponent(\'' + encNm + '\'), phone:\'' + escHtml(ordPhone10) + '\'})">👤 Please Register Account</button>';
+              }
+              card.appendChild(cta);
+            }
+          }
+        };
+      }
+
+      /* ===== 10. OWNER PORTAL: DUAL MRP+SELLING EDITOR, 2 NEW TABS & PROMO DIRECTORY ===== */
+      window.editOrderItemMrp = function(orderId, itemIdx) {
+        var ord = (window.ordersList || []).find(function(o) { return o.id === orderId; });
+        if (!ord || !ord.items || !ord.items[itemIdx]) return;
+        var it = ord.items[itemIdx];
+        document.getElementById("editDualOrderId").value = orderId;
+        document.getElementById("editDualItemIdx").value = itemIdx;
+        document.getElementById("editDualItemLabel").textContent = "💊 " + it.name + " (Qty: " + it.qty + ")";
+        document.getElementById("editDualMrpInp").value = Number(it.mrp) || Number(it.price) || 0;
+        document.getElementById("editDualSellInp").value = Number(it.price) || Number(it.mrp) || 0;
+        openModal("ownerEditMrpModal");
+        setTimeout(function() { document.getElementById("editDualMrpInp").focus(); }, 100);
+      };
+
+      window.saveOwnerDualMrpEdit = async function(e) {
+        e.preventDefault();
+        var orderId = document.getElementById("editDualOrderId").value;
+        var idx     = parseInt(document.getElementById("editDualItemIdx").value, 10);
+        var newMrp  = parseFloat(document.getElementById("editDualMrpInp").value);
+        var newSell = parseFloat(document.getElementById("editDualSellInp").value);
+        var ord = (window.ordersList || []).find(function(o) { return o.id === orderId; });
+        if (!ord || !ord.items || !ord.items[idx]) return;
+
+        if (isNaN(newMrp) || newMrp <= 0 || isNaN(newSell) || newSell <= 0) return alert("⚠️ कृपया सही MRP और Selling Price दोनों दर्ज करें!");
+        if (newSell > newMrp) return alert("⚠️ Selling Price (₹" + newSell + "), MRP (₹" + newMrp + ") से ज्यादा नहीं हो सकती!");
+
+        var oldGrand = (ord.totals && ord.totals.grandTotal !== undefined) ? Number(ord.totals.grandTotal) : 0;
+        var targetItem = ord.items[idx];
+        targetItem.mrp = newMrp;
+        targetItem.price = newSell;
+
+        var curDeliv = ord.customDeliveryCharge !== undefined ? ord.customDeliveryCharge : ord.totals.deliveryCharge;
+        ord.totals = calculateTotalsFromItems(ord.items, ord.promoUsed || null, curDeliv);
+        ord.upiPayAmount = Number(ord.totals.grandTotal) || 0;
+
+        if (!ord.priceUpdatePending) ord.previousGrandTotal = oldGrand;
+        ord.priceUpdatePending = true;
+        ord.customerPriceStatus = "";
+        ord.priceUpdateReason = '"' + targetItem.name + '" MRP ₹' + newMrp.toFixed(2) + ' / Selling Price ₹' + newSell.toFixed(2);
+
+        await saveOrderToCloud(ord);
+        closeModal("ownerEditMrpModal");
+        if (typeof window.renderAdminTables === "function") window.renderAdminTables();
+        alert('✅ "' + targetItem.name + '" अपडेट हो गया (MRP ₹' + newMrp.toFixed(2) + ' | Selling ₹' + newSell.toFixed(2) + ')! नया बिल: ₹' + ord.totals.grandTotal.toFixed(2));
+      };
+
+      function injectOwnerV9Tabs() {
+        var tabBar = document.querySelector(".owner-tab-bar");
+        var ownerSec = document.getElementById("ownerFullPageSection");
+        if (!tabBar || !ownerSec || document.getElementById("tabBtn_pwdResetTab")) return;
+
+        var btnReset = document.createElement("button");
+        btnReset.type = "button"; btnReset.id = "tabBtn_pwdResetTab"; btnReset.className = "admin-tab-btn";
+        btnReset.innerHTML = '🔑 Password Resets <span id="pwdResetPendingBadge" class="tab-badge-pill" style="display:none;">0</span>';
+        btnReset.onclick = function() { switchAdminTab("pwdResetTab"); };
+
+        var btnBrand = document.createElement("button");
+        btnBrand.type = "button"; btnBrand.id = "tabBtn_brandAssetsTab"; btnBrand.className = "admin-tab-btn";
+        btnBrand.innerHTML = "🖼️ Logo &amp; Banners";
+        btnBrand.onclick = function() { switchAdminTab("brandAssetsTab"); };
+
+        tabBar.appendChild(btnReset);
+        tabBar.appendChild(btnBrand);
+
+        var resetTab = document.createElement("div");
+        resetTab.id = "pwdResetTab"; resetTab.className = "admin-tab-content"; resetTab.style.display = "none";
+        resetTab.innerHTML =
+          '<div class="pay-approval-box">' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">' +
+              '<h4 style="font-size:15.5px; font-weight:900; color:#b45309;">🔔 Pending Password Reset Requests <span id="pwdResetBoxCount" style="background:#dc2626; color:#fff; font-size:11.5px; padding:2px 9px; border-radius:999px; margin-left:6px;">0</span></h4>' +
+              '<span style="font-size:11.5px; font-weight:700; color:#92400e;">कोड भरकर पहले "💾 Save &amp; Cloud Sync" दबाएं, फिर WhatsApp / SMS भेजें</span>' +
+            '</div>' +
+            '<div id="ownerResetReqList"></div>' +
+          '</div>' +
+          '<div class="owner-section-card">' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:9px; margin-bottom:12px;">' +
+              '<div><h4 style="font-size:15.5px; font-weight:900; color:#0f766e;">👥 All Registered Customers (Cloud Synced)</h4></div>' +
+              '<input type="search" id="ownerRegCustSearch" class="input-field" style="width:240px; padding:7px 10px; font-size:12.5px;" placeholder="🔍 Search Name / Mobile / Email..." oninput="renderOwnerResetRequestsTab()" />' +
+            '</div>' +
+            '<div id="ownerAllRegCustList"></div>' +
+          '</div>';
+
+        var brandTab = document.createElement("div");
+        brandTab.id = "brandAssetsTab"; brandTab.className = "admin-tab-content"; brandTab.style.display = "none";
+        brandTab.innerHTML =
+          '<div class="owner-section-card">' +
+            '<h4 style="font-size:16px; font-weight:900; color:#0f766e; margin-bottom:6px;">🏪 Store Logo Manager (RNS PHARMACY Header)</h4>' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:10px;">' +
+              '<div id="ownerLogoPreviewBox" style="width:68px; height:68px; border-radius:14px; border:2px solid #0f766e; display:flex; align-items:center; justify-content:center; font-size:32px; overflow:hidden; background:var(--primary-bg);">🏪</div>' +
+              '<input type="file" id="ownerLogoUploadInp" accept="image/*" class="input-field" style="max-width:280px; padding:8px;" />' +
+              '<button type="button" id="btnUploadLogo" class="btn-primary" onclick="ownerUploadStoreLogo()">⬆️ Upload Logo</button>' +
+              '<button type="button" class="btn-danger" onclick="ownerDeleteStoreLogo()">🗑️ Remove Logo</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="owner-section-card">' +
+            '<h4 style="font-size:16px; font-weight:900; color:#0f766e; margin-bottom:6px;">🖼️ 21:9 Widescreen Multi-Banner Slider Manager (Max ' + MAX_BANNERS + ')</h4>' +
+            '<p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Recommended: <strong>21:9 Widescreen (1400 × 600 px)</strong> &bull; ~200 KB Auto-Compressed in Appwrite Bucket.</p>' +
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:10px;">' +
+              '<input type="file" id="ownerBannerUploadInp" accept="image/*" class="input-field" style="max-width:300px; padding:8px;" />' +
+              '<button type="button" id="btnUploadBanner" class="btn-primary" onclick="ownerUploadBannerImage()">⬆️ Add Banner</button>' +
+              '<span id="ownerBannerCountLbl" style="font-size:12.5px; font-weight:800; color:#0f766e;">0 / ' + MAX_BANNERS + '</span>' +
+            '</div>' +
+            '<div id="ownerBannerMgrList" class="rns-banner-mgr-grid"></div>' +
+          '</div>';
+
+        ownerSec.appendChild(resetTab);
+        ownerSec.appendChild(brandTab);
+      }
+
+      var _origSwitchAdminTab = window.switchAdminTab;
+      if (typeof _origSwitchAdminTab === "function") {
+        window.switchAdminTab = function(tabId) {
+          _origSwitchAdminTab(tabId);
+          if (tabId === "pwdResetTab") renderOwnerResetRequestsTab();
+          if (tabId === "brandAssetsTab") renderOwnerBrandManager();
+        };
+      }
+
+      var _origRenderAdminTables = window.renderAdminTables;
+      if (typeof _origRenderAdminTables === "function") {
+        window.renderAdminTables = function() {
+          _origRenderAdminTables();
+          renderOwnerResetRequestsTab();
+          renderOwnerBrandManager();
+        };
+      }
+
+      function renderOwnerResetRequestsTab() {
+        var reqListEl  = document.getElementById("ownerResetReqList");
+        var custListEl = document.getElementById("ownerAllRegCustList");
+        var tabBadge   = document.getElementById("pwdResetPendingBadge");
+        var boxCount   = document.getElementById("pwdResetBoxCount");
+
+        var pendingReqs = Object.keys(rnsResetReqsMap).map(function(k) { return rnsResetReqsMap[k]; }).filter(function(r) {
+          return r && !r.used && r.status !== "Completed" && r.status !== "Expired";
+        }).sort(function(a, b) { return (b.requestedAt || 0) - (a.requestedAt || 0); });
+
+        if (boxCount) boxCount.textContent = pendingReqs.length;
+        if (tabBadge) {
+          if (pendingReqs.length > 0) { tabBadge.style.display = "inline-block"; tabBadge.textContent = pendingReqs.length; }
+          else tabBadge.style.display = "none";
+        }
+
+        if (reqListEl) {
+          if (pendingReqs.length === 0) {
+            reqListEl.innerHTML = '<div style="text-align:center; padding:12px; font-size:12.5px; color:#92400e;">अभी कोई पेंडिंग पासवर्ड रिसेट रिक्वेस्ट नहीं है।</div>';
+          } else {
+            reqListEl.innerHTML = pendingReqs.map(function(r) {
+              var hasSaved = Boolean(r.code && r.codeSavedAt);
+              return (
+                '<div class="rns-reset-req-card">' +
+                  '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:7px;">' +
+                    '<strong>👤 ' + escHtml(r.name || "Customer") + ' &bull; 📞 ' + escHtml(r.phone) + (r.email ? (' &bull; ✉️ ' + escHtml(r.email)) : '') + '</strong>' +
+                    '<span style="font-size:11.5px; color:var(--muted);">🕒 ' + escHtml(r.date || "") + '</span>' +
+                  '</div>' +
+                  '<div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:8px;">' +
+                    '<input type="text" id="rstCodeInp_' + escHtml(r.phone) + '" class="input-field" style="width:165px; font-weight:900; text-transform:uppercase; background:var(--bg);" value="' + escHtml(r.code || "") + '" placeholder="Reset Code" />' +
+                    '<button type="button" class="btn-outline" style="padding:8px 11px; font-size:12px;" onclick="ownerAutoGenResetCode(\'' + escHtml(r.phone) + '\')">🎲 Auto Code</button>' +
+                    '<button type="button" class="btn-primary" style="padding:8px 13px; font-size:12px;" onclick="ownerSaveResetCodeCloud(\'' + escHtml(r.phone) + '\')">💾 Save &amp; Cloud Sync</button>' +
+                    (hasSaved ? '<span style="background:#dcfce7; color:#15803d; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px;">☁️ Saved</span>' : '') +
+                  '</div>' +
+                  '<div style="display:flex; flex-wrap:wrap; gap:7px;">' +
+                    '<button type="button" class="btn-send-wa" style="padding:7px 12px; font-size:12px;" onclick="ownerSendResetMsg(\'' + escHtml(r.phone) + '\', \'WA\')">💬 WhatsApp</button>' +
+                    '<button type="button" class="btn-send-sms" style="padding:7px 12px; font-size:12px;" onclick="ownerSendResetMsg(\'' + escHtml(r.phone) + '\', \'SMS\')">📩 SMS</button>' +
+                    '<button type="button" class="btn-danger" style="padding:7px 11px; font-size:12px;" onclick="ownerDismissResetReq(\'' + escHtml(r.phone) + '\')">✕ Dismiss</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("");
+          }
+        }
+
+        if (custListEl) {
+          var q = String((document.getElementById("ownerRegCustSearch") || {}).value || "").trim().toLowerCase();
+          var allCust = Object.keys(rnsCustomersMap).map(function(k) { return rnsCustomersMap[k]; }).filter(function(c) {
+            if (!c || !c.phone) return false;
+            return !q || (String(c.name || "") + " " + c.phone + " " + String(c.email || "")).toLowerCase().indexOf(q) !== -1;
+          }).sort(function(a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+
+          custListEl.innerHTML = allCust.length === 0
+            ? '<div style="text-align:center; padding:20px; color:var(--muted); border:1px dashed var(--border); border-radius:10px;">अभी कोई रजिस्टर्ड कस्टमर नहीं है।</div>'
+            : allCust.map(function(c, idx) {
+                return (
+                  '<div class="cust-dir-row">' +
+                    '<div><strong>' + (idx + 1) + '. ' + escHtml(c.name) + '</strong> <span style="background:#dbeafe; color:#1d4ed8; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px;">Registered</span><br/>' +
+                    '<span style="font-size:12px; color:var(--muted);">📞 ' + escHtml(c.phone) + ' &bull; ✉️ ' + escHtml(c.email || "-") + ' &bull; Orders: <strong>' + getOrdersForCustomerPhone(c.phone).length + '</strong> &bull; Addresses: ' + (Array.isArray(c.addresses) ? c.addresses.length : 0) + '</span></div>' +
+                    '<button type="button" class="btn-amber" style="padding:6px 11px; font-size:11.5px;" onclick="ownerCreateDirectResetForCust(\'' + escHtml(c.phone) + '\')">🔑 Issue Reset Code</button>' +
+                  '</div>'
+                );
+              }).join("");
+        }
+      }
+      window.renderOwnerResetRequestsTab = renderOwnerResetRequestsTab;
+
+      window.ownerAutoGenResetCode = function(ph) {
+        var inp = document.getElementById("rstCodeInp_" + ph);
+        if (inp) inp.value = "RNS" + Math.floor(1000 + Math.random() * 9000);
+      };
+      window.ownerSaveResetCodeCloud = async function(ph) {
+        var req = rnsResetReqsMap[ph];
+        var inp = document.getElementById("rstCodeInp_" + ph);
+        var code = String(inp ? inp.value : "").trim().toUpperCase();
+        if (!req || !code || code.length < 4) return alert("⚠️ कृपया कम से कम 4 अक्षरों का Reset Code भरें!");
+        req.code = code; req.codeSavedAt = Date.now(); req.used = false; req.status = "Code Sent";
+        await saveResetReqCloud(req);
+        showRnsToast("☁️ Reset Code '" + code + "' Cloud में सेव हो गया!");
+      };
+      window.ownerSendResetMsg = function(ph, ch) {
+        var req = rnsResetReqsMap[ph];
+        if (!req || !req.code || !req.codeSavedAt) return alert("⚠️ पहले '💾 Save & Cloud Sync' दबाएं, फिर WhatsApp / SMS भेजें!");
+        var msg = "Dear " + (req.name || "Customer") + ",\n\nYour RNS PHARMACY Password Reset Code is: *" + req.code + "*\n(Valid for 24 hours; expires automatically once used).\n\nGo to *Forgot Password -> Step 2* and set your new password:\n" + RNS_WEB_URL + "\n\n— Team RNS PHARMACY";
+        if (ch === "WA") openDirectCustomerWhatsApp(req.phone, msg);
+        else openDirectCustomerSMS(req.phone, msg);
+      };
+      window.ownerDismissResetReq = async function(ph) {
+        var req = rnsResetReqsMap[ph];
+        if (!req) return;
+        req.used = true; req.code = ""; req.status = "Completed";
+        await saveResetReqCloud(req);
+      };
+      window.ownerCreateDirectResetForCust = async function(ph) {
+        var c = rnsCustomersMap[ph];
+        if (!c) return;
+        await saveResetReqCloud({ phone: c.phone, name: c.name, email: c.email || "", status: "Pending", code: "RNS" + Math.floor(1000 + Math.random() * 9000), codeSavedAt: 0, used: false, requestedAt: Date.now(), date: new Date().toLocaleString() });
+        showRnsToast("🔑 ऊपर Pending बॉक्स में रिक्वेस्ट जुड़ गई — 'Save & Cloud Sync' दबाएं!");
+      };
+
+      function renderOwnerBrandManager() {
+        var logoBox = document.getElementById("ownerLogoPreviewBox");
+        var listEl  = document.getElementById("ownerBannerMgrList");
+        var cntLbl  = document.getElementById("ownerBannerCountLbl");
+        if (logoBox) {
+          if (rnsBrandAssets.logoFileId) {
+            logoBox.innerHTML = '<img data-aw-img="' + escHtml(rnsBrandAssets.logoFileId) + '" src="' + escHtml(getAppwriteFileUrl(rnsBrandAssets.logoFileId)) + '" style="width:100%; height:100%; object-fit:cover;" />';
+            hydrateAllCachedImagesIn(logoBox);
+          } else logoBox.innerHTML = "🏪";
+        }
+        var banners = Array.isArray(rnsBrandAssets.banners) ? rnsBrandAssets.banners : [];
+        if (cntLbl) cntLbl.textContent = banners.length + " / " + MAX_BANNERS + " Banners";
+        if (listEl) {
+          listEl.innerHTML = banners.length === 0
+            ? '<div style="grid-column:1/-1; text-align:center; padding:22px; color:var(--muted); border:1px dashed var(--border); border-radius:11px;">अभी कोई बैनर अपलोड नहीं हुआ है।</div>'
+            : banners.map(function(b, idx) {
+                return '<div class="rns-banner-mgr-item"><img data-aw-img="' + escHtml(b.fileId) + '" src="' + escHtml(getAppwriteFileUrl(b.fileId)) + '" alt="Banner ' + (idx + 1) + '" /><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:12px;">Slide ' + (idx + 1) + ' / ' + banners.length + '</strong><button type="button" class="btn-danger" style="padding:5px 10px; font-size:11.5px;" onclick="ownerDeleteBannerImage(\'' + escHtml(b.id) + '\')">🗑️ Delete</button></div></div>';
+              }).join("");
+          hydrateAllCachedImagesIn(listEl);
+        }
+      }
+      window.renderOwnerBrandManager = renderOwnerBrandManager;
+
+      window.ownerUploadStoreLogo = async function() {
+        var inp = document.getElementById("ownerLogoUploadInp"), btn = document.getElementById("btnUploadLogo");
+        var file = (inp && inp.files && inp.files[0]) ? inp.files[0] : null;
+        if (!file) return alert("⚠️ पहले लोगो की फोटो चुनें!");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading..."; }
+        try {
+          var oldLogo = rnsBrandAssets.logoFileId;
+          var up = await uploadCompressedBrandAsset(file, "LOGO", 512);
+          rnsBrandAssets.logoFileId = up.fileId;
+          saveV9Local();
+          await window.awUpsertRow("cfg_brand_assets", "brand_assets", rnsBrandAssets);
+          if (oldLogo && oldLogo !== up.fileId) await deleteAppwriteFileSafe(oldLogo);
+          applyStoreLogoToHeader(); renderOwnerBrandManager();
+          if (inp) inp.value = "";
+          showRnsToast("✅ Store Logo Live (" + up.sizeKB + " KB)!");
+        } catch (err) { alert("❌ Logo Error: " + (err.message || "Try again")); }
+        finally { if (btn) { btn.disabled = false; btn.textContent = "⬆️ Upload Logo"; } }
+      };
+
+      window.ownerDeleteStoreLogo = async function() {
+        if (!rnsBrandAssets.logoFileId || !confirm("Store Logo हटाएं?")) return;
+        var oldLogo = rnsBrandAssets.logoFileId;
+        rnsBrandAssets.logoFileId = "";
+        saveV9Local();
+        await window.awUpsertRow("cfg_brand_assets", "brand_assets", rnsBrandAssets);
+        await deleteAppwriteFileSafe(oldLogo);
+        applyStoreLogoToHeader(); renderOwnerBrandManager();
+      };
+
+      window.ownerUploadBannerImage = async function() {
+        var inp = document.getElementById("ownerBannerUploadInp"), btn = document.getElementById("btnUploadBanner");
+        var file = (inp && inp.files && inp.files[0]) ? inp.files[0] : null;
+        if (!file) return alert("⚠️ पहले 21:9 बैनर इमेज चुनें!");
+        rnsBrandAssets.banners = Array.isArray(rnsBrandAssets.banners) ? rnsBrandAssets.banners : [];
+        if (rnsBrandAssets.banners.length >= MAX_BANNERS) return alert("⚠️ अधिकतम " + MAX_BANNERS + " बैनर अपलोड हो सकते हैं।");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading..."; }
+        try {
+          var up = await uploadCompressedBrandAsset(file, "BANNER", 1400);
+          rnsBrandAssets.banners.push({ id: "BNR_" + Date.now(), fileId: up.fileId, addedAt: Date.now() });
+          saveV9Local();
+          await window.awUpsertRow("cfg_brand_assets", "brand_assets", rnsBrandAssets);
+          renderWidescreenBannerSlider(); renderOwnerBrandManager();
+          if (inp) inp.value = "";
+          showRnsToast("✅ Banner Added (" + up.sizeKB + " KB)!");
+        } catch (err) { alert("❌ Banner Error: " + (err.message || "Try again")); }
+        finally { if (btn) { btn.disabled = false; btn.textContent = "⬆️ Add Banner"; } }
+      };
+
+      window.ownerDeleteBannerImage = async function(bid) {
+        if (!confirm("यह बैनर डिलीट करें?")) return;
+        var target = (rnsBrandAssets.banners || []).find(function(b) { return b.id === bid; });
+        rnsBrandAssets.banners = (rnsBrandAssets.banners || []).filter(function(b) { return b.id !== bid; });
+        saveV9Local();
+        await window.awUpsertRow("cfg_brand_assets", "brand_assets", rnsBrandAssets);
+        if (target && target.fileId) await deleteAppwriteFileSafe(target.fileId);
+        bannerSlideIdx = 0;
+        renderWidescreenBannerSlider(); renderOwnerBrandManager();
+      };
+
+      /* Promo Directory: Merge ALL Registered Customers + Delivered/Rejected (Strict 1 Mobile = 1 Entry) */
+      var _origGetPromoCusts = window.getDeliveredRejectedCustomers;
+      window.getDeliveredRejectedCustomers = function() {
+        var map = {};
+        var baseList = typeof _origGetPromoCusts === "function" ? _origGetPromoCusts() : [];
+        baseList.forEach(function(c) {
+          var ph10 = cleanPhoneDigits(c.phone || c.phoneKey).slice(-10) || c.phoneKey;
+          map[ph10] = Object.assign({}, c, { phoneKey: ph10 });
+        });
+        Object.keys(rnsCustomersMap).forEach(function(ph10) {
+          var rc = rnsCustomersMap[ph10];
+          if (!rc || !rc.phone) return;
+          if (!map[ph10]) {
+            map[ph10] = {
+              phoneKey: ph10, name: rc.name || "Customer", phone: rc.phone,
+              status: "REGISTERED", lastOrderId: "Registered Account", lastDate: rc.date || "",
+              updatedAt: rc.updatedAt || rc.createdAt || 0, sentAt: Number((window.promoSentMap || {})[ph10]) || 0
+            };
+          } else if (!map[ph10].name && rc.name) {
+            map[ph10].name = rc.name;
+          }
+        });
+        var arr = Object.keys(map).map(function(k) { return map[k]; });
+        arr.sort(function(a, b) {
+          var aSent = a.sentAt > 0 ? 1 : 0, bSent = b.sentAt > 0 ? 1 : 0;
+          if (aSent !== bSent) return aSent - bSent;
+          if (aSent === 1) return a.sentAt - b.sentAt;
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+        return arr;
+      };
+
+      var _origRenderPromoDir = window.renderPromoCustomerDirectory;
+      if (typeof _origRenderPromoDir === "function") {
+        window.renderPromoCustomerDirectory = function() {
+          var sel = document.getElementById("promoCustStatusFilter");
+          if (sel && !sel.querySelector('option[value="REGISTERED"]')) {
+            var opt = document.createElement("option");
+            opt.value = "REGISTERED"; opt.textContent = "👤 Registered (No Order Yet)";
+            sel.appendChild(opt);
+          }
+          _origRenderPromoDir();
+          var listEl = document.getElementById("promoCustDirList");
+          if (listEl) listEl.innerHTML = listEl.innerHTML.replace(/❌ Rejected(?=<\/span>[\s\S]{0,220}Registered Account)/g, "👤 Registered");
+          var cntEl = document.getElementById("promoCustCountBadge");
+          if (cntEl) cntEl.textContent = cntEl.textContent.replace("(Delivered & Rejected)", "(Registered + Orders • Unique)");
+        };
+      }
+
+      /* ===== 11. AI PHARMACIST SYNC (LOGIN GATE ON ORDERING + NEW FEATURES) ===== */
+      function appendAiBotNote(msgText, extraHtml) {
+        var body = document.getElementById("aiChatBody");
+        if (!body) return;
+        var div = document.createElement("div");
+        div.className = "ai-msg bot";
+        div.innerHTML = '<div style="margin-bottom:6px; white-space:pre-line;">' + escHtml(msgText) + '</div>' + (extraHtml || "");
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+      }
+
+      function aiLoginGateHtml(ph) {
+        var arg = ph ? ("{phone:'" + escHtml(ph) + "'}") : "{}";
+        return '<div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:8px;"><button type="button" class="btn-primary" style="flex:1; min-width:125px; padding:8px 10px; font-size:12px;" onclick="toggleAiChat(false); openCustomerAuthModal(\'login\', ' + arg + ', function(){ toggleAiChat(true); })">🔐 Login to Order</button><button type="button" class="btn-blue" style="flex:1; min-width:125px; padding:8px 10px; font-size:12px;" onclick="toggleAiChat(false); openCustomerAuthModal(\'register\', ' + arg + ', function(){ toggleAiChat(true); })">👤 Register Account</button></div>';
+      }
+
+      var _origSendAiMsg = window.sendAiChatMessage;
+      if (typeof _origSendAiMsg === "function") {
+        window.sendAiChatMessage = async function() {
+          var inp = document.getElementById("aiChatInput");
+          var raw = String(inp ? inp.value : "").trim();
+          if (raw) {
+            if (/(forgot\s*password|reset\s*password|पासवर्ड\s*(भूल|रीसेट|रिसेट|बदल))/i.test(raw)) {
+              if (inp) inp.value = "";
+              appendAiBotNote("🔑 Password Reset:\n1) नीचे 'Forgot Password' में अपना रजिस्टर्ड नंबर डालकर रिक्वेस्ट भेजें।\n2) WhatsApp/SMS पर Reset Code मिलते ही Step 2 में नया पासवर्ड (2 बार) डालकर रिसेट करें।", '<div style="margin-top:8px;"><button type="button" class="btn-amber" style="padding:7px 12px; font-size:12px;" onclick="toggleAiChat(false); openCustomerAuthModal(\'forgot\')">🔑 Open Forgot Password</button></div>');
+              return;
+            }
+            if (/(my\s*order|saved\s*address|address\s*book|मेरा\s*ऑर्डर|मेरा\s*पता|सेव\s*पता)/i.test(raw) && !/\b(?:1316\d{2,}|RX-\d+|RNS-\d+)\b/i.test(raw)) {
+              if (inp) inp.value = "";
+              if (activeCustomer) appendAiBotNote("👤 आप लॉग-इन हैं (" + activeCustomer.name + ")। नीचे से अपने ऑर्डर या सेव पते खोलें:", '<div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:8px;"><button type="button" class="btn-primary" style="padding:7px 12px; font-size:12px;" onclick="toggleAiChat(false); openMyOrdersModal()">📦 My Orders</button><button type="button" class="btn-blue" style="padding:7px 12px; font-size:12px;" onclick="toggleAiChat(false); openAddressBookModal(false)">📍 My Addresses</button></div>');
+              else appendAiBotNote("🔐 अपने सभी ऑर्डर और सेव पते देखने के लिए Login या Register करें:", aiLoginGateHtml(""));
+              return;
+            }
+            if (/(install\s*app|download\s*app|मोबाइल\s*ऐप|ऐप\s*इंस्टॉल)/i.test(raw)) {
+              if (inp) inp.value = "";
+              appendAiBotNote("📲 RNS PHARMACY को मोबाइल ऐप की तरह इंस्टॉल करने के लिए नीचे टैप करें:", '<div style="margin-top:8px;"><button type="button" class="btn-primary" style="padding:7px 13px; font-size:12px;" onclick="triggerPwaInstall()">📲 Install App</button></div>');
+              return;
+            }
+            if (!activeCustomer && /(order\s*(karna|book|place|chahiye|de\s*do)|want\s*to\s*(order|buy)|book\s*medicine|buy\s*medicine|ऑर्डर\s*(करना|बुक|लगा))/i.test(raw)) {
+              var phM = raw.match(/\b([6-9]\d{9})\b/);
+              if (inp) inp.value = "";
+              appendAiBotNote("🔐 ऑर्डर बुक करने के लिए पहले Customer Account में Login या Register करना ज़रूरी है।\n(डॉक्टर की पर्ची आप बिना लॉगिन भी '↑ Upload Prescription' से भेज सकते हैं।)", aiLoginGateHtml(phM ? phM[1] : ""));
+              return;
+            }
+          }
+          return await _origSendAiMsg.apply(this, arguments);
+        };
+      }
+
+      var _origConfirmHybrid = window.confirmHybridAiOrder;
+      if (typeof _origConfirmHybrid === "function") {
+        window.confirmHybridAiOrder = async function(cid, mode) {
+          if (!activeCustomer) {
+            openCustomerAuthModal("login", {}, function() { showRnsToast("✅ Login सफल! अब दोबारा Confirm दबाएं।"); });
+            return;
+          }
+          return await _origConfirmHybrid(cid, mode);
+        };
+      }
+
+      /* ===== 12. SAFE INITIALIZATION (NEVER AFFECTS ?pay= DIRECT PAYMENT PAGE) ===== */
+      function initV9Upgrade() {
+        if (document.body.classList.contains("pay-mode")) return;
+        setupHeaderAndPWA();
+        injectStorefrontV9Sections();
+        injectOwnerV9Tabs();
+        syncCustomerToForms();
+        if (typeof window.renderCatalog === "function") window.renderCatalog();
+        if (typeof window.renderPromoCustomerDirectory === "function") window.renderPromoCustomerDirectory();
+        renderOwnerResetRequestsTab();
+        renderOwnerBrandManager();
+
+        if (typeof window.awGetRow === "function") {
+          window.awGetRow("cfg_brand_assets").then(function(row) {
+            if (row && row.data) {
+              var obj = safeJsonParse(row.data, null);
+              if (obj) {
+                rnsBrandAssets = { logoFileId: String(obj.logoFileId || ""), banners: Array.isArray(obj.banners) ? obj.banners : [] };
+                saveV9Local();
+                applyStoreLogoToHeader();
+                renderWidescreenBannerSlider();
+                renderOwnerBrandManager();
+              }
+            }
+          }).catch(function() {});
+        }
+      }
+
+      if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", function() { setTimeout(initV9Upgrade, 60); });
+      } else {
+        setTimeout(initV9Upgrade, 60);
+      }
+    })();
+  </script>
+<!-- ===== RNS PHARMACY V9 COMPLETE UPGRADE ADD-ON END ===== -->
 </body>
 </html>
 <!-- ===== PART 6 END ===== -->
