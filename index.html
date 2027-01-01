@@ -14101,6 +14101,522 @@
     })();
   </script>
 <!-- ===== RNS PHARMACY V9 COMPLETE UPGRADE ADD-ON END ===== -->
+    <!-- ===== RNS PHARMACY V10 UI & LAYOUT PATCH (PASTE JUST ABOVE </body> AFTER V9) ===== -->
+  <style id="rnsUpgradeV10Styles">
+    /* POINT 3: TOP HEADER AREA SLIGHTLY TALLER (TEXT SIZE UNCHANGED) */
+    .top-header {
+      padding-top: 22px !important;
+      padding-bottom: 22px !important;
+      min-height: 118px;
+    }
+    @media (max-width: 768px) {
+      .top-header {
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
+        min-height: 98px;
+      }
+    }
+
+    /* POINT 4: HIDE BIG FRONT CATEGORY BOXES + 1-ROW SEARCH + CATEGORY POPUP + MANUAL ADD */
+    #rnsCatCardsWrap { display: none !important; }
+    .search-wrap {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      gap: 8px !important;
+      margin-bottom: 12px !important;
+    }
+    .search-wrap .search-input {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      padding: 10px 13px !important;
+      font-size: 13.5px !important;
+    }
+    .btn-cat-popup {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.24);
+    }
+    .btn-cat-popup:hover { filter: brightness(1.07); }
+    .search-wrap .btn-direct-custom {
+      padding: 10px 14px !important;
+      font-size: 12.5px !important;
+      flex-shrink: 0 !important;
+    }
+    @media (max-width: 640px) {
+      .search-wrap { gap: 5px !important; }
+      .search-wrap .search-input { padding: 8px 9px !important; font-size: 11.5px !important; }
+      .btn-cat-popup { padding: 8px 9px !important; font-size: 11px !important; gap: 4px; }
+      .search-wrap .btn-direct-custom { padding: 8px 9px !important; font-size: 10.5px !important; }
+    }
+
+    /* Category Popup Grid */
+    .rns-cat-popup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      max-height: 62vh;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .rns-cat-popup-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .rns-cat-popup-btn:hover { border-color: #0f766e; background: var(--primary-bg); }
+    .rns-cat-popup-ico {
+      width: 36px; height: 36px; border-radius: 9px;
+      background: var(--card); border: 1px solid #a7f3d0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+
+    /* POINT 5: BANNER TOP -> CENTERED LAUNCH CARD (1-FINGER GAP TOP & BOTTOM) -> FEEDBACK */
+    .rns-auth-launch-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 24px auto !important;
+      padding: 0 8px;
+    }
+    .rns-auth-launch-btn {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(135deg, #0f766e 0%, #10b981 100%);
+      color: #ffffff;
+      border: 2px solid #a7f3d0;
+      border-radius: 18px;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      box-shadow: 0 8px 22px rgba(15, 118, 110, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .rns-auth-launch-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15, 118, 110, 0.34); }
+    .rns-auth-launch-ico {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2); border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 27px; flex-shrink: 0;
+    }
+    .rns-auth-launch-title { font-size: 16px; font-weight: 900; line-height: 1.25; color: #ffffff; }
+    .rns-auth-launch-sub { font-size: 12px; color: #ecfdf5; font-weight: 600; margin-top: 3px; }
+
+    /* Auth View: Hides Banner, Launch Card & Feedback; Shows RNS Finance-Style Centered Box */
+    body:not(.rns-auth-view) #rnsCustAuthCard { display: none !important; }
+    body.cust-logged-in #rnsAuthLaunchWrap,
+    body.rns-auth-view #rnsAuthLaunchWrap,
+    body.rns-auth-view #rnsBannerSliderWrap,
+    body.rns-auth-view .reviews-section { display: none !important; }
+
+    #rnsCustAuthCard {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 10px auto 22px !important;
+    }
+    .rns-fin-topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px;
+    }
+    .rns-fin-back-pill {
+      background: #0f172a; color: #ffffff; border: none; padding: 8px 16px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .rns-fin-auth-box {
+      max-width: 520px; margin: 0 auto; background: var(--card);
+      border: 1.5px solid #a7f3d0; border-radius: 20px; padding: 20px 22px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+    }
+    .rns-fin-box-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px;
+    }
+    .rns-fin-home-btn {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .rns-fin-seg-tabs {
+      display: flex; align-items: center; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 16px;
+    }
+    .rns-fin-seg-tab {
+      flex: 1; border: none; background: transparent; color: var(--text);
+      padding: 9px 8px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .rns-fin-seg-tab.active {
+      background: #047857; color: #ffffff; box-shadow: 0 3px 10px rgba(4, 120, 87, 0.25);
+    }
+    .rns-fin-field { margin-bottom: 12px; }
+    .rns-fin-field label { display: block; font-size: 12.5px; font-weight: 800; color: var(--text); margin-bottom: 5px; }
+    .rns-fin-field .input-field { padding: 11px 13px; border-radius: 10px; font-size: 13.5px; }
+    .rns-fin-submit-btn {
+      width: 100%; background: linear-gradient(135deg, #047857, #0f766e); color: #ffffff;
+      border: none; padding: 13px 16px; border-radius: 12px; font-size: 14px; font-weight: 800;
+      cursor: pointer; margin-top: 4px; box-shadow: 0 6px 16px rgba(4, 120, 87, 0.26);
+    }
+    .rns-fin-submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .rns-fin-links-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+    }
+    .rns-fin-link-btn {
+      background: none; border: none; padding: 2px 0; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; text-decoration: underline;
+    }
+    .rns-fin-link-btn.forgot { color: #b91c1c; }
+    .rns-fin-link-btn.switch { color: #047857; }
+
+    /* POINT 6: APP FRONT VIEW FIT SCREEN (DESKTOP MODE / STANDALONE PWA) */
+    @media (min-width: 900px) {
+      body:not(.owner-mode):not(.track-mode):not(.pay-mode) .container { margin: 10px auto !important; }
+      .hero-card { padding: 14px 18px !important; margin-bottom: 10px !important; }
+      .hero-live-pill { margin-bottom: 6px !important; }
+      .hero-title { font-size: 22px !important; margin-bottom: 4px !important; }
+      .hero-sub { margin-bottom: 10px !important; font-size: 12.5px !important; }
+      .hero-feature-box { padding: 8px 11px !important; }
+      .rx-banner { padding: 10px 16px !important; margin-bottom: 10px !important; }
+      .rns-banner-outer { padding: 9px !important; margin: 0 4px 12px !important; }
+      .rns-auth-launch-wrap { margin: 20px auto !important; }
+      .reviews-section { padding: 13px 16px !important; margin-bottom: 12px !important; }
+      .reviews-grid { margin: 8px 0 !important; }
+      .review-card { padding: 10px !important; }
+      .footer { margin-top: 14px !important; padding: 16px 16px 12px !important; }
+    }
+  </style>
+
+  <!-- POINT 4: CATEGORY POPUP MODAL -->
+  <div class="modal-overlay" id="rnsCategoryPopupModal" style="z-index:2415;">
+    <div class="modal-box modal-md">
+      <div class="modal-header">
+        <h3>📂 Select Medicine Category</h3>
+        <button type="button" class="close-btn" onclick="closeModal('rnsCategoryPopupModal')">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:11px;">
+        किसी भी कैटेगरी पर टैप करें—उस कैटेगरी की सभी उपलब्ध दवाइयाँ तुरंत खुल जाएंगी:
+      </p>
+      <div id="rnsCatPopupGrid" class="rns-cat-popup-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      /* 1. SINGLE-ROW SEARCH + CATEGORY POPUP + MANUAL ADD (POINT 4) */
+      function setupSingleRowSearchWithCategory() {
+        var wrap = document.querySelector(".search-wrap");
+        var searchInp = document.getElementById("searchMed");
+        var addBtn = wrap ? wrap.querySelector(".btn-direct-custom") : null;
+        if (!wrap || !searchInp || document.getElementById("rnsCatPopupTriggerBtn")) return;
+
+        var catBtn = document.createElement("button");
+        catBtn.type = "button";
+        catBtn.id = "rnsCatPopupTriggerBtn";
+        catBtn.className = "btn-cat-popup";
+        catBtn.innerHTML = "📂 Category";
+        catBtn.onclick = openCategoryPopupModal;
+
+        if (addBtn) wrap.insertBefore(catBtn, addBtn);
+        else wrap.appendChild(catBtn);
+
+        searchInp.addEventListener("input", function() {
+          if (searchInp.value.trim()) document.body.classList.remove("rns-auth-view");
+        });
+      }
+
+      window.openCategoryPopupModal = function() {
+        var grid = document.getElementById("rnsCatPopupGrid");
+        if (!grid) return;
+
+        var cats = typeof getAllDynamicCategories === "function"
+          ? getAllDynamicCategories().filter(function(c) { return c.key !== "ALL"; })
+          : [];
+        var validStock = (window.stockList || []).filter(function(m) {
+          return typeof getExpiryStatus === "function" ? getExpiryStatus(m.exp).state !== "EXPIRED" : true;
+        });
+
+        var countByCat = {};
+        validStock.forEach(function(m) {
+          var ck = normalizeCategoryKey(m.category, m.name, m.generic, m.pack, true);
+          countByCat[ck] = (countByCat[ck] || 0) + 1;
+        });
+
+        var html = cats.map(function(c) {
+          var parts = String(c.label || "").split(" ");
+          var icon = parts[0] || "💊";
+          var title = parts.slice(1).join(" ") || c.key;
+          return (
+            '<button type="button" class="rns-cat-popup-btn" onclick="rnsPickCategoryFromPopup(decodeURIComponent(\'' + encodeURIComponent(c.key) + '\'))">' +
+              '<span class="rns-cat-popup-ico">' + escHtml(icon) + '</span>' +
+              '<div><strong style="display:block; font-size:13px;">' + escHtml(title) + '</strong><span style="font-size:11px; color:var(--muted);">' + (countByCat[c.key] || 0) + ' items →</span></div>' +
+            '</button>'
+          );
+        }).join("");
+
+        html +=
+          '<button type="button" class="rns-cat-popup-btn" style="border-color:#0f766e; background:var(--primary-bg);" onclick="rnsPickCategoryFromPopup(\'ALL\')">' +
+            '<span class="rns-cat-popup-ico">🏥</span>' +
+            '<div><strong style="display:block; font-size:13px; color:#0f766e;">All Medicines</strong><span style="font-size:11px; color:var(--muted);">' + validStock.length + ' items →</span></div>' +
+          '</button>';
+
+        grid.innerHTML = html;
+        openModal("rnsCategoryPopupModal");
+      };
+
+      window.rnsPickCategoryFromPopup = function(catKey) {
+        closeModal("rnsCategoryPopupModal");
+        document.body.classList.remove("rns-auth-view");
+        if (typeof window.rnsOpenCategoryBrowse === "function") window.rnsOpenCategoryBrowse(catKey);
+      };
+
+      /* 2. RNS FINANCE-STYLE AUTH CARD (LOGIN | REGISTER | RESET PASS + QUICK LINKS) */
+      function buildFinanceStyleAuthInner(prefix, mode, prefill, isInlineView) {
+        prefill = prefill || {};
+        var prePhone = escHtml(prefill.phone || "");
+        var preName  = escHtml(prefill.name || "");
+
+        var topBar = isInlineView
+          ? '<div class="rns-fin-topbar">' +
+              '<button type="button" class="rns-fin-back-pill" onclick="rnsCloseAuthView()">← Back to Home</button>' +
+              '<span style="font-size:12px; font-weight:700; color:var(--muted);">Customer Portal</span>' +
+            '</div>'
+          : '';
+
+        var cardHeader =
+          '<div class="rns-fin-box-head">' +
+            '<div>' +
+              '<div style="font-size:16.5px; font-weight:900; color:var(--text);">🔐 RNS PHARMACY — Customer Account</div>' +
+              '<div style="font-size:11.5px; color:var(--muted); margin-top:2px;">100% Secure In-House Portal &bull; Cloud Synced</div>' +
+            '</div>' +
+            (isInlineView ? '<button type="button" class="rns-fin-home-btn" onclick="rnsCloseAuthView()">🏠 Home</button>' : '') +
+          '</div>' +
+          '<div class="rns-fin-seg-tabs">' +
+            '<button type="button" class="rns-fin-seg-tab' + (mode === "login" ? " active" : "") + '" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'login\')">🔐 Login</button>' +
+            '<button type="button" class="rns-fin-seg-tab' + (mode === "register" ? " active" : "") + '" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'register\')">✨ Register</button>' +
+            '<button type="button" class="rns-fin-seg-tab' + (mode === "forgot" ? " active" : "") + '" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'forgot\')">🔑 Reset Pass</button>' +
+          '</div>' +
+          '<div id="' + prefix + '_err" class="rns-auth-err"></div>' +
+          '<div id="' + prefix + '_ok" class="rns-auth-ok"></div>';
+
+        var formHtml = "";
+        if (mode === "login") {
+          formHtml =
+            '<form onsubmit="rnsHandleCustLogin(event, \'' + prefix + '\')">' +
+              '<div class="rns-fin-field">' +
+                '<label>Registered Mobile Number or Email ID *</label>' +
+                '<input type="text" id="' + prefix + '_loginId" class="input-field" value="' + prePhone + '" placeholder="Enter 10-Digit Mobile or Email ID" required />' +
+              '</div>' +
+              '<div class="rns-fin-field">' +
+                '<label>Password *</label>' +
+                '<input type="password" id="' + prefix + '_loginPass" class="input-field" placeholder="Enter your password" required />' +
+              '</div>' +
+              '<button type="submit" id="' + prefix + '_loginBtn" class="rns-fin-submit-btn">🔐 Login to Customer Account</button>' +
+              '<div class="rns-fin-links-row">' +
+                '<button type="button" class="rns-fin-link-btn forgot" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'forgot\')">🔑 Forgot / Reset Password?</button>' +
+                '<button type="button" class="rns-fin-link-btn switch" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'register\')">New User? Register Here →</button>' +
+              '</div>' +
+            '</form>';
+        } else if (mode === "register") {
+          formHtml =
+            '<form onsubmit="rnsHandleCustRegister(event, \'' + prefix + '\')">' +
+              '<div class="rns-fin-field">' +
+                '<label>Full Name (पूरा नाम) *</label>' +
+                '<input type="text" id="' + prefix + '_regName" class="input-field" value="' + preName + '" placeholder="Enter your full name" required />' +
+              '</div>' +
+              '<div class="rns-fin-field">' +
+                '<label>10-Digit Indian Mobile Number *</label>' +
+                '<input type="tel" id="' + prefix + '_regPhone" class="input-field" value="' + prePhone + '" placeholder="Enter 10-Digit Mobile Number" required />' +
+              '</div>' +
+              '<div class="rns-fin-field">' +
+                '<label>Email ID *</label>' +
+                '<input type="email" id="' + prefix + '_regEmail" class="input-field" placeholder="Enter Email ID" required />' +
+              '</div>' +
+              '<div class="rns-fin-field">' +
+                '<label>Create Password (min 4 characters) *</label>' +
+                '<input type="password" id="' + prefix + '_regPass1" class="input-field" placeholder="Create your password" required />' +
+              '</div>' +
+              '<div class="rns-fin-field">' +
+                '<label>Confirm Password (दोबारा डालें) *</label>' +
+                '<input type="password" id="' + prefix + '_regPass2" class="input-field" placeholder="Re-enter your password" required />' +
+              '</div>' +
+              '<button type="submit" id="' + prefix + '_regBtn" class="rns-fin-submit-btn">✅ Create Customer Account</button>' +
+              '<div class="rns-fin-links-row">' +
+                '<button type="button" class="rns-fin-link-btn forgot" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'forgot\')">🔑 Forgot / Reset Password?</button>' +
+                '<button type="button" class="rns-fin-link-btn switch" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'login\')">Already Registered? Login →</button>' +
+              '</div>' +
+            '</form>';
+        } else {
+          formHtml =
+            '<form onsubmit="rnsHandleForgotRequest(event, \'' + prefix + '\')" style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:13px;">' +
+              '<div style="font-size:12.5px; font-weight:800; color:#0f766e; margin-bottom:8px;">Step 1: Request Password Reset Code</div>' +
+              '<div class="rns-fin-field" style="margin-bottom:8px;">' +
+                '<label>Registered Mobile Number or Email ID *</label>' +
+                '<input type="text" id="' + prefix + '_fgId" class="input-field" style="background:var(--card);" value="' + prePhone + '" placeholder="Enter Registered Mobile or Email" required />' +
+              '</div>' +
+              '<button type="submit" id="' + prefix + '_fgBtn" class="btn-amber" style="width:100%; padding:10px; font-size:13px;">📤 Send Reset Request to RNS Pharmacy</button>' +
+            '</form>' +
+            '<form onsubmit="rnsHandleCompleteReset(event, \'' + prefix + '\')" style="background:var(--primary-bg); border:1.5px dashed #0f766e; border-radius:12px; padding:12px;">' +
+              '<div style="font-size:12.5px; font-weight:800; color:#047857; margin-bottom:8px;">Step 2: Enter Received Reset Code &amp; New Password (2 Times)</div>' +
+              '<div class="rns-fin-field" style="margin-bottom:8px;">' +
+                '<label>Registered 10-Digit Mobile No. *</label>' +
+                '<input type="tel" id="' + prefix + '_rstPhone" class="input-field" style="background:var(--card);" value="' + prePhone + '" placeholder="Enter 10-Digit Mobile Number" required />' +
+              '</div>' +
+              '<div class="rns-fin-field" style="margin-bottom:8px;">' +
+                '<label>Reset Code (Sent on WhatsApp / SMS) *</label>' +
+                '<input type="text" id="' + prefix + '_rstCode" class="input-field" style="background:var(--card); font-weight:800;" placeholder="Enter Reset Code" required />' +
+              '</div>' +
+              '<div class="rns-fin-field" style="margin-bottom:8px;">' +
+                '<label>New Password *</label>' +
+                '<input type="password" id="' + prefix + '_rstPass1" class="input-field" style="background:var(--card);" placeholder="Enter New Password" required />' +
+              '</div>' +
+              '<div class="rns-fin-field" style="margin-bottom:10px;">' +
+                '<label>Confirm New Password (दोबारा डालें) *</label>' +
+                '<input type="password" id="' + prefix + '_rstPass2" class="input-field" style="background:var(--card);" placeholder="Re-enter New Password" required />' +
+              '</div>' +
+              '<button type="submit" id="' + prefix + '_rstBtn" class="rns-fin-submit-btn">🔑 Verify Code &amp; Update Password</button>' +
+            '</form>' +
+            '<div class="rns-fin-links-row">' +
+              '<button type="button" class="rns-fin-link-btn switch" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'login\')">← Back to Login</button>' +
+              '<button type="button" class="rns-fin-link-btn switch" onclick="rnsSwitchAuthMode(\'' + prefix + '\', \'register\')">New User? Register Here →</button>' +
+            '</div>';
+        }
+
+        return topBar + '<div class="rns-fin-auth-box">' + cardHeader + formHtml + '</div>';
+      }
+
+      /* 3. ORDER: BANNER TOP -> CENTERED LAUNCH CARD -> FEEDBACK (POINT 5) */
+      function arrangeBannerAndAuthLaunch() {
+        var main = document.querySelector("main.store-only");
+        var revSec = main ? main.querySelector(".reviews-section") : null;
+        var bannerWrap = document.getElementById("rnsBannerSliderWrap");
+        var authCard = document.getElementById("rnsCustAuthCard");
+        if (!main || !revSec || !bannerWrap || !authCard) return false;
+
+        revSec.parentNode.insertBefore(bannerWrap, revSec);
+
+        var launchWrap = document.getElementById("rnsAuthLaunchWrap");
+        if (!launchWrap) {
+          launchWrap = document.createElement("div");
+          launchWrap.id = "rnsAuthLaunchWrap";
+          launchWrap.className = "rns-auth-launch-wrap";
+          launchWrap.innerHTML =
+            '<button type="button" class="rns-auth-launch-btn" onclick="rnsOpenAuthView(\'login\')">' +
+              '<div style="display:flex; align-items:center; gap:13px;">' +
+                '<span class="rns-auth-launch-ico">👤</span>' +
+                '<div>' +
+                  '<div class="rns-auth-launch-title">Customer Login / Registration &amp; Password Reset</div>' +
+                  '<div class="rns-auth-launch-sub">Login, नया अकाउंट बनाएं या पासवर्ड रिसेट करें — सभी ऑर्डर व पते सुरक्षित रखें</div>' +
+                '</div>' +
+              '</div>' +
+              '<span style="font-size:22px; font-weight:900; flex-shrink:0;">›</span>' +
+            '</button>';
+        }
+        revSec.parentNode.insertBefore(launchWrap, revSec);
+        revSec.parentNode.insertBefore(authCard, revSec);
+        return true;
+      }
+
+      window.rnsOpenAuthView = function(mode, prefill) {
+        var authCard = document.getElementById("rnsCustAuthCard");
+        if (!authCard) return;
+        document.body.classList.add("rns-auth-view");
+        authCard.innerHTML = buildFinanceStyleAuthInner("inlineAuth", mode || "login", prefill, true);
+        authCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      window.rnsCloseAuthView = function() {
+        document.body.classList.remove("rns-auth-view");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.rnsSwitchAuthMode = function(prefix, mode, prefill) {
+        if (prefix === "inlineAuth") {
+          var box = document.getElementById("rnsCustAuthCard");
+          if (box) box.innerHTML = buildFinanceStyleAuthInner("inlineAuth", mode, prefill, true);
+        } else {
+          var titleMap = { login: "🔐 Customer Login", register: "✨ Customer Registration", forgot: "🔑 Reset Password" };
+          var tEl = document.getElementById("rnsCustModalTitle");
+          var bEl = document.getElementById("rnsCustModalBody");
+          if (tEl) tEl.textContent = titleMap[mode] || "🔐 Customer Account";
+          if (bEl) bEl.innerHTML = buildFinanceStyleAuthInner("modalAuth", mode, prefill, false);
+        }
+      };
+
+      var _origOpenCustModalV9 = window.openCustomerAuthModal;
+      if (typeof _origOpenCustModalV9 === "function") {
+        window.openCustomerAuthModal = function(mode, prefill, onSuccess) {
+          _origOpenCustModalV9(mode, prefill, onSuccess);
+          var bEl = document.getElementById("rnsCustModalBody");
+          if (bEl) bEl.innerHTML = buildFinanceStyleAuthInner("modalAuth", mode || "login", prefill, false);
+        };
+      }
+
+      var _origLoginV9 = window.rnsHandleCustLogin;
+      if (typeof _origLoginV9 === "function") {
+        window.rnsHandleCustLogin = async function(e, prefix) {
+          await _origLoginV9(e, prefix);
+          if (document.body.classList.contains("cust-logged-in")) document.body.classList.remove("rns-auth-view");
+        };
+      }
+      var _origRegV9 = window.rnsHandleCustRegister;
+      if (typeof _origRegV9 === "function") {
+        window.rnsHandleCustRegister = async function(e, prefix) {
+          await _origRegV9(e, prefix);
+          if (document.body.classList.contains("cust-logged-in")) document.body.classList.remove("rns-auth-view");
+        };
+      }
+      var _origCustStoreMode = window.openCustomerStoreMode;
+      if (typeof _origCustStoreMode === "function") {
+        window.openCustomerStoreMode = function() {
+          document.body.classList.remove("rns-auth-view");
+          return _origCustStoreMode.apply(this, arguments);
+        };
+      }
+
+      /* 4. SAFE INIT (WAITS FOR V9 DOM AUTOMATICALLY, NEVER TOUCHES ?pay= MODE) */
+      var v10Tries = 0;
+      function bootV10() {
+        if (document.body.classList.contains("pay-mode")) return;
+        setupSingleRowSearchWithCategory();
+        var ok = arrangeBannerAndAuthLaunch();
+        if (!ok && v10Tries < 20) {
+          v10Tries += 1;
+          setTimeout(bootV10, 90);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV10, 120); });
+      } else {
+        setTimeout(bootV10, 120);
+      }
+    })();
+  </script>
+<!-- ===== RNS PHARMACY V10 UI & LAYOUT PATCH END ===== -->
 </body>
 </html>
 <!-- ===== PART 6 END ===== -->
