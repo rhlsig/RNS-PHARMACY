@@ -1,19 +1,19 @@
 {
-  "name": "RNS PHARMACY - 24x7 Online Medicine & Helpline",
-  "short_name": "RNS Pharmacy",
-  "description": "100% Batch-Verified Standard & Generic Medicines — Sikta, Kushinagar (274303)",
-  "start_url": "./",
+  "name": "RNS PHARMACY - 24×7 Helpline & Order Booking",
+  "short_name": "RNS PHARMACY",
+  "description": "100% Batch-Verified Standard & Monopolic Generic Medicine — Sikta, Kushinagar",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#0f514c",
-  "theme_color": "#0f766e",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#065f46",
   "icons": [
     {
       "src": "./logo.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./logo.png",
