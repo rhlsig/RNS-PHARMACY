@@ -14705,6 +14705,1583 @@
     }
   </style>
 <!-- ===== RNS PHARMACY V10.1 PATCH END ===== -->
+    <!-- ===== RNS PHARMACY V11 — PART 1 START (PASTE ABOVE </body> AFTER V10.1) ===== -->
+  <style id="rnsUpgradeV11Styles">
+    /* 1. HIDE OLD V9 THIN BAR + FEEDBACK/HERO WHEN LOGGED IN */
+    .rns-v9-strip-hidden { display: none !important; }
+    body.cust-logged-in .hero-card,
+    body.cust-logged-in .reviews-section,
+    body.cust-logged-in #rnsAuthLaunchWrap,
+    body.cust-logged-in #rnsCustAuthCard { display: none !important; }
+
+    /* 2. POINT 7: FRESH PAGE FOR SEARCH, CATEGORY & MANUAL ADD (ONLY FOOTER BELOW) */
+    body.rns-fresh-browse .hero-card,
+    body.rns-fresh-browse .rx-banner,
+    body.rns-fresh-browse #rnsBannerSliderWrap,
+    body.rns-fresh-browse #rnsAuthLaunchWrap,
+    body.rns-fresh-browse #rnsCustAuthCard,
+    body.rns-fresh-browse .reviews-section,
+    body.rns-fresh-browse #rnsV11DashWrap,
+    body.rns-fresh-browse #rnsV11OrderDivider,
+    body.rns-fresh-browse #rnsV11ManualPage { display: none !important; }
+
+    body.rns-fresh-manual .hero-card,
+    body.rns-fresh-manual .rx-banner,
+    body.rns-fresh-manual .search-wrap,
+    body.rns-fresh-manual #storeCategoryChips,
+    body.rns-fresh-manual #productGrid,
+    body.rns-fresh-manual #rnsBrowseHeader,
+    body.rns-fresh-manual #rnsV11FreshTopBar,
+    body.rns-fresh-manual #rnsBannerSliderWrap,
+    body.rns-fresh-manual #rnsAuthLaunchWrap,
+    body.rns-fresh-manual #rnsCustAuthCard,
+    body.rns-fresh-manual .reviews-section,
+    body.rns-fresh-manual #rnsV11DashWrap,
+    body.rns-fresh-manual #rnsV11OrderDivider { display: none !important; }
+
+    body:not(.rns-fresh-browse) #productGrid,
+    body:not(.rns-fresh-browse) #storeCategoryChips,
+    body:not(.rns-fresh-browse) #rnsV11FreshTopBar { display: none !important; }
+
+    body.rns-fresh-browse #productGrid {
+      display: grid !important;
+      margin-bottom: 24px !important;
+    }
+
+    .rns-v11-fresh-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 13px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .rns-v11-back-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rns-v11-back-btn:hover { filter: brightness(1.12); }
+
+    #rnsV11ManualPage { display: none; width: 100%; margin: 6px 0 24px; }
+    body.rns-fresh-manual #rnsV11ManualPage { display: block !important; }
+    .rns-v11-manual-card {
+      max-width: 560px;
+      margin: 14px auto 0;
+      background: var(--card);
+      border: 1.5px solid #10b981;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    /* 3. POINT 9: SMART ORDER VIEW & ZERO EMPTY SPACE */
+    body.cust-logged-in.rns-order-open #rnsBannerSliderWrap,
+    body.cust-logged-in.rns-addr-open #rnsBannerSliderWrap { display: none !important; }
+
+    .rns-v11-order-divider {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0 14px;
+      color: #0f766e;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .rns-v11-order-divider::before,
+    .rns-v11-order-divider::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #10b981, transparent);
+    }
+    body.cust-logged-in:not(.rns-fresh-browse):not(.rns-fresh-manual) .rns-v11-order-divider.show-div {
+      display: flex !important;
+    }
+
+    /* 4. POINTS 1-5: FULL-PAGE CUSTOMER DASHBOARD (RNS FINANCE STYLE) */
+    #rnsV11DashWrap { display: none; width: 100%; margin-bottom: 10px; }
+    body.cust-logged-in:not(.owner-mode):not(.track-mode):not(.pay-mode) #rnsV11DashWrap {
+      display: block !important;
+    }
+
+    .rns-dash-welcome {
+      background: linear-gradient(135deg, #0b132b 0%, #0f2937 55%, #0f514c 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(11, 19, 43, 0.22);
+    }
+    .rns-dash-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .rns-dash-greet { font-size: 20px; font-weight: 900; color: #ffffff; line-height: 1.25; }
+    .rns-dash-meta { font-size: 12px; color: #cbd5e1; margin-top: 4px; font-weight: 600; }
+    .rns-dash-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .rns-dash-nav-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rns-dash-nav-btn.active { background: #10b981; border-color: #34d399; color: #022c22; }
+    .rns-dash-nav-btn.logout { background: #e11d48; border-color: #fb7185; color: #ffffff; }
+
+    .rns-dash-orders-strip {
+      background: var(--card);
+      border: 1.5px solid #10b981;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .rns-dash-strip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .rns-order-pills-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+    .rns-order-pill-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: left;
+      cursor: pointer;
+      min-width: 195px;
+      transition: all 0.16s ease;
+    }
+    .rns-order-pill-btn:hover { border-color: #0f766e; }
+    .rns-order-pill-btn.active {
+      background: linear-gradient(135deg, #047857, #0f766e);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.25);
+    }
+    .rns-order-pill-btn.active .rns-pill-sub { color: #d1fae5; }
+    .rns-pill-top { font-size: 13px; font-weight: 900; display: block; }
+    .rns-pill-sub { font-size: 11px; color: var(--muted); font-weight: 700; display: block; margin-top: 2px; }
+
+    .rns-atoz-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+    }
+    .rns-atoz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .rns-atoz-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .rns-atoz-2col { grid-template-columns: 1fr; } }
+    .rns-atoz-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 15px;
+    }
+    .rns-atoz-box h4 {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0284c7;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .rns-kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; font-size: 12.5px; }
+    .rns-kv-item span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .rns-kv-item strong { color: var(--text); font-weight: 800; word-break: break-word; }
+
+    .rns-meds-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+    .rns-med-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 12.5px;
+    }
+    .rns-med-row:last-child { border-bottom: none; }
+
+    .rns-addr-panel {
+      background: var(--card);
+      border: 1.5px solid #0284c7;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.08);
+    }
+    .rns-addr-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .rns-addr-card.is-def { border-color: #10b981; background: var(--primary-bg); }
+
+    /* 5. POINT 8: OWNER PORTAL LOGO & BANNERS (RNS FINANCE FORMAT) */
+    .rns-own-brand-card {
+      background: var(--card);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .rns-own-logo-preview-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      background: var(--bg);
+      margin: 12px 0;
+    }
+    .rns-own-banner-form {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr auto;
+      gap: 10px;
+      align-items: end;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .rns-own-banner-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 760px) {
+      .rns-own-banner-form { grid-template-columns: 1fr; }
+      .rns-own-banner-grid { grid-template-columns: 1fr; }
+    }
+    .rns-own-banner-item {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      position: relative;
+    }
+    .rns-own-slide-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      z-index: 2;
+    }
+    .rns-own-banner-img {
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: block;
+    }
+    .rns-own-banner-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+    .rns-move-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      width: 32px;
+      height: 30px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rns-move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .rns-del-banner-btn {
+      background: #e11d48;
+      color: #ffffff;
+      border: none;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+
+  <script>
+    /* ===== V11 SHARED STATE & POINT 7 FRESH PAGE ENGINE (PART 1) ===== */
+    window.RNS_V11 = {
+      activeTab: "orders",
+      selectedOrderId: "",
+      v9LogoutHandler: null,
+      brandingDocId: null,
+      brandingDocType: "site_branding",
+      brandingData: { logoRef: "", banners: [] },
+      custAddresses: [],
+      addrCachePhone: "",
+      slideIdx: 0,
+      slideTimer: null
+    };
+
+    window.rnsV11Phone10 = function(raw) {
+      var d = String(raw || "").replace(/\D/g, "");
+      return d.length > 10 ? d.slice(-10) : d;
+    };
+
+    window.rnsV11GetActiveCustomer = function() {
+      var found = null;
+      try {
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i) || "";
+          if (/cust.*sess|cust.*auth|cust.*login|rns_cust_user|rns_logged/i.test(k)) {
+            var parsed = safeJsonParse(localStorage.getItem(k), null);
+            if (parsed && (parsed.phone || parsed.mobile)) {
+              found = {
+                name: parsed.name || parsed.fullName || parsed.customer || "Customer",
+                phone: window.rnsV11Phone10(parsed.phone || parsed.mobile),
+                email: parsed.email || "",
+                addresses: Array.isArray(parsed.addresses) ? parsed.addresses : [],
+                rawKey: k
+              };
+              break;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (!found) {
+        var main = document.querySelector("main.store-only");
+        if (main) {
+          var strip = document.querySelector(".rns-v9-strip-hidden") || main.firstElementChild;
+          if (strip && /Logout|My Orders/i.test(strip.textContent || "")) {
+            var txt = (strip.textContent || "").replace(/My Orders.*$/i, "").trim();
+            var phM = txt.match(/(\d{10})/);
+            var nm = txt.replace(/\d{10}/g, "").replace(/^[A-Z]\s+/, "").trim();
+            if (phM) found = { name: nm || "Customer", phone: phM[1], email: "", addresses: [] };
+          }
+        }
+      }
+
+      if (found && found.phone && !found.email && Array.isArray(window.ordersList)) {
+        var ordMatch = window.ordersList.find(function(o) {
+          return window.rnsV11Phone10(o.phone) === found.phone && o.email;
+        });
+        if (ordMatch && ordMatch.email) found.email = ordMatch.email;
+      }
+      return found;
+    };
+
+    window.rnsV11EnterFreshBrowse = function(titleLabel) {
+      document.body.classList.remove("rns-fresh-manual", "rns-auth-view");
+      document.body.classList.add("rns-fresh-browse");
+      var topBar = document.getElementById("rnsV11FreshTopBar");
+      var lblEl = document.getElementById("rnsV11FreshTitle");
+      if (topBar) topBar.style.display = "flex";
+      if (lblEl) lblEl.textContent = titleLabel || "🔍 Medicine Search";
+      if (typeof renderStoreCategoryChips === "function") renderStoreCategoryChips();
+      if (typeof renderCatalog === "function") renderCatalog();
+    };
+
+    window.rnsV11OpenFreshManualPage = function(prefillName) {
+      if (typeof closeModal === "function") closeModal("directCustomModal");
+      document.body.classList.remove("rns-fresh-browse", "rns-auth-view");
+      document.body.classList.add("rns-fresh-manual");
+      var nameEl = document.getElementById("v11ManualName");
+      var mrpEl = document.getElementById("v11ManualMrp");
+      var qtyEl = document.getElementById("v11ManualQty");
+      if (nameEl) {
+        nameEl.value = prefillName || (document.getElementById("searchMed") ? document.getElementById("searchMed").value.trim() : "");
+        setTimeout(function() { nameEl.focus(); }, 60);
+      }
+      if (mrpEl) mrpEl.value = "";
+      if (qtyEl) qtyEl.value = "1";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.rnsV11ExitFreshPages = function() {
+      document.body.classList.remove("rns-fresh-browse", "rns-fresh-manual", "rns-auth-view");
+      var sInp = document.getElementById("searchMed");
+      if (sInp) sInp.value = "";
+      if (typeof window.ACTIVE_STORE_CAT !== "undefined") window.ACTIVE_STORE_CAT = "ALL";
+      var topBar = document.getElementById("rnsV11FreshTopBar");
+      if (topBar) topBar.style.display = "none";
+      if (typeof window.rnsV11RenderDashboard === "function") window.rnsV11RenderDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.rnsV11SubmitFreshManualMed = function(e) {
+      if (e) e.preventDefault();
+      var nEl = document.getElementById("v11ManualName");
+      var mEl = document.getElementById("v11ManualMrp");
+      var qEl = document.getElementById("v11ManualQty");
+      var name = nEl ? nEl.value.trim() : "";
+      var mrp = parseFloat(mEl ? mEl.value : "0") || 0;
+      var qty = Math.max(1, parseInt(qEl ? qEl.value : "1", 10) || 1);
+      if (!name || mrp <= 0) {
+        return alert("कृपया दवा का नाम (Product Name) और MRP (₹) सही से दर्ज करें!");
+      }
+      if (Array.isArray(window.cart)) {
+        window.cart.push({
+          id: "CUST_" + Date.now(),
+          name: name,
+          generic: "Custom Added Medicine",
+          company: "As per Strip",
+          pack: "Custom Order",
+          batch: "Verified",
+          exp: "Fresh",
+          mrp: mrp,
+          price: mrp,
+          qty: qty,
+          isCustom: true
+        });
+      }
+      if (typeof saveCartToLocal === "function") saveCartToLocal();
+      if (typeof updateCartUI === "function") updateCartUI();
+      window.rnsV11ExitFreshPages();
+      if (typeof openModal === "function") openModal("cartModal");
+      if (typeof showRnsToast === "function") showRnsToast("🛒 " + name + " कार्ट में जुड़ गया!");
+    };
+
+    window.rnsV11EnsureMainContainers = function() {
+      var main = document.querySelector("main.store-only");
+      if (!main) return false;
+
+      if (!document.getElementById("rnsV11DashWrap")) {
+        var dashWrap = document.createElement("section");
+        dashWrap.id = "rnsV11DashWrap";
+        main.insertBefore(dashWrap, main.firstChild);
+      }
+
+      var rxBanner = main.querySelector(".rx-banner");
+      if (rxBanner && !document.getElementById("rnsV11OrderDivider")) {
+        var divEl = document.createElement("div");
+        divEl.id = "rnsV11OrderDivider";
+        divEl.className = "rns-v11-order-divider";
+        divEl.innerHTML = '<span>💊 नई दवा ऑर्डर करें / पर्चा अपलोड करें</span>';
+        main.insertBefore(divEl, rxBanner);
+      }
+
+      var searchWrap = main.querySelector(".search-wrap");
+      if (searchWrap && !document.getElementById("rnsV11FreshTopBar")) {
+        var fBar = document.createElement("div");
+        fBar.id = "rnsV11FreshTopBar";
+        fBar.className = "rns-v11-fresh-bar";
+        fBar.style.display = "none";
+        fBar.innerHTML =
+          '<button type="button" class="rns-v11-back-btn" onclick="rnsV11ExitFreshPages()">← Back</button>' +
+          '<strong id="rnsV11FreshTitle" style="font-size:13.5px; color:#0f766e;">🔍 Medicine Search</strong>' +
+          '<button type="button" class="btn-outline" style="padding:6px 11px; font-size:11.5px;" onclick="openCategoryPopupModal()">📂 Change Category</button>';
+        main.insertBefore(fBar, searchWrap);
+      }
+
+      if (searchWrap && !document.getElementById("rnsV11ManualPage")) {
+        var mPage = document.createElement("section");
+        mPage.id = "rnsV11ManualPage";
+        mPage.innerHTML =
+          '<div class="rns-v11-fresh-bar">' +
+            '<button type="button" class="rns-v11-back-btn" onclick="rnsV11ExitFreshPages()">← Back</button>' +
+            '<strong style="font-size:13.5px; color:#0f766e;">➕ Direct Add Medicine (Unlisted)</strong>' +
+            '<span style="font-size:11.5px; color:var(--muted); font-weight:700;">Instant Cart &amp; Bill</span>' +
+          '</div>' +
+          '<div class="rns-v11-manual-card">' +
+            '<h3 style="font-size:17px; font-weight:900; margin-bottom:6px;">➕ अपनी दवा सीधे जोड़ें (Direct Add Medicine)</h3>' +
+            '<p style="font-size:13px; color:var(--muted); margin-bottom:15px;">यदि कोई दवा हमारी लिस्ट में नहीं है, तो नीचे दवा का नाम, MRP और मात्रा दर्ज करके सीधे कार्ट में जोड़ें:</p>' +
+            '<form onsubmit="rnsV11SubmitFreshManualMed(event)" style="display:grid; gap:12px;">' +
+              '<div>' +
+                '<label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:5px;">Product / Medicine Name (दवा का नाम) *</label>' +
+                '<input type="text" id="v11ManualName" class="input-field" style="padding:12px 14px; font-size:14px;" placeholder="जैसे: Dolo 650, Pan-D, Azithral 500..." required />' +
+              '</div>' +
+              '<div style="display:grid; grid-template-columns:2fr 1fr; gap:10px;">' +
+                '<div>' +
+                  '<label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:5px;">Estimated MRP (₹) *</label>' +
+                  '<input type="number" step="0.01" min="1" id="v11ManualMrp" class="input-field" style="padding:12px 14px; font-size:14px;" placeholder="₹ MRP" required />' +
+                '</div>' +
+                '<div>' +
+                  '<label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:5px;">Qty (पत्ता/डिब्बी)</label>' +
+                  '<input type="number" min="1" value="1" id="v11ManualQty" class="input-field" style="padding:12px 14px; font-size:14px;" />' +
+                '</div>' +
+              '</div>' +
+              '<button type="submit" class="btn-primary" style="padding:13px; font-size:14px; border-radius:12px;">🛒 कार्ट में जोड़ें और बिल देखें (Add &amp; Checkout)</button>' +
+            '</form>' +
+          '</div>';
+        searchWrap.parentNode.insertBefore(mPage, searchWrap.nextSibling);
+      }
+
+      var sInp = document.getElementById("searchMed");
+      if (sInp && !sInp.dataset.v11Wired) {
+        sInp.dataset.v11Wired = "1";
+        sInp.addEventListener("focus", function() {
+          if (!document.body.classList.contains("rns-fresh-browse")) {
+            window.rnsV11EnterFreshBrowse(sInp.value.trim() ? ('🔍 Search: "' + sInp.value.trim() + '"') : "🔍 Search Medicines");
+          }
+        });
+        sInp.addEventListener("input", function() {
+          var q = sInp.value.trim();
+          window.rnsV11EnterFreshBrowse(q ? ('🔍 Search: "' + q + '"') : "🔍 Search Medicines");
+        });
+      }
+
+      var manualBtn = searchWrap ? searchWrap.querySelector(".btn-direct-custom") : null;
+      if (manualBtn && !manualBtn.dataset.v11Wired) {
+        manualBtn.dataset.v11Wired = "1";
+        manualBtn.removeAttribute("onclick");
+        manualBtn.addEventListener("click", function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          window.rnsV11OpenFreshManualPage("");
+        });
+      }
+      return true;
+    };
+
+    window.rnsPickCategoryFromPopup = function(catKey) {
+      if (typeof closeModal === "function") closeModal("rnsCategoryPopupModal");
+      if (typeof window.ACTIVE_STORE_CAT !== "undefined") window.ACTIVE_STORE_CAT = catKey || "ALL";
+      var label = typeof getCategoryDisplayLabel === "function" ? getCategoryDisplayLabel(catKey || "ALL") : (catKey || "All Medicines");
+      window.rnsV11EnterFreshBrowse(label);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    var _v11OrigSetCat = window.setStoreCategory;
+    if (typeof _v11OrigSetCat === "function") {
+      window.setStoreCategory = function(catKey) {
+        _v11OrigSetCat(catKey);
+        var label = typeof getCategoryDisplayLabel === "function" ? getCategoryDisplayLabel(catKey || "ALL") : (catKey || "All Medicines");
+        window.rnsV11EnterFreshBrowse(label);
+      };
+    }
+
+    var _v11OrigRenderCatalog = window.renderCatalog;
+    if (typeof _v11OrigRenderCatalog === "function") {
+      window.renderCatalog = function() {
+        _v11OrigRenderCatalog.apply(this, arguments);
+        var grid = document.getElementById("productGrid");
+        if (!grid) return;
+        var btns = grid.querySelectorAll("button");
+        for (var i = 0; i < btns.length; i++) {
+          var oc = btns[i].getAttribute("onclick") || "";
+          if (oc.indexOf("directCustomModal") !== -1) {
+            btns[i].setAttribute("onclick", "rnsV11OpenFreshManualPage(document.getElementById('searchMed') ? document.getElementById('searchMed').value.trim() : '')");
+          }
+        }
+      };
+    }
+
+    var _v11OrigStoreMode = window.openCustomerStoreMode;
+    if (typeof _v11OrigStoreMode === "function") {
+      window.openCustomerStoreMode = function() {
+        document.body.classList.remove("rns-fresh-browse", "rns-fresh-manual", "rns-auth-view");
+        var res = _v11OrigStoreMode.apply(this, arguments);
+        setTimeout(function() {
+          if (typeof window.rnsV11RenderDashboard === "function") window.rnsV11RenderDashboard();
+        }, 60);
+        return res;
+      };
+    }
+  </script>
+<!-- ===== RNS PHARMACY V11 — PART 1 END ===== -->
+<!-- ===== RNS PHARMACY V11 — PART 2 START (PASTE IMMEDIATELY AFTER PART 1, ABOVE </body>) ===== -->
+  <script>
+    (function() {
+      /* =====================================================================
+         SECTION A: FULL-PAGE CUSTOMER DASHBOARD (POINTS 1, 2, 3, 4, 5, 6, 9)
+         ===================================================================== */
+
+      function getCustomerOrders(phone10) {
+        if (!phone10 || !Array.isArray(window.ordersList)) return [];
+        return window.ordersList.filter(function(o) {
+          return window.rnsV11Phone10(o.phone) === phone10;
+        }).sort(function(a, b) {
+          return (Number(b.timestamp) || Number(b.createdAt) || 0) - (Number(a.timestamp) || Number(a.createdAt) || 0);
+        });
+      }
+
+      function hideV9ThinCustomerStrip() {
+        var main = document.querySelector("main.store-only");
+        if (!main) return;
+        var children = main.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el.id === "rnsV11DashWrap" || el.id === "rnsV11OrderDivider" || el.id === "rnsV11FreshTopBar" || el.id === "rnsV11ManualPage") continue;
+          if (el.classList.contains("hero-card") || el.classList.contains("rx-banner") || el.classList.contains("search-wrap") || el.classList.contains("reviews-section")) continue;
+          var txt = el.textContent || "";
+          if (/My Orders/i.test(txt) && /My Addresses/i.test(txt) && /Logout/i.test(txt)) {
+            el.classList.add("rns-v9-strip-hidden");
+            var btns = el.querySelectorAll("button");
+            for (var j = 0; j < btns.length; j++) {
+              if (/Logout/i.test(btns[j].textContent || "")) {
+                window.RNS_V11.v9LogoutHandler = btns[j];
+                break;
+              }
+            }
+          }
+        }
+      }
+
+      async function loadCustomerAddresses(cust) {
+        if (!cust || !cust.phone) return [];
+        var p10 = cust.phone;
+        var lsKey = "rns_v11_addr_" + p10;
+        var localArr = safeJsonParse(localStorage.getItem(lsKey), null);
+        var list = Array.isArray(localArr) ? localArr : [];
+
+        if (Array.isArray(cust.addresses) && cust.addresses.length > 0 && list.length === 0) {
+          list = cust.addresses.map(function(a, idx) {
+            if (typeof a === "string") return { id: "A_" + idx, label: "Saved", fullAddress: a, isDefault: idx === 0 };
+            return {
+              id: a.id || ("A_" + idx),
+              label: a.label || a.tag || "Home",
+              name: a.name || cust.name,
+              phone: a.phone || p10,
+              fullAddress: a.fullAddress || a.address || a.text || "",
+              pincode: a.pincode || "",
+              isDefault: !!a.isDefault || idx === 0
+            };
+          }).filter(function(x) { return x.fullAddress; });
+        }
+
+        if (window.RNS_V11.addrCachePhone !== p10 && typeof awGetRow === "function") {
+          window.RNS_V11.addrCachePhone = p10;
+          try {
+            var row = await awGetRow("cust_addr_" + p10);
+            if (row && row.data) {
+              var cloudArr = safeJsonParse(row.data, null);
+              if (Array.isArray(cloudArr) && cloudArr.length > 0) {
+                list = cloudArr;
+                localStorage.setItem(lsKey, JSON.stringify(list));
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (list.length === 0) {
+          var myOrds = getCustomerOrders(p10);
+          if (myOrds.length > 0 && myOrds[0].address) {
+            list.push({
+              id: "ORD_ADDR_1",
+              label: "Home",
+              name: myOrds[0].customer || cust.name,
+              phone: p10,
+              fullAddress: myOrds[0].address,
+              pincode: (String(myOrds[0].address).match(/\b\d{6}\b/) || [""])[0],
+              isDefault: true
+            });
+            localStorage.setItem(lsKey, JSON.stringify(list));
+          }
+        }
+
+        window.RNS_V11.custAddresses = list;
+        return list;
+      }
+
+      async function saveCustomerAddresses(phone10, list) {
+        window.RNS_V11.custAddresses = list;
+        localStorage.setItem("rns_v11_addr_" + phone10, JSON.stringify(list));
+        var def = list.find(function(a) { return a.isDefault; }) || list[0];
+        if (def && typeof KEYS !== "undefined" && KEYS.CUST_PROFILE) {
+          try {
+            var draft = safeJsonParse(localStorage.getItem(KEYS.CUST_PROFILE), {}) || {};
+            draft.address = def.fullAddress;
+            if (def.pincode) draft.pincode = def.pincode;
+            localStorage.setItem(KEYS.CUST_PROFILE, JSON.stringify(draft));
+          } catch (e) {}
+        }
+        try {
+          if (typeof awUpsertRow === "function") {
+            await awUpsertRow("cust_addr_" + phone10, "cust_addresses", list);
+          }
+        } catch (e) {}
+      }
+
+      function buildAtoZOrderDetailHtml(o) {
+        var stObj = (typeof STAGE_MAP !== "undefined" && STAGE_MAP[normalizeOrderStatus(o.status)]) || { key: "PROCESSING", icon: "⏳", label: o.status || "Processing" };
+        var pillClass = "status-" + stObj.key;
+        var deliv = o.totals && o.totals.deliveryCharge !== undefined ? Number(o.totals.deliveryCharge) : 0;
+        var pkg = o.totals && o.totals.packagingCharge !== undefined ? Number(o.totals.packagingCharge) : 6;
+        var grand = o.totals && o.totals.grandTotal !== undefined ? Number(o.totals.grandTotal) : 0;
+        var mrpSum = o.totals && o.totals.mrpTotal !== undefined ? Number(o.totals.mrpTotal) : 0;
+        var discSum = o.totals && o.totals.promoDiscount !== undefined ? Number(o.totals.promoDiscount) : 0;
+        var hasBillItems = Array.isArray(o.items) && o.items.length > 0;
+        var isDelivered = stObj.key === "DELIVERED";
+        var isRejected = stObj.key === "REJECTED";
+        var imgRef = o.fileId || o.image || "";
+
+        var priceConfirmHtml = "";
+        if (o.priceUpdatePending && !isDelivered && !isRejected) {
+          var prevAmt = Number(o.previousGrandTotal) || 0;
+          priceConfirmHtml =
+            '<div class="price-confirm-alert" style="margin-bottom:13px;">' +
+              '<h4>⚠️ आपका MRP या डिलीवरी चार्ज (₹50 से अधिक) अपडेट हुआ है</h4>' +
+              '<p style="margin-bottom:8px; font-weight:600;">' +
+                (o.priceUpdateReason ? ('<strong>अपडेट कारण:</strong> ' + escHtml(o.priceUpdateReason) + '<br/>') : '') +
+                (prevAmt > 0 ? ('पुराना कुल बिल: <strong>₹' + prevAmt.toFixed(2) + '</strong> → ') : '') +
+                'नया अपडेटेड कुल बिल: <strong style="color:#b91c1c; font-size:15.5px;">₹' + grand.toFixed(2) + '</strong>' +
+              '</p>' +
+              '<label style="display:flex; align-items:center; gap:8px; font-weight:800; cursor:pointer; margin-bottom:10px; color:#0f172a;">' +
+                '<input type="checkbox" id="chkPriceAgree_' + escHtml(o.id) + '" style="width:17px; height:17px;" />' +
+                '<span>I agree to the revised MRP &amp; delivery charges</span>' +
+              '</label>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:9px;">' +
+                '<button type="button" class="btn-primary" style="background:#16a34a; padding:9px 16px;" onclick="rnsV11RespondPrice(\'' + escHtml(o.id) + '\', true)">✅ Proceed / Agree</button>' +
+                '<button type="button" class="btn-danger" style="padding:9px 16px;" onclick="rnsV11RespondPrice(\'' + escHtml(o.id) + '\', false)">❌ Reject</button>' +
+              '</div>' +
+            '</div>';
+        } else if (o.customerPriceStatus === "AGREED") {
+          priceConfirmHtml =
+            '<div style="background:#dcfce7; color:#15803d; border:1.5px solid #16a34a; border-radius:10px; padding:9px 13px; margin-bottom:13px; font-size:12.5px; font-weight:800;">' +
+              '✅ You agreed to the revised MRP &amp; delivery charges (Updated Total: ₹' + grand.toFixed(2) + ').' +
+            '</div>';
+        }
+
+        var rxReuploadHtml = "";
+        if (o.rxReuploadPending && !isDelivered && !isRejected) {
+          rxReuploadHtml =
+            '<div class="rx-reupload-customer-box" style="margin-bottom:13px;">' +
+              '<h4>📄 कृपया डॉक्टर की साफ पर्ची दोबारा अपलोड करें (Prescription Re-upload Required)</h4>' +
+              '<div style="font-size:12.5px; font-weight:700; margin-bottom:8px;">⚠️ <strong>कारण:</strong> ' + escHtml(o.rxReuploadReason || "फोटो साफ नहीं आया है") + '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
+                '<input type="file" id="custReupFile_' + escHtml(o.id) + '" accept="image/*" class="input-field" style="flex:1; min-width:200px; background:#fff; padding:8px;" />' +
+                '<button type="button" id="custReupBtn_' + escHtml(o.id) + '" class="btn-primary" style="padding:10px 15px;" onclick="rnsV11ReuploadRx(\'' + escHtml(o.id) + '\')">📤 Upload New Prescription</button>' +
+              '</div>' +
+            '</div>';
+        }
+
+        var rxThumbHtml = "";
+        if (imgRef) {
+          rxThumbHtml =
+            '<div style="margin-bottom:13px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 12px; border:1.5px dashed #0284c7; border-radius:12px; background:var(--bg);">' +
+              '<div style="display:flex; align-items:center; gap:10px;">' +
+                '<img data-aw-img="' + escHtml(imgRef) + '" alt="Rx Slip" onclick="viewPrescriptionPhoto(\'' + escHtml(o.id) + '\')" style="width:58px; height:58px; object-fit:cover; border-radius:8px; border:1.5px solid #108565; cursor:pointer; background:#fff;" />' +
+                '<div style="font-size:12.5px;"><strong>📄 Uploaded Doctor Prescription</strong><div style="font-size:11px; color:var(--muted);">टैप करके पूरा पर्चा देखें</div></div>' +
+              '</div>' +
+              '<button type="button" class="btn-outline" style="padding:7px 12px; font-size:12px;" onclick="viewPrescriptionPhoto(\'' + escHtml(o.id) + '\')">👁️ View Full Slip</button>' +
+            '</div>';
+        }
+
+        var medsHtml = hasBillItems
+          ? '<div class="rns-meds-box">' +
+              '<div style="font-size:12.5px; font-weight:900; color:#0f766e; text-transform:uppercase; margin-bottom:8px;">💊 Ordered Medicines (' + o.items.length + ')</div>' +
+              o.items.map(function(it, idx) {
+                var rate = Number(it.price) || Number(it.mrp) || 0;
+                var mrp = Number(it.mrp) || rate;
+                var q = Math.max(1, parseInt(it.qty, 10) || 1);
+                return (
+                  '<div class="rns-med-row">' +
+                    '<div>' +
+                      '<strong>' + (idx + 1) + '. ' + escHtml(it.name || "Medicine") + '</strong> &times; ' + q +
+                      '<div style="font-size:11px; color:var(--muted);">' +
+                        (it.batch ? ('Batch: ' + escHtml(it.batch) + ' &bull; ') : '') +
+                        (it.exp ? ('Exp: ' + escHtml(it.exp) + ' &bull; ') : '') +
+                        'Rate: ₹' + rate.toFixed(2) + (mrp > rate ? (' <span style="text-decoration:line-through;">MRP ₹' + mrp.toFixed(2) + '</span>') : '') +
+                      '</div>' +
+                    '</div>' +
+                    '<strong style="color:#047857; white-space:nowrap;">₹' + (rate * q).toFixed(2) + '</strong>' +
+                  '</div>'
+                );
+              }).join("") +
+            '</div>'
+          : '<div class="rns-meds-box" style="text-align:center; color:var(--muted); font-size:12.5px;">📄 पर्ची प्राप्त हो गई है — फार्मासिस्ट द्वारा दवाइयाँ व बिल अपडेट होते ही यहाँ पूरी लिस्ट दिख जाएगी।</div>';
+
+        var courierHtml = "";
+        if (typeof isTrackingVisibleStage === "function" && isTrackingVisibleStage(stObj.key) && (o.trackingId || o.courierName || o.deliveryEta)) {
+          var cInfo = typeof detectCourierTrackingLinks === "function" ? detectCourierTrackingLinks(o.trackingId, o.courierName) : { name: "Courier", url: "" };
+          courierHtml =
+            '<div style="margin-bottom:13px; padding:12px 14px; border-radius:12px; background:var(--primary-bg); border:1.5px solid #10b981; font-size:12.5px; line-height:1.6;">' +
+              '🚚 <strong>Courier Partner:</strong> ' + escHtml(o.courierName || cInfo.name) +
+              (o.trackingId ? (' &nbsp;|&nbsp; <strong>Tracking / AWB No.:</strong> ' + escHtml(o.trackingId)) : '') +
+              (o.deliveryEta ? (' &nbsp;|&nbsp; <strong>Delivery ETA:</strong> ' + escHtml(o.deliveryEta)) : '') +
+              (o.trackingId && cInfo.url ? ('<br/><a href="' + escHtml(cInfo.url) + '" target="_blank" rel="noopener noreferrer" style="color:#0284c7; font-weight:800; text-decoration:underline; display:inline-block; margin-top:4px;">🔗 Open Live Official Courier Tracking ↗</a>') : '') +
+            '</div>';
+        }
+
+        var noteHtml = o.adminNote
+          ? '<div class="track-highlight-note" style="margin-bottom:13px;">' +
+              '<div style="font-size:11.5px; font-weight:900; text-transform:uppercase; color:#c2410c; margin-bottom:3px;">📢 Important Note from RNS Pharmacy</div>' +
+              '<div>' + escHtml(o.adminNote) + '</div>' +
+            '</div>'
+          : '';
+
+        var upiQrHtml = "";
+        var payableAmt = (o.upiPayEnabled && Number(o.upiPayAmount) > 0) ? Number(o.upiPayAmount) : grand;
+        var isNotVerifiedUpi = (o.payMethod === "UPI" && o.utrStatus === "Not Verified");
+        var isCodEligible = (o.payMethod === "COD" && payableAmt > 0);
+        var isOwnerSetupActive = (o.upiPayEnabled && payableAmt > 0);
+        var hideAfterUtrSent = (o.payMethod === "UPI" && o.utrStatus === "Pending Verification" && !o.upiPayEnabled);
+        var showQr =
+          typeof isPreReadyStage === "function" && isPreReadyStage(stObj.key) &&
+          o.utrStatus !== "Verified" &&
+          !o.upiPayHiddenByOwner &&
+          !hideAfterUtrSent &&
+          payableAmt > 0 &&
+          (isOwnerSetupActive || isNotVerifiedUpi || isCodEligible);
+
+        if (showQr) {
+          var qrNote = "Order " + o.id;
+          var qrSrc = getDynamicUpiQrUrl(payableAmt, qrNote, RNS_UPI_ID, RNS_TRADE_NAME);
+          var upiHref = buildUpiDeepLink(payableAmt, qrNote, RNS_UPI_ID, RNS_TRADE_NAME);
+          upiQrHtml =
+            '<div class="track-upi-pay-card" style="margin-bottom:13px;">' +
+              '<div style="font-size:13.5px; font-weight:900; color:' + (isNotVerifiedUpi ? '#b91c1c' : '#0f766e') + '; margin-bottom:5px;">' +
+                (isNotVerifiedUpi ? '⚠️ Previous UTR Not Verified — Pay Again &amp; Submit Valid 12-Digit UTR' : ('💳 Pay Online via UPI QR / App (' + escHtml(RNS_TRADE_NAME) + ')')) +
+              '</div>' +
+              '<div style="font-size:13px; font-weight:800; margin-bottom:8px;">Payable: <span style="color:#047857; font-size:16px;">₹' + payableAmt.toFixed(2) + '</span> &bull; UPI: ' + escHtml(RNS_UPI_ID) + '</div>' +
+              '<img src="' + qrSrc + '" alt="Order UPI QR" style="width:165px; height:165px; background:#fff; padding:5px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px;" />' +
+              '<div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">' +
+                '<a href="' + upiHref + '" class="btn-upi-app">📱 Pay via UPI App</a>' +
+                '<button type="button" class="btn-outline" style="background:var(--card);" onclick="copyTextSafe(\'' + escHtml(RNS_UPI_ID) + '\', \'✅ UPI ID copied!\')">📋 Copy UPI ID</button>' +
+              '</div>' +
+              '<div style="max-width:410px; margin:0 auto; text-align:left;">' +
+                '<label style="display:block; font-size:12px; font-weight:800; color:#b91c1c; margin-bottom:4px;">* पेमेंट के बाद 12-अंकों का UTR / Ref No. सबमिट करें:</label>' +
+                '<div style="display:flex; gap:7px; flex-wrap:wrap;">' +
+                  '<input type="text" id="trackUtrInp_' + escHtml(o.id) + '" class="input-field" style="flex:1; min-width:180px; border:2px solid #0f766e; background:#fff; color:#0f172a; font-weight:700;" placeholder="Enter 12-Digit UTR *" />' +
+                  '<button type="button" id="trackUtrBtn_' + escHtml(o.id) + '" class="btn-primary" onclick="rnsV11SubmitOrderUtr(\'' + escHtml(o.id) + '\')">✅ Submit UTR</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        var uStat = o.utrStatus || (o.payMethod === "UPI" ? "Pending Verification" : "COD");
+        var uBadgeClass = uStat === "Verified" ? "status-Verified" : (uStat === "Not Verified" ? "status-Not-Verified" : "status-Pending");
+        var promoTag = o.promoCode
+          ? '<span style="background:#dcfce7; color:#15803d; border:1px solid #86efac; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800;">🏷️ Promo: ' + escHtml(o.promoCode) + (discSum > 0 ? (' (-₹' + discSum.toFixed(0) + ')') : '') + '</span>'
+          : '';
+
+        return (
+          '<div class="rns-atoz-card">' +
+            '<div class="rns-atoz-head">' +
+              '<div>' +
+                '<div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">' +
+                  '<span style="background:#0f172a; color:#fff; padding:4px 11px; border-radius:8px; font-size:13px; font-weight:900;">' + (o.isRx ? '📄 Rx Order No.: ' : '🧾 Order No.: ') + escHtml(o.id) + '</span>' +
+                  '<span style="font-size:12px; color:var(--muted); font-weight:700;">🕒 ' + escHtml(o.date || "") + '</span>' +
+                  promoTag +
+                '</div>' +
+                '<div style="font-size:16px; font-weight:900; color:var(--text);">' + escHtml(o.customer || "Customer") + '</div>' +
+              '</div>' +
+              '<div style="display:flex; align-items:center; gap:8px;">' +
+                '<span class="status-pill ' + pillClass + '" style="font-size:12px; padding:5px 12px;">' + stObj.icon + ' ' + stObj.label + '</span>' +
+                '<button type="button" class="btn-outline" style="padding:5px 11px; font-size:12px; font-weight:800;" onclick="rnsV11ToggleOrderDetail(\'\')">✕ Close</button>' +
+              '</div>' +
+            '</div>' +
+            priceConfirmHtml + rxReuploadHtml + rxThumbHtml +
+            '<div class="rns-atoz-2col">' +
+              '<div class="rns-atoz-box">' +
+                '<h4>👤 1. Patient &amp; Delivery Details</h4>' +
+                '<div class="rns-kv-grid">' +
+                  '<div class="rns-kv-item"><span>Patient Name</span><strong>' + escHtml(o.customer || "-") + '</strong></div>' +
+                  '<div class="rns-kv-item"><span>Mobile Number</span><strong>' + escHtml(o.phone || "-") + '</strong></div>' +
+                  '<div class="rns-kv-item" style="grid-column:1 / -1;"><span>Delivery Address</span><strong>' + escHtml(o.address || "Store Pickup / N/A") + '</strong></div>' +
+                  (o.note ? '<div class="rns-kv-item" style="grid-column:1 / -1;"><span>Order Note</span><strong>' + escHtml(o.note) + '</strong></div>' : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="rns-atoz-box">' +
+                '<h4>💳 2. Payment Mode, UTR &amp; Bill Summary</h4>' +
+                '<div class="rns-kv-grid">' +
+                  '<div class="rns-kv-item"><span>Payment Mode</span><strong>' + escHtml(o.payMethod || "COD") + '</strong></div>' +
+                  '<div class="rns-kv-item"><span>UTR / Status</span><strong>' + (o.utrNumber ? (escHtml(o.utrNumber) + ' ') : '') + '<span class="status-pill ' + uBadgeClass + '" style="font-size:10.5px; padding:2px 7px;">' + escHtml(uStat) + '</span></strong></div>' +
+                  '<div class="rns-kv-item"><span>Delivery + Packaging</span><strong>₹' + deliv.toFixed(2) + ' + ₹' + pkg.toFixed(2) + '</strong></div>' +
+                  '<div class="rns-kv-item"><span>Net Payable Bill</span><strong style="color:#047857; font-size:15px;">₹' + grand.toFixed(2) + '</strong></div>' +
+                  (mrpSum > 0 ? '<div class="rns-kv-item" style="grid-column:1 / -1;"><span>Total MRP Value</span><strong>₹' + mrpSum.toFixed(2) + (discSum > 0 ? (' (Promo Saved: ₹' + discSum.toFixed(2) + ')') : '') + '</strong></div>' : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            medsHtml + courierHtml + noteHtml + upiQrHtml +
+            '<div style="display:flex; flex-wrap:wrap; gap:9px; padding-top:10px; border-top:1px dashed var(--border);">' +
+              (hasBillItems ? '<button type="button" class="btn-outline" style="font-weight:800;" onclick="printBill(\'' + escHtml(o.id) + '\')">🖨️ Official Bill</button>' : '') +
+              (hasBillItems ? '<button type="button" class="btn-primary" style="padding:9px 15px;" onclick="repeatDeliveredOrder(\'' + escHtml(o.id) + '\')">🔁 Repeat Order</button>' : '') +
+              (isDelivered ? '<button type="button" class="btn-danger" style="padding:9px 15px;" onclick="requestDeliveredOrderReturn(\'' + escHtml(o.id) + '\')">🔄 Return Order</button>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function buildInlineAddressesHtml(cust, addrList) {
+        var cardsHtml = addrList.length === 0
+          ? '<div style="text-align:center; padding:16px; color:var(--muted); font-size:13px;">अभी कोई सेव पता नहीं है। नीचे से अपना पता जोड़ें ताकि हर ऑर्डर पर ऑटो-फिल हो सके।</div>'
+          : addrList.map(function(a) {
+              return (
+                '<div class="rns-addr-card' + (a.isDefault ? ' is-def' : '') + '">' +
+                  '<div style="flex:1; min-width:200px;">' +
+                    '<div style="display:flex; align-items:center; gap:7px; margin-bottom:4px;">' +
+                      '<strong style="font-size:13.5px;">📍 ' + escHtml(a.label || "Home") + '</strong>' +
+                      (a.isDefault ? '<span style="background:#10b981; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px;">✔ Default</span>' : '') +
+                    '</div>' +
+                    '<div style="font-size:12.5px; color:var(--text); line-height:1.45;">' + escHtml(a.fullAddress || "") + (a.pincode ? (' — PIN: ' + escHtml(a.pincode)) : '') + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex; gap:7px; flex-wrap:wrap;">' +
+                    (!a.isDefault ? '<button type="button" class="btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="rnsV11SetDefaultAddr(\'' + escHtml(a.id) + '\')">⭐ Set Default</button>' : '') +
+                    '<button type="button" class="btn-danger" style="padding:6px 10px; font-size:11.5px;" onclick="rnsV11DeleteAddr(\'' + escHtml(a.id) + '\')">🗑️ Delete</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join("");
+
+        return (
+          '<div class="rns-addr-panel">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">' +
+              '<h3 style="font-size:15.5px; font-weight:900; color:#0284c7;">📍 My Saved Delivery Addresses (' + addrList.length + ')</h3>' +
+              '<button type="button" class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="rnsV11SwitchDashTab(\'orders\')">📦 Back to My Orders</button>' +
+            '</div>' +
+            cardsHtml +
+            '<form onsubmit="rnsV11AddNewAddress(event)" style="margin-top:14px; padding-top:14px; border-top:1.5px dashed var(--border); display:grid; gap:10px;">' +
+              '<strong style="font-size:13.5px; color:#0f766e;">➕ नया डिलीवरी पता जोड़ें (Add New Address)</strong>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">' +
+                '<input type="text" id="v11AddrLabel" class="input-field" placeholder="Label (Home / Shop / Office)" value="Home" required />' +
+                '<input type="text" id="v11AddrPin" class="input-field" placeholder="6-Digit PIN Code (e.g. 274303)" maxlength="6" />' +
+              '</div>' +
+              '<textarea id="v11AddrFull" class="input-field" rows="2" placeholder="पूरा पता लिखें (गाँव/मोहल्ला, रोड, पोस्ट, जिला) *" required></textarea>' +
+              '<button type="submit" class="btn-primary" style="justify-self:start; padding:10px 18px;">💾 Save Address</button>' +
+            '</form>' +
+          '</div>'
+        );
+      }
+
+      window.rnsV11RenderDashboard = async function() {
+        window.rnsV11EnsureMainContainers();
+        hideV9ThinCustomerStrip();
+
+        var wrap = document.getElementById("rnsV11DashWrap");
+        var divider = document.getElementById("rnsV11OrderDivider");
+        if (!wrap) return;
+
+        if (!document.body.classList.contains("cust-logged-in")) {
+          wrap.innerHTML = "";
+          document.body.classList.remove("rns-order-open", "rns-addr-open");
+          if (divider) divider.classList.remove("show-div");
+          return;
+        }
+
+        var cust = window.rnsV11GetActiveCustomer();
+        if (!cust) return;
+
+        var myOrders = getCustomerOrders(cust.phone);
+        var addrList = await loadCustomerAddresses(cust);
+        var activeOrder = window.RNS_V11.selectedOrderId
+          ? myOrders.find(function(o) { return o.id === window.RNS_V11.selectedOrderId; })
+          : null;
+        if (!activeOrder) window.RNS_V11.selectedOrderId = "";
+
+        var isAddrTab = window.RNS_V11.activeTab === "addresses";
+        document.body.classList.toggle("rns-addr-open", isAddrTab);
+        document.body.classList.toggle("rns-order-open", !isAddrTab && !!activeOrder);
+        if (divider) divider.classList.toggle("show-div", myOrders.length > 0 || isAddrTab);
+
+        var welcomeHtml =
+          '<div class="rns-dash-welcome">' +
+            '<div>' +
+              '<span class="rns-dash-badge">✔ VERIFIED CUSTOMER DASHBOARD</span>' +
+              '<div class="rns-dash-greet">नमस्ते, ' + escHtml(cust.name) + ' जी! 👋</div>' +
+              '<div class="rns-dash-meta">' +
+                '📞 +91 ' + escHtml(cust.phone) +
+                (cust.email ? (' &bull; ✉️ ' + escHtml(cust.email)) : '') +
+                ' &bull; 📦 Total Orders: ' + myOrders.length +
+              '</div>' +
+            '</div>' +
+            '<div class="rns-dash-actions">' +
+              '<button type="button" class="rns-dash-nav-btn' + (!isAddrTab ? ' active' : '') + '" onclick="rnsV11SwitchDashTab(\'orders\')">📦 My Orders (' + myOrders.length + ')</button>' +
+              '<button type="button" class="rns-dash-nav-btn' + (isAddrTab ? ' active' : '') + '" onclick="rnsV11SwitchDashTab(\'addresses\')">📍 My Addresses (' + addrList.length + ')</button>' +
+              '<button type="button" class="rns-dash-nav-btn logout" onclick="rnsV11TriggerLogout()">🚪 Logout</button>' +
+            '</div>' +
+          '</div>';
+
+        var bodyHtml = "";
+        if (isAddrTab) {
+          bodyHtml = buildInlineAddressesHtml(cust, addrList);
+        } else if (myOrders.length > 0) {
+          var pillsHtml = myOrders.map(function(o, idx) {
+            var stObj = (typeof STAGE_MAP !== "undefined" && STAGE_MAP[normalizeOrderStatus(o.status)]) || { label: o.status || "Processing" };
+            var grand = o.totals && o.totals.grandTotal !== undefined ? Number(o.totals.grandTotal) : 0;
+            var isSel = activeOrder && activeOrder.id === o.id;
+            return (
+              '<button type="button" class="rns-order-pill-btn' + (isSel ? ' active' : '') + '" onclick="rnsV11ToggleOrderDetail(\'' + escHtml(o.id) + '\')">' +
+                '<span class="rns-pill-top">#' + (idx + 1) + ' ' + (o.isRx ? 'Rx ' : 'Order ') + escHtml(o.id) + ' — ₹' + grand.toFixed(0) + '</span>' +
+                '<span class="rns-pill-sub">' + escHtml(o.date || "") + ' &bull; [' + escHtml(stObj.label) + ']</span>' +
+              '</button>'
+            );
+          }).join("");
+
+          bodyHtml =
+            '<div class="rns-dash-orders-strip">' +
+              '<div class="rns-dash-strip-head">' +
+                '<strong style="font-size:14px; color:var(--text);">📂 My Orders — Full A-to-Z Access (' + myOrders.length + ')</strong>' +
+                '<span style="font-size:11.5px; color:#0284c7; font-weight:700;">किसी भी ऑर्डर पर टैप करके यहीं पूरी डिटेल, बिल, QR व ट्रैकिंग देखें</span>' +
+              '</div>' +
+              '<div class="rns-order-pills-grid">' + pillsHtml + '</div>' +
+            '</div>' +
+            (activeOrder ? buildAtoZOrderDetailHtml(activeOrder) : '');
+        }
+
+        wrap.innerHTML = welcomeHtml + bodyHtml;
+
+        if (typeof hydrateCachedAppwriteImage === "function") {
+          var imgs = wrap.querySelectorAll("img[data-aw-img]");
+          for (var i = 0; i < imgs.length; i++) hydrateCachedAppwriteImage(imgs[i], imgs[i].getAttribute("data-aw-img"));
+        }
+      };
+
+      window.rnsV11SwitchDashTab = function(tab) {
+        window.RNS_V11.activeTab = tab === "addresses" ? "addresses" : "orders";
+        window.rnsV11RenderDashboard();
+      };
+
+      window.rnsV11ToggleOrderDetail = function(orderId) {
+        window.RNS_V11.activeTab = "orders";
+        window.RNS_V11.selectedOrderId = (window.RNS_V11.selectedOrderId === orderId) ? "" : orderId;
+        window.rnsV11RenderDashboard();
+      };
+
+      window.rnsV11TriggerLogout = function() {
+        window.RNS_V11.selectedOrderId = "";
+        window.RNS_V11.activeTab = "orders";
+        if (window.RNS_V11.v9LogoutHandler) {
+          window.RNS_V11.v9LogoutHandler.click();
+        } else {
+          document.body.classList.remove("cust-logged-in", "rns-order-open", "rns-addr-open");
+          try {
+            for (var i = localStorage.length - 1; i >= 0; i--) {
+              var k = localStorage.key(i) || "";
+              if (/cust.*sess|cust.*auth|cust.*login|rns_cust_user/i.test(k)) localStorage.removeItem(k);
+            }
+          } catch (e) {}
+        }
+        setTimeout(window.rnsV11RenderDashboard, 120);
+      };
+
+      window.rnsV11AddNewAddress = async function(e) {
+        if (e) e.preventDefault();
+        var cust = window.rnsV11GetActiveCustomer();
+        if (!cust || !cust.phone) return;
+        var lbl = (document.getElementById("v11AddrLabel") || {}).value || "Home";
+        var pin = ((document.getElementById("v11AddrPin") || {}).value || "").replace(/\D/g, "").slice(0, 6);
+        var full = ((document.getElementById("v11AddrFull") || {}).value || "").trim();
+        if (!full) return alert("कृपया पूरा पता लिखें!");
+
+        var list = (window.RNS_V11.custAddresses || []).slice();
+        list.push({
+          id: "ADDR_" + Date.now(),
+          label: lbl.trim() || "Home",
+          name: cust.name,
+          phone: cust.phone,
+          fullAddress: full,
+          pincode: pin,
+          isDefault: list.length === 0
+        });
+        await saveCustomerAddresses(cust.phone, list);
+        if (typeof showRnsToast === "function") showRnsToast("✅ नया पता सेव हो गया!");
+        window.rnsV11RenderDashboard();
+      };
+
+      window.rnsV11SetDefaultAddr = async function(addrId) {
+        var cust = window.rnsV11GetActiveCustomer();
+        if (!cust || !cust.phone) return;
+        var list = (window.RNS_V11.custAddresses || []).map(function(a) {
+          a.isDefault = (a.id === addrId);
+          return a;
+        });
+        await saveCustomerAddresses(cust.phone, list);
+        if (typeof showRnsToast === "function") showRnsToast("⭐ डिफ़ॉल्ट पता अपडेट हो गया!");
+        window.rnsV11RenderDashboard();
+      };
+
+      window.rnsV11DeleteAddr = async function(addrId) {
+        if (!confirm("क्या आप इस सेव पते को हटाना चाहते हैं?")) return;
+        var cust = window.rnsV11GetActiveCustomer();
+        if (!cust || !cust.phone) return;
+        var list = (window.RNS_V11.custAddresses || []).filter(function(a) { return a.id !== addrId; });
+        if (list.length > 0 && !list.some(function(a) { return a.isDefault; })) list[0].isDefault = true;
+        await saveCustomerAddresses(cust.phone, list);
+        window.rnsV11RenderDashboard();
+      };
+
+      window.rnsV11RespondPrice = async function(orderId, isAgreed) {
+        if (typeof customerRespondPriceUpdate === "function") await customerRespondPriceUpdate(orderId, isAgreed);
+        window.rnsV11RenderDashboard();
+      };
+      window.rnsV11ReuploadRx = async function(orderId) {
+        if (typeof customerUploadReuploadedRx === "function") await customerUploadReuploadedRx(orderId);
+        window.rnsV11RenderDashboard();
+      };
+      window.rnsV11SubmitOrderUtr = async function(orderId) {
+        if (typeof submitTrackingOrderUtr === "function") await submitTrackingOrderUtr(orderId);
+        window.rnsV11RenderDashboard();
+      };
+
+      /* =====================================================================
+         SECTION B: OWNER PORTAL — LOGO & UNLIMITED BANNERS (POINT 8)
+         ===================================================================== */
+
+      function formatDDMMYYYY(ts) {
+        var d = new Date(Number(ts) || Date.now());
+        if (isNaN(d.getTime())) d = new Date();
+        return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+      }
+
+      function normalizeBannerEntry(item, idx) {
+        if (!item) return null;
+        if (typeof item === "string") {
+          return { id: "BN_" + idx + "_" + Date.now(), fileId: item, url: item, caption: "Promotional Banner", createdAt: Date.now() };
+        }
+        var ref = item.fileId || item.url || item.src || item.image || item.img || "";
+        if (!ref) return null;
+        return {
+          id: item.id || ("BN_" + idx),
+          fileId: item.fileId || (typeof extractAppwriteFileId === "function" ? extractAppwriteFileId(ref) : ref),
+          url: item.url || ref,
+          caption: item.caption || item.title || "Promotional Banner",
+          createdAt: item.createdAt || item.ts || Date.now()
+        };
+      }
+
+      async function discoverAndLoadBranding() {
+        var state = window.RNS_V11.brandingData;
+        try {
+          if (typeof awDatabases !== "undefined" && awDatabases && typeof Appwrite !== "undefined") {
+            var res = await awDatabases.listDocuments(APPWRITE_CFG.databaseId, APPWRITE_CFG.collectionId, [Appwrite.Query.limit(100)]);
+            var docs = (res && Array.isArray(res.documents)) ? res.documents : [];
+            for (var i = 0; i < docs.length; i++) {
+              var doc = docs[i];
+              var idL = String(doc.$id || "").toLowerCase();
+              var tyL = String(doc.type || "").toLowerCase();
+              if (/brand|banner|logo/.test(idL) || /brand|banner|logo/.test(tyL)) {
+                var parsed = safeJsonParse(doc.data, null);
+                if (parsed) {
+                  window.RNS_V11.brandingDocId = doc.$id;
+                  window.RNS_V11.brandingDocType = doc.type || "site_branding";
+                  var rawBanners = Array.isArray(parsed) ? parsed : (parsed.banners || parsed.slides || parsed.promoBanners || []);
+                  state.banners = rawBanners.map(normalizeBannerEntry).filter(Boolean);
+                  state.logoRef = parsed.logoFileId || parsed.logoUrl || parsed.logo || parsed.headerLogo || state.logoRef || "";
+                  state._rawObj = (!Array.isArray(parsed) && typeof parsed === "object") ? parsed : {};
+                  break;
+                }
+              }
+            }
+          }
+        } catch (e) {}
+
+        if (state.banners.length === 0) {
+          var domImgs = document.querySelectorAll("#rnsBannerSliderWrap img");
+          for (var j = 0; j < domImgs.length; j++) {
+            var r = domImgs[j].getAttribute("data-aw-img") || domImgs[j].getAttribute("src") || "";
+            if (r) state.banners.push(normalizeBannerEntry({ fileId: r, url: r }, j));
+          }
+        }
+        return state;
+      }
+
+      async function saveBrandingToCloud() {
+        var state = window.RNS_V11.brandingData;
+        var docId = window.RNS_V11.brandingDocId || "cfg_site_branding";
+        var docType = window.RNS_V11.brandingDocType || "site_branding";
+        var payload = Object.assign({}, state._rawObj || {}, {
+          logo: state.logoRef || "",
+          logoFileId: state.logoRef || "",
+          logoUrl: state.logoRef || "",
+          banners: state.banners,
+          slides: state.banners,
+          updatedAt: Date.now()
+        });
+        try {
+          if (typeof awUpsertRow === "function") await awUpsertRow(docId, docType, payload);
+        } catch (e) {}
+        syncLiveHomeBannerSlider();
+        syncLiveHeaderLogo();
+      }
+
+      function syncLiveHeaderLogo() {
+        var ref = window.RNS_V11.brandingData.logoRef;
+        var logoImgs = document.querySelectorAll(".brand-logo img, #brandLogoImg, .logo-badge img");
+        for (var i = 0; i < logoImgs.length; i++) {
+          if (ref) {
+            if (typeof hydrateCachedAppwriteImage === "function") hydrateCachedAppwriteImage(logoImgs[i], ref);
+            else logoImgs[i].src = ref;
+          } else {
+            logoImgs[i].src = "./logo.png";
+          }
+        }
+      }
+
+      function syncLiveHomeBannerSlider() {
+        var wrap = document.getElementById("rnsBannerSliderWrap");
+        var list = window.RNS_V11.brandingData.banners || [];
+        if (!wrap || list.length === 0) return;
+
+        var slideHtml = list.map(function(b, idx) {
+          var srcUrl = (typeof getAppwriteFileUrl === "function" && b.fileId && !/^data:|^https?:/i.test(b.fileId))
+            ? getAppwriteFileUrl(b.fileId)
+            : (b.url || b.fileId);
+          return (
+            '<div class="rns-v11-slide" data-idx="' + idx + '" style="display:' + (idx === 0 ? 'block' : 'none') + '; position:relative;">' +
+              '<span style="position:absolute; top:10px; right:12px; background:rgba(15,23,42,0.72); color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; z-index:2;">' + (idx + 1) + '/' + list.length + '</span>' +
+              '<img data-aw-img="' + escHtml(b.fileId || b.url) + '" src="' + escHtml(srcUrl) + '" alt="' + escHtml(b.caption || "Banner") + '" style="width:100%; aspect-ratio:21/9; object-fit:cover; border-radius:14px; display:block;" />' +
+              (b.caption && b.caption !== "Promotional Banner"
+                ? '<div style="margin-top:6px; font-size:12px; font-weight:800; color:#0f766e; text-align:center;">' + escHtml(b.caption) + '</div>'
+                : '') +
+            '</div>'
+          );
+        }).join("");
+
+        var dotsHtml = list.length > 1
+          ? '<div style="display:flex; justify-content:center; gap:6px; margin-top:8px;">' +
+              list.map(function(_, idx) {
+                return '<span class="rns-v11-dot" data-idx="' + idx + '" onclick="rnsV11JumpSlide(' + idx + ')" style="width:' + (idx === 0 ? '20px' : '8px') + '; height:8px; border-radius:999px; background:' + (idx === 0 ? '#0f766e' : '#cbd5e1') + '; cursor:pointer; transition:all 0.2s;"></span>';
+              }).join("") +
+            '</div>'
+          : '';
+
+        var navBtns = list.length > 1
+          ? '<button type="button" onclick="rnsV11StepSlide(-1)" style="position:absolute; left:10px; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:50%; border:none; background:rgba(15,23,42,0.65); color:#fff; font-size:16px; font-weight:900; cursor:pointer; z-index:3;">‹</button>' +
+            '<button type="button" onclick="rnsV11StepSlide(1)" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:50%; border:none; background:rgba(15,23,42,0.65); color:#fff; font-size:16px; font-weight:900; cursor:pointer; z-index:3;">›</button>'
+          : '';
+
+        wrap.innerHTML =
+          '<div class="rns-banner-outer" style="background:var(--card); border:1px solid var(--border); border-radius:16px; padding:10px; position:relative; box-shadow:0 4px 16px rgba(15,23,42,0.06);">' +
+            '<div style="position:relative;">' + navBtns + slideHtml + '</div>' +
+            dotsHtml +
+          '</div>';
+
+        window.RNS_V11.slideIdx = 0;
+        clearInterval(window.RNS_V11.slideTimer);
+        if (list.length > 1) {
+          window.RNS_V11.slideTimer = setInterval(function() { window.rnsV11StepSlide(1); }, 10000);
+        }
+        if (typeof hydrateCachedAppwriteImage === "function") {
+          var imgs = wrap.querySelectorAll("img[data-aw-img]");
+          for (var k = 0; k < imgs.length; k++) hydrateCachedAppwriteImage(imgs[k], imgs[k].getAttribute("data-aw-img"));
+        }
+      }
+
+      window.rnsV11JumpSlide = function(idx) {
+        var wrap = document.getElementById("rnsBannerSliderWrap");
+        if (!wrap) return;
+        var slides = wrap.querySelectorAll(".rns-v11-slide");
+        var dots = wrap.querySelectorAll(".rns-v11-dot");
+        if (!slides.length) return;
+        var safeIdx = ((idx % slides.length) + slides.length) % slides.length;
+        window.RNS_V11.slideIdx = safeIdx;
+        for (var i = 0; i < slides.length; i++) slides[i].style.display = (i === safeIdx ? "block" : "none");
+        for (var j = 0; j < dots.length; j++) {
+          dots[j].style.width = (j === safeIdx ? "20px" : "8px");
+          dots[j].style.background = (j === safeIdx ? "#0f766e" : "#cbd5e1");
+        }
+      };
+      window.rnsV11StepSlide = function(delta) {
+        window.rnsV11JumpSlide((window.RNS_V11.slideIdx || 0) + delta);
+      };
+
+      function findOrCreateOwnerBrandingHost() {
+        var tabs = document.querySelectorAll(".admin-tab-content");
+        for (var i = 0; i < tabs.length; i++) {
+          var id = (tabs[i].id || "").toLowerCase();
+          var txt = (tabs[i].textContent || "").toLowerCase();
+          if (/brand|banner|logo/.test(id) || (/header logo/.test(txt) && /banner/.test(txt))) return tabs[i];
+        }
+        var existing = document.getElementById("rnsV11BrandTab");
+        if (existing) return existing;
+        var tabBarBtn = document.getElementById("tabBtn_ordersTab");
+        var ordersTab = document.getElementById("ordersTab");
+        if (!tabBarBtn || !ordersTab) return null;
+
+        var newBtn = document.createElement("button");
+        newBtn.type = "button";
+        newBtn.id = "tabBtn_rnsV11BrandTab";
+        newBtn.className = "admin-tab-btn";
+        newBtn.innerHTML = "🎨 Logo &amp; Banners";
+        newBtn.onclick = function() { switchAdminTab("rnsV11BrandTab"); };
+        tabBarBtn.parentNode.appendChild(newBtn);
+
+        var newTab = document.createElement("div");
+        newTab.id = "rnsV11BrandTab";
+        newTab.className = "admin-tab-content";
+        newTab.style.display = "none";
+        ordersTab.parentNode.appendChild(newTab);
+        return newTab;
+      }
+
+      window.rnsV11RenderOwnerBrandingUI = async function() {
+        var host = findOrCreateOwnerBrandingHost();
+        if (!host) return;
+        var state = await discoverAndLoadBranding();
+        var banners = state.banners || [];
+        var logoSrc = state.logoRef
+          ? (typeof getAppwriteFileUrl === "function" && !/^data:|^https?:/i.test(state.logoRef) ? getAppwriteFileUrl(state.logoRef) : state.logoRef)
+          : "./logo.png";
+
+        var gridHtml = banners.length === 0
+          ? '<div style="text-align:center; padding:20px; color:var(--muted); font-size:13px;">अभी कोई बैनर अपलोड नहीं है। ऊपर से पहला प्रमोशनल बैनर अपलोड करें।</div>'
+          : '<div class="rns-own-banner-grid">' +
+              banners.map(function(b, idx) {
+                var bUrl = (typeof getAppwriteFileUrl === "function" && b.fileId && !/^data:|^https?:/i.test(b.fileId))
+                  ? getAppwriteFileUrl(b.fileId)
+                  : (b.url || b.fileId);
+                return (
+                  '<div class="rns-own-banner-item">' +
+                    '<span class="rns-own-slide-badge">Slide #' + (idx + 1) + '</span>' +
+                    '<img class="rns-own-banner-img" data-aw-img="' + escHtml(b.fileId || b.url) + '" src="' + escHtml(bUrl) + '" alt="Banner ' + (idx + 1) + '" />' +
+                    '<div class="rns-own-banner-foot">' +
+                      '<div style="font-size:12px; font-weight:700; color:var(--text);">' +
+                        escHtml(b.caption || "Promotional Banner") + ' <span style="color:var(--muted);">(' + formatDDMMYYYY(b.createdAt) + ')</span>' +
+                      '</div>' +
+                      '<div style="display:flex; align-items:center; gap:5px;">' +
+                        '<button type="button" class="rns-move-btn" title="Move Left / Forward" ' + (idx === 0 ? 'disabled' : '') + ' onclick="rnsV11MoveBanner(' + idx + ', -1)">◀</button>' +
+                        '<button type="button" class="rns-move-btn" title="Move Right / Backward" ' + (idx === banners.length - 1 ? 'disabled' : '') + ' onclick="rnsV11MoveBanner(' + idx + ', 1)">▶</button>' +
+                        '<button type="button" class="rns-del-banner-btn" onclick="rnsV11DeleteBanner(' + idx + ')">🗑️ Delete</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join("") +
+            '</div>';
+
+        host.innerHTML =
+          '<div class="rns-own-brand-card">' +
+            '<h3 style="font-size:16px; font-weight:900; color:#0f766e; margin-bottom:4px;">🏥 1. Website Header Logo (RNS PHARMACY)</h3>' +
+            '<p style="font-size:12px; color:var(--muted);">Auto-compressed &amp; saved in Appwrite Cloud Bucket.</p>' +
+            '<div class="rns-own-logo-preview-box">' +
+              '<img id="v11OwnerLogoPrev" src="' + escHtml(logoSrc) + '" alt="Header Logo" style="width:74px; height:74px; object-fit:contain; border-radius:14px; border:1.5px solid #10b981; background:#fff; padding:4px;" />' +
+              '<div style="margin-top:8px; font-size:12.5px; font-weight:800; color:#047857;">' + (state.logoRef ? '✔ Custom Logo Active' : '✔ Default Logo Active') + '</div>' +
+            '</div>' +
+            '<label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:6px;">Upload / Change Logo Image:</label>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">' +
+              '<input type="file" id="v11OwnerLogoFile" accept="image/*" class="input-field" style="flex:1; min-width:210px;" />' +
+              '<button type="button" id="v11OwnerLogoUpBtn" class="btn-primary" style="padding:10px 18px;" onclick="rnsV11UploadOwnerLogo()">☁️ Upload Logo</button>' +
+            '</div>' +
+            '<button type="button" class="btn-danger" style="width:100%; padding:11px; border-radius:11px; font-weight:800;" onclick="rnsV11ResetOwnerLogo()">🗑️ Reset to Default Icon</button>' +
+          '</div>' +
+          '<div class="rns-own-brand-card">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">' +
+              '<div>' +
+                '<h3 style="font-size:16px; font-weight:900; color:#0f766e;">🖼️ 2. Home Screen Promotional Banners (10-Second Auto-Slider)</h3>' +
+                '<p style="font-size:12px; color:var(--muted);">Upload 1 or unlimited posters (21:9 recommended) — move any banner to Slide #1 anytime.</p>' +
+              '</div>' +
+              '<span style="background:#047857; color:#fff; padding:5px 13px; border-radius:999px; font-size:12px; font-weight:900;">' + banners.length + ' Active Banner(s)</span>' +
+            '</div>' +
+            '<div class="rns-own-banner-form">' +
+              '<div>' +
+                '<label style="display:block; font-size:11.5px; font-weight:800; margin-bottom:4px;">Select Poster / Banner Image *</label>' +
+                '<input type="file" id="v11OwnerBannerFile" accept="image/*" class="input-field" style="background:var(--card);" />' +
+              '</div>' +
+              '<div>' +
+                '<label style="display:block; font-size:11.5px; font-weight:800; margin-bottom:4px;">Optional Caption / Offer Title</label>' +
+                '<input type="text" id="v11OwnerBannerCap" class="input-field" style="background:var(--card);" placeholder="e.g. 20% Off Generic Medicines!" />' +
+              '</div>' +
+              '<button type="button" id="v11OwnerBannerUpBtn" class="btn-primary" style="padding:11px 16px; white-space:nowrap;" onclick="rnsV11UploadOwnerBanner()">☁️ Upload Banner</button>' +
+            '</div>' +
+            gridHtml +
+          '</div>';
+
+        if (typeof hydrateCachedAppwriteImage === "function") {
+          var imgs = host.querySelectorAll("img[data-aw-img]");
+          for (var i = 0; i < imgs.length; i++) hydrateCachedAppwriteImage(imgs[i], imgs[i].getAttribute("data-aw-img"));
+        }
+      };
+
+      window.rnsV11UploadOwnerLogo = async function() {
+        var inp = document.getElementById("v11OwnerLogoFile");
+        var btn = document.getElementById("v11OwnerLogoUpBtn");
+        if (!inp || !inp.files || !inp.files[0]) return alert("कृपया पहले Logo इमेज चुनें!");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading..."; }
+        try {
+          var up = await uploadCustomerPhotoToBucket(inp.files[0], "RNS_LOGO");
+          window.RNS_V11.brandingData.logoRef = up.fileId;
+          await saveBrandingToCloud();
+          if (typeof showRnsToast === "function") showRnsToast("✅ Header Logo अपडेट हो गया!");
+          await window.rnsV11RenderOwnerBrandingUI();
+        } catch (e) {
+          alert("❌ Logo अपलोड नहीं हो सका: " + (e.message || e));
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "☁️ Upload Logo"; }
+        }
+      };
+
+      window.rnsV11ResetOwnerLogo = async function() {
+        if (!confirm("क्या आप कस्टम लोगो हटाकर डिफ़ॉल्ट आइकन सेट करना चाहते हैं?")) return;
+        var oldRef = window.RNS_V11.brandingData.logoRef;
+        window.RNS_V11.brandingData.logoRef = "";
+        await saveBrandingToCloud();
+        if (oldRef && typeof deleteAppwriteFileSafe === "function") deleteAppwriteFileSafe(oldRef);
+        await window.rnsV11RenderOwnerBrandingUI();
+      };
+
+      window.rnsV11UploadOwnerBanner = async function() {
+        var inp = document.getElementById("v11OwnerBannerFile");
+        var capEl = document.getElementById("v11OwnerBannerCap");
+        var btn = document.getElementById("v11OwnerBannerUpBtn");
+        if (!inp || !inp.files || !inp.files[0]) return alert("कृपया पहले बैनर पोस्टर इमेज चुनें!");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ Uploading..."; }
+        try {
+          var up = await uploadCustomerPhotoToBucket(inp.files[0], "RNS_BANNER");
+          var caption = (capEl && capEl.value.trim()) ? capEl.value.trim() : "Promotional Banner";
+          window.RNS_V11.brandingData.banners.push({
+            id: "BN_" + Date.now(),
+            fileId: up.fileId,
+            url: typeof getAppwriteFileUrl === "function" ? getAppwriteFileUrl(up.fileId) : up.fileId,
+            caption: caption,
+            createdAt: Date.now()
+          });
+          await saveBrandingToCloud();
+          if (typeof showRnsToast === "function") showRnsToast("✅ नया बैनर जुड़ गया! (कुल: " + window.RNS_V11.brandingData.banners.length + ")");
+          await window.rnsV11RenderOwnerBrandingUI();
+        } catch (e) {
+          alert("❌ बैनर अपलोड नहीं हो सका: " + (e.message || e));
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "☁️ Upload Banner"; }
+        }
+      };
+
+      window.rnsV11MoveBanner = async function(idx, delta) {
+        var arr = window.RNS_V11.brandingData.banners;
+        var target = idx + delta;
+        if (target < 0 || target >= arr.length) return;
+        var tmp = arr[idx];
+        arr[idx] = arr[target];
+        arr[target] = tmp;
+        await saveBrandingToCloud();
+        if (typeof showRnsToast === "function") showRnsToast("✅ बैनर की पोज़िशन अपडेट हो गई!");
+        await window.rnsV11RenderOwnerBrandingUI();
+      };
+
+      window.rnsV11DeleteBanner = async function(idx) {
+        var arr = window.RNS_V11.brandingData.banners;
+        if (!arr[idx] || !confirm("क्या आप Slide #" + (idx + 1) + " बैनर को हटाना चाहते हैं?")) return;
+        var removed = arr.splice(idx, 1)[0];
+        await saveBrandingToCloud();
+        if (removed && removed.fileId && typeof deleteAppwriteFileSafe === "function") deleteAppwriteFileSafe(removed.fileId);
+        await window.rnsV11RenderOwnerBrandingUI();
+      };
+
+      /* Hook Owner Tab Switch (supports both switchAdminTab & direct tab button clicks) */
+      var _v11OrigSwitchAdminTab = window.switchAdminTab;
+      if (typeof _v11OrigSwitchAdminTab === "function") {
+        window.switchAdminTab = function(tabId) {
+          _v11OrigSwitchAdminTab(tabId);
+          if (/brand|banner|logo/i.test(String(tabId || ""))) window.rnsV11RenderOwnerBrandingUI();
+        };
+      }
+      document.addEventListener("click", function(ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest(".admin-tab-btn") : null;
+        if (btn && /logo|banner|brand/i.test(btn.textContent || "")) {
+          setTimeout(window.rnsV11RenderOwnerBrandingUI, 80);
+        }
+      });
+
+      var _v11OrigApplyCloud = window.applyCloudRowsToState;
+      if (typeof _v11OrigApplyCloud === "function") {
+        window.applyCloudRowsToState = function() {
+          var res = _v11OrigApplyCloud.apply(this, arguments);
+          setTimeout(function() {
+            if (document.body.classList.contains("cust-logged-in")) window.rnsV11RenderDashboard();
+          }, 80);
+          return res;
+        };
+      }
+
+      function watchBodyLoginClass() {
+        if (typeof MutationObserver === "undefined") return;
+        var prevLogged = document.body.classList.contains("cust-logged-in");
+        var obs = new MutationObserver(function() {
+          var nowLogged = document.body.classList.contains("cust-logged-in");
+          if (nowLogged !== prevLogged) {
+            prevLogged = nowLogged;
+            window.RNS_V11.selectedOrderId = "";
+            window.RNS_V11.activeTab = "orders";
+            setTimeout(window.rnsV11RenderDashboard, 100);
+          }
+        });
+        obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+      }
+
+      function bootV11() {
+        if (document.body.classList.contains("pay-mode")) return;
+        window.rnsV11EnsureMainContainers();
+        watchBodyLoginClass();
+        window.rnsV11RenderDashboard();
+        /* Sync ordered banners + captions softly on load without blanking existing slider */
+        discoverAndLoadBranding().then(function(st) {
+          if (st && st.banners && st.banners.length > 0) syncLiveHomeBannerSlider();
+        }).catch(function() {});
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function() { setTimeout(bootV11, 220); });
+      } else {
+        setTimeout(bootV11, 220);
+      }
+    })();
+  </script>
+<!-- ===== RNS PHARMACY V11 — PART 2 END ===== -->
 </body>
 </html>
 <!-- ===== PART 6 END ===== -->
