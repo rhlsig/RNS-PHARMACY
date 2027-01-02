@@ -16282,6 +16282,46 @@
     })();
   </script>
 <!-- ===== RNS PHARMACY V11 — PART 2 END ===== -->
+    <!-- ===== RNS PHARMACY V11.1 NAME FIX (PASTE JUST ABOVE </body>) ===== -->
+  <script>
+    (function() {
+      var _origGetCust = window.rnsV11GetActiveCustomer;
+      window.rnsV11GetActiveCustomer = function() {
+        var strip = document.querySelector(".rns-v9-strip-hidden");
+        if (strip) {
+          var phone = "", name = "";
+          var walker = document.createTreeWalker(strip, NodeFilter.SHOW_TEXT, null, false);
+          var node;
+          while ((node = walker.nextNode())) {
+            if (node.parentElement && node.parentElement.closest("button")) continue;
+            var t = (node.nodeValue || "").trim();
+            if (!t) continue;
+            var pm = t.match(/(\d{10})/);
+            if (pm) {
+              if (!phone) phone = pm[1];
+              continue;
+            }
+            if (t.length === 1 && /^[A-Za-z]$/.test(t)) continue; /* गोल आइकन का एक्स्ट्रा अक्षर छोड़ें */
+            var clean = t.replace(/[📞📱☎️•|]/g, "").replace(/\s+/g, " ").trim();
+            if (clean && !name) name = clean;
+          }
+          if (phone) {
+            var base = typeof _origGetCust === "function" ? (_origGetCust() || {}) : {};
+            return Object.assign({}, base, { name: name || "Customer", phone: phone });
+          }
+        }
+        var res = typeof _origGetCust === "function" ? _origGetCust() : null;
+        if (res && res.name) {
+          res.name = res.name.replace(/[📞📱☎️•|]/g, "").replace(/\s+/g, " ").trim();
+        }
+        return res;
+      };
+      setTimeout(function() {
+        if (typeof window.rnsV11RenderDashboard === "function") window.rnsV11RenderDashboard();
+      }, 300);
+    })();
+  </script>
+<!-- ===== RNS PHARMACY V11.1 NAME FIX END ===== -->
 </body>
 </html>
 <!-- ===== PART 6 END ===== -->
